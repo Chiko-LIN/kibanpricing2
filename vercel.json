@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "installCommand": "bundle install && npm install --omit=dev",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "_site",
+  "functions": {
+    "api/*.js": { "maxDuration": 20 }
+  }
+}

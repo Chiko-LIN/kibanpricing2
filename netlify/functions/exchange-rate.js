@@ -1,9 +1,10 @@
 const fetch = require('node-fetch');
+const { allowedOrigin } = require('./_lib/backend');
 
 exports.handler = async (event, context) => {
   // CORS headers with caching
   const headers = {
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': allowedOrigin(),
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Content-Type': 'application/json',
@@ -30,8 +31,18 @@ exports.handler = async (event, context) => {
 
   try {
     // Get currency parameters (default: USD to JPY)
-    const from = event.queryStringParameters?.from || 'USD';
-    const to = event.queryStringParameters?.to || 'JPY';
+    const q = event.queryStringParameters || {};
+    const from = String(q.from || 'USD').toUpperCase();
+    const to = String(q.to || 'JPY').toUpperCase();
+
+    // Only ISO 4217-style codes: prevents injecting path segments into the upstream URL
+    if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: 'Invalid currency code' })
+      };
+    }
 
     // Get API key from environment
     const apiKey = process.env.EXCHANGE_RATE_API_KEY;
@@ -115,8 +126,7 @@ exports.handler = async (event, context) => {
         to: 'JPY',
         rate: 150,
         fallback: true,
-        message: 'Using fallback exchange rate due to error',
-        error: error.message
+        message: 'Using fallback exchange rate due to error'
       })
     };
   }
