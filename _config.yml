@@ -227,6 +227,16 @@ exclude:
   - package-lock.json
   - package.json
   - /docs
+  - /api
+  - Dockerfile.dev
+  - /docker
+  - IMPLEMENTATION_SUMMARY.md
+  - /test
+  - /netlify
+  - /scripts
+  - vercel.json
+  - netlify.toml
+  - .env.example
   - /node_modules
   - /screenshots
   - /test

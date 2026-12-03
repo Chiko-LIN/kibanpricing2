@@ -33,10 +33,15 @@ exports.handler = async (event) => {
     const response = await fetch(`${apiBaseUrl}/get-quotes`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ params }),
+      body: JSON.stringify(params), // backend expects the quote fields at the top level
       timeout: 15000
     });
 
+    if (response.status === 422) {
+      // Unsupported option etc. - safe to show: the backend only describes the user's own input
+      const detail = await response.json().catch(() => ({}));
+      return json(422, headers, { error: typeof detail.detail === 'string' ? detail.detail : 'Invalid parameters' });
+    }
     if (!response.ok) {
       console.error('External API error:', response.status, await response.text());
       return json(502, headers, { error: '外部APIからエラーが返されました' });

@@ -2,9 +2,16 @@
 const PLACEHOLDER_HOSTS = ['placeholder.example.com', 'example.com', 'your-python-backend.herokuapp.com'];
 const NOT_CONFIGURED = '後端APIがまだ設定されていません。管理者にお問い合わせください。';
 
+// Same-origin in production, so this only matters for explicit cross-origin use.
+function allowedOrigin() {
+  if (process.env.ALLOWED_ORIGIN) return process.env.ALLOWED_ORIGIN;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return process.env.URL || '*';
+}
+
 function baseHeaders(methods) {
   return {
-    'Access-Control-Allow-Origin': process.env.ALLOWED_ORIGIN || process.env.URL || '*',
+    'Access-Control-Allow-Origin': allowedOrigin(),
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': methods,
     'Content-Type': 'application/json'
@@ -35,4 +42,4 @@ function authHeaders() {
   return h;
 }
 
-module.exports = { baseHeaders, json, getApiBaseUrl, authHeaders, NOT_CONFIGURED };
+module.exports = { allowedOrigin, baseHeaders, json, getApiBaseUrl, authHeaders, NOT_CONFIGURED };

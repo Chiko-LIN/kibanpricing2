@@ -1,9 +1,10 @@
 const fetch = require('node-fetch');
+const { allowedOrigin } = require('./_lib/backend');
 
 exports.handler = async (event, context) => {
   // CORS headers with caching
   const headers = {
-    'Access-Control-Allow-Origin': process.env.ALLOWED_ORIGIN || process.env.URL || '*',
+    'Access-Control-Allow-Origin': allowedOrigin(),
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Content-Type': 'application/json',
