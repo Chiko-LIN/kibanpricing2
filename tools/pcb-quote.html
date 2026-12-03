@@ -624,6 +624,7 @@ permalink: /tools/pcb-quote/
       let pollCount = 0;
       const maxPolls = 60; // 60 seconds max
       
+      if (pollInterval) clearInterval(pollInterval);
       pollInterval = setInterval(async () => {
         pollCount++;
         
@@ -632,7 +633,7 @@ permalink: /tools/pcb-quote/
         document.getElementById('progressFill').style.width = progress + '%';
 
         try {
-          const response = await fetch(`/.netlify/functions/quotes?request_id=${requestId}`);
+          const response = await fetch(`/.netlify/functions/quotes?request_id=${encodeURIComponent(requestId)}`);
           
           if (!response.ok) {
             throw new Error('ポーリングに失敗しました');
@@ -699,6 +700,13 @@ permalink: /tools/pcb-quote/
       container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    // Escape untrusted text before inserting into innerHTML
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
     // Create result card for a supplier
     function createResultCard(supplierName, supplierData) {
       const card = document.createElement('div');
@@ -706,7 +714,7 @@ permalink: /tools/pcb-quote/
 
       let html = `
         <div class="result-header">
-          <div class="supplier-name">${supplierName}</div>
+          <div class="supplier-name">${esc(supplierName)}</div>
         </div>
       `;
 
@@ -727,9 +735,9 @@ permalink: /tools/pcb-quote/
         supplierData.PCB.forEach(item => {
           html += `
             <tr>
-              <td>${item.type || 'Standard'}</td>
+              <td>${esc(item.type || 'Standard')}</td>
               <td class="price-highlight">${formatPrice(item.price_usd || '0')}</td>
-              <td>${item.delivery_days || 'N/A'} 日</td>
+              <td>${esc(item.delivery_days || 'N/A')} 日</td>
             </tr>
           `;
         });
@@ -758,9 +766,9 @@ permalink: /tools/pcb-quote/
         supplierData.logistic.carriers.forEach(carrier => {
           html += `
             <tr>
-              <td>${carrier.name || 'N/A'}</td>
+              <td>${esc(carrier.name || 'N/A')}</td>
               <td>${formatPrice(carrier.money || '0')}</td>
-              <td>${carrier.days || 'N/A'} 日</td>
+              <td>${esc(carrier.days || 'N/A')} 日</td>
             </tr>
           `;
         });
