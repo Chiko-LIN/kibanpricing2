@@ -2,6 +2,13 @@
 {%- assign pre = '' -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- endif -%}
 {%- assign gl = pre | append: '/guide/' -%}
 <form id="quote-form" class="quote-form" action="{{ pre | append: '/compare/' | relative_url }}" method="get">
+  {%- assign fct = site.data.kp_i18n[lang].fc -%}
+  <div class="fc-inline" id="fc-inline">
+    <label class="fc-drop fc-drop--sm" id="fc-drop"><input type="file" id="fc-input" multiple accept=".zip,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gm1,.gml,.g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.drl,.xln,.txt,.gbr,.ger,.cmp,.sol,.nc,.exc" hidden><b>{{ fct.inline_btn }}</b><span class="small muted">{{ fct.inline_hint }}</span></label>
+    <div id="fc-out" class="fc-out--inline" hidden aria-live="polite"></div>
+    <script>window.KP = window.KP || {}; window.KP.fc = {{ fct | jsonify }};</script>
+  </div>
+
   <div class="row">
     <div class="field">
       <span class="lbl">{{ ft.size }}{% include kp/hint.html k="size-quantity" %}</span>

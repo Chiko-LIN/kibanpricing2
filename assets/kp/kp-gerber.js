@@ -223,8 +223,9 @@
 
   // ---------- UI ----------
   function init() {
-    var root = document.getElementById('fc-tool'); if (!root) return;
+    var root = document.getElementById('fc-tool') || document.getElementById('fc-inline'); if (!root) return;
     var T = KP.fc || {}, esc = KP.esc;
+    var inline = !!document.getElementById('quote-form') && !!document.getElementById('fc-inline');
     var drop = document.getElementById('fc-drop'), input = document.getElementById('fc-input'), out = document.getElementById('fc-out');
 
     function readFiles(list) {
@@ -237,7 +238,31 @@
       return Promise.all(jobs).then(function (parts) { return [].concat.apply([], parts); });
     }
 
+    function renderInline(r) {
+      if (!r.files.length) { out.innerHTML = '<div class="notice warn">' + esc(T.empty) + '</div>'; out.hidden = false; return; }
+      var layerOk = [1, 2, 4, 6, 8, 10];
+      var layerFill = r.layers ? (layerOk.indexOf(r.layers) >= 0 ? r.layers : (r.layers < 10 ? r.layers + 1 : null)) : null;
+      var q = {};
+      if (r.size) { q.length = String(r.size.w); q.width = String(r.size.h); q.unit = 'mm'; }
+      if (layerFill) q.layer = String(layerFill);
+      if (r.layers && layerFill !== r.layers) r.warns.push('odd_layers');
+      if (r.layers > 10) r.warns.push('too_many_layers');
+      var filled = Object.keys(q).length > 0;
+      if (filled && KP.fillForm) KP.fillForm(q);
+      var h = '<div class="notice ' + (filled ? 'ok' : 'warn') + '"><p>' + esc(filled ? T.applied : T.applied_none) + '</p>';
+      var bits = [];
+      if (r.size) bits.push(esc(T.size) + ': ' + r.size.w + ' × ' + r.size.h + ' mm' + (r.outline ? '' : ' (' + esc(T.estimate) + ')'));
+      if (r.layers) bits.push(esc(T.layers) + ': ' + r.layers + ' ' + esc(T.layer_unit));
+      if (r.holes) bits.push(esc(T.holes) + ': ' + r.holes + (r.minDrill ? ' / ' + esc(T.min_drill) + ' ' + r.minDrill + ' mm' : ''));
+      if (bits.length) h += '<p class="small">' + bits.join(' ・ ') + '</p>';
+      if (r.warns.length) h += '<ul class="fc-warns">' + r.warns.map(function (k) { return '<li>' + esc(T.warn[k] || k) + '</li>'; }).join('') + '</ul>';
+      h += '</div>';
+      out.innerHTML = h; out.hidden = false;
+      if (window.kpTrack) kpTrack('gerber_read', { layers: r.layers || 0, ok: r.size ? 1 : 0, inline: 1 });
+    }
+
     function render(r) {
+      if (inline) return renderInline(r);
       var h = '';
       if (!r.files.length) { out.innerHTML = '<div class="notice warn">' + esc(T.empty) + '</div>'; out.hidden = false; return; }
       var layerOk = [1, 2, 4, 6, 8, 10];
