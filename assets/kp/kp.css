@@ -165,3 +165,9 @@ input[type=number],select{width:100%;height:42px;border:1px solid #cdd8d3;border
   .site-footer__grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){.site-footer__grid{grid-template-columns:1fr}.panel{padding:18px}}
+
+/* language switch */
+.lang-switch{display:flex;margin-left:12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.site-nav .lang-switch a{padding:5px 11px;border:0;font-size:13px;color:#cfe0ea;line-height:1.4}
+.site-nav .lang-switch a[aria-current=true]{background:#fff;color:var(--ink);font-weight:700}
+@media(max-width:860px){.lang-switch{margin:12px 0 0;align-self:flex-start}.site-nav .lang-switch a{padding:5px 11px;border:0}}

@@ -1,0 +1,57 @@
+{%- assign lang = page.lang | default: 'ja' -%}{%- assign t = site.data.kp_i18n[lang] -%}
+{%- assign pre = '' -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- endif -%}
+{%- assign qv = site.data.vendors | where: "quoting", true -%}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ t.home.h1 }}</h1>
+    <p>{{ t.home.sub | replace: '%n', qv.size }}</p>
+    <ul class="points">{% for p in t.home.points %}<li>{{ p }}</li>{% endfor %}</ul>
+  </div>
+</section>
+<div class="wrap">
+  <div class="hero-grid">
+    <div class="panel">
+      <h2>{{ t.home.form_h }}</h2>
+      {% include kp/quote-form.html %}
+    </div>
+    <aside class="panel">
+      <h2>{{ t.home.vendors_h }}</h2>
+      <ul class="vlist">
+        {%- for v in site.data.vendors %}
+        <li><span class="mono" style="background:{{ v.color }}">{{ v.name | slice: 0 }}</span>
+          <span><a href="{{ pre | append: '/vendors/' | append: v.slug | append: '/' | relative_url }}">{{ v.name }}</a>
+          {%- if v.japanese_site %}<span class="tag">{{ t.vendors.jp_site }}</span>{% endif %}
+          {%- unless v.quoting %}<span class="tag tag--gray">{{ t.vendors.soon }}</span>{% endunless %}</span></li>
+        {%- endfor %}
+      </ul>
+    </aside>
+  </div>
+
+  <section class="section">
+    <h2>{{ t.home.presets_h }}</h2>
+    <div class="preset-grid">
+      {%- for p in t.home.presets %}
+      <a class="preset" href="{{ pre | append: '/compare/?' | append: p.q | relative_url }}"><b>{{ p.t }}</b><span class="muted small">{{ p.d }}</span></a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <h2>{{ t.home.steps_h }}</h2>
+    <div class="steps">
+      {%- for s in t.home.steps %}<div class="step"><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div>{% endfor %}
+    </div>
+  </section>
+
+  {% include kp/ad-slot.html position="home-bottom" %}
+
+  <section class="section faq" style="padding-top:0">
+    <h2>{{ t.home.faq_h }}</h2>
+    {%- for f in t.home.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  </section>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- for f in t.home.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor -%}
+]}
+</script>

@@ -1,0 +1,309 @@
+# 比較サイトの文言（ja / en）。テンプレートは site.data.kp_i18n[lang]、JS は window.KP.t（js: ブロック）を使う。
+ja:
+  tagline: "PCB基板 価格比較"
+  skip: "本文へスキップ"
+  title_default: "Kibanpricing - PCB基板の価格比較"
+  desc_default: "PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較できる無料ツール。"
+  nav: {compare: "見積もり比較", vendors: "メーカー一覧", method: "価格の見方", updates: "更新情報", about: "運営者情報"}
+  menu: "メニュー"
+  currency_label: "表示通貨"
+  cur_jpy: "¥ 円"
+  cur_usd: "$ USD"
+  footer:
+    desc: "PCB基板の見積もりを複数メーカーから一括取得して比較できる、無料・登録不要のツールです。"
+    site: "サイト"
+    method_full: "価格の見方・算出方法"
+    legal: "ご利用にあたって"
+    disclaimer: "免責事項"
+    privacy: "プライバシーポリシー"
+    about_full: "運営者情報"
+    note_h: "免責"
+    note: "表示価格は各メーカーの見積もりをもとにした参考値です。関税・消費税・手数料は含まれない場合があります。最終価格は必ず各メーカーのサイトでご確認ください。"
+  home:
+    h1: "PCB基板の価格を、まとめて比較。"
+    sub: "%n社の見積もりを一度に取得。送料込みの合計で比べて、そのままメーカーで注文できます。"
+    points: ["無料・登録不要", "送料込みで比較", "日本向け・円表示"]
+    form_h: "仕様を入力"
+    vendors_h: "比較対象メーカー"
+    presets_h: "よく使われる仕様"
+    presets:
+      - {t: "2層 100×100mm 10枚", d: "標準的な試作", q: "length=100&width=100&unit=mm&layer=2&qty=10&thickness=1.6"}
+      - {t: "2層 50×50mm 5枚", d: "小型基板", q: "length=50&width=50&unit=mm&layer=2&qty=5&thickness=1.6"}
+      - {t: "4層 100×100mm 10枚", d: "多層基板", q: "length=100&width=100&unit=mm&layer=4&qty=10&thickness=1.6"}
+      - {t: "2層 ENIG 100×80mm 20枚", d: "金メッキ仕上げ", q: "length=100&width=80&unit=mm&layer=2&qty=20&thickness=1.6&surface_finish=ENIG"}
+    steps_h: "使い方"
+    steps:
+      - {t: "仕様を入力", d: "サイズ・数量・層数などを入力します。"}
+      - {t: "価格を比較", d: "各メーカーの価格・送料・納期を合計で並べて表示します。"}
+      - {t: "メーカーで注文", d: "気に入ったメーカーのサイトへ移動して注文します。"}
+    faq_h: "よくある質問"
+    faq:
+      - {q: "海外メーカーはなぜ安いのですか？", a: "量産ラインでの多面取りと、試作向けに標準仕様へ絞った料金設定によるものです。ただし送料や納期は別途かかります。"}
+      - {q: "関税・消費税はかかりますか？", a: "輸入時に消費税等が課される場合があります。表示価格には含まれていません。詳しくは「価格の見方」をご覧ください。"}
+      - {q: "届くまでの日数はどれくらいですか？", a: "製造日数と配送日数の合計が目安です。結果ページでは配送方法ごとの到着予定日を表示します。"}
+      - {q: "表示価格と実際の価格が違うことはありますか？", a: "あります。各メーカーの価格改定やキャンペーンにより変わるため、注文前に必ず公式サイトで最終価格をご確認ください。"}
+      - {q: "利用料金はかかりますか？", a: "無料です。会員登録も不要です。"}
+  form:
+    size: "サイズ（長さ × 幅）"
+    size_hint: "基板の外形寸法です。"
+    length: "長さ"
+    width: "幅"
+    unit: "単位"
+    qty: "数量（枚）"
+    layers: "層数"
+    layer_suffix: "層"
+    thickness: "板厚 (mm)"
+    thickness_hint: "標準は1.6mmです。"
+    advanced: "詳細オプション（表面処理・色・銅厚・線幅）"
+    mask: "ソルダーマスク色"
+    colors: {Green: "緑", Red: "赤", Blue: "青", Black: "黒", White: "白", Yellow: "黄"}
+    silk: "シルク色"
+    silks: {White: "白", Black: "黒", None: "なし"}
+    finish: "表面処理"
+    finishes: {"HASL Lead Free": "HASL（鉛フリー）", "HASL with Lead": "HASL（有鉛）", ENIG: "ENIG（無電解金）", OSP: "OSP"}
+    cu: "外層銅厚"
+    trace: "最小線幅/線間"
+    ship: "配送先：<b>日本</b>（送料は各メーカーの配送オプションから選べます）"
+    submit: "価格を比較する"
+  compare:
+    title: "見積もり比較結果"
+    edit: "条件を変更"
+    copy: "URLをコピー"
+    demo: "デモ表示：実際の価格ではありません"
+    sort_h: "並び替え"
+    sort_total: "合計が安い順"
+    sort_days: "到着が早い順"
+    sort_unit: "単価が安い順"
+    eta_h: "到着まで"
+    eta_any: "指定なし"
+    eta_n: "日以内"
+    maxdays_label: "到着までの最大日数"
+    disclaimer: "表示価格は参考値です。関税・消費税は含まれません。最終価格は各メーカーでご確認ください。"
+  vendors:
+    title: "PCBメーカー一覧"
+    desc: "比較対象のPCBメーカー一覧。所在地・日本語サイトの有無・見積もり対応状況を確認できます。"
+    lead: "比較対象のメーカーと、見積もり対応状況です。"
+    jp_site: "日本語サイト"
+    quoting: "見積もり対応"
+    soon: "見積もり対応予定"
+    more: "詳細を見る"
+    compare: "比較する"
+    detail_title: "%n の価格・特徴"
+    overview: "概要"
+    location: "所在地"
+    has: "あり"
+    none: "なし"
+    quote_status: "見積もり対応"
+    supported: "対応"
+    planned: "対応予定"
+    site: "公式サイト"
+    site_link: "%n 公式サイトへ"
+    caps_h: "製造能力・支払い"
+    caps_none: "情報準備中"
+    payments: "支払い方法"
+    pay: {bank_transfer: "銀行振込", wire_transfer: "銀行振込", credit_card: "クレジットカード", credit_account: "掛け払い（要審査）"}
+    cap_note: "公式サイトの公開情報（%d 確認）。最新の内容は必ず公式サイトでご確認ください。"
+    cta: "%n を含めて価格を比較する"
+    caps:
+      layers: "層数"
+      thickness: "板厚"
+      min_trace: "最小線幅/線間"
+      outer_cu: "外層銅厚"
+      finishes: "表面処理"
+      max_size: "最大サイズ"
+      min_hole: "最小仕上がり穴径"
+      silkscreen: "シルク色"
+      pay_note: "支払いに関する備考"
+  js:
+    cheap: "最安"
+    fast: "最速"
+    value: "コスパ"
+    pr: "PR"
+    pcb_opt: "基板オプション"
+    ship_opt: "配送方法"
+    ship_default: "配送"
+    ship_later: "配送料は購入手続き時に計算されます"
+    with_ship: "送料込み"
+    without_ship: "送料別"
+    unit_price: "単価"
+    eta: "約{n}日・{date}頃"
+    eta_unknown: "納期は各社サイトで確認"
+    order: "注文する →"
+    jp_site: "日本語サイト"
+    failed_sum: "取得できなかったメーカー（{n}社）"
+    progress: "{done} / {total} 社 取得済み"
+    none_match: "条件に合うメーカーがありませんでした。条件を変更してお試しください。"
+    no_answer: "回答がありませんでした"
+    no_quote: "見積もりを取得できませんでした"
+    retry: "再試行"
+    copied: "コピーしました"
+    copy: "URLをコピー"
+    need_input: "条件を入力して「価格を比較する」を押してください。"
+    err_503: "現在、見積もりサービスを準備中です。しばらくしてからお試しください。"
+    err_generic: "見積もりの取得に失敗しました。"
+    err_noid: "リクエストIDを取得できませんでした。"
+    err_slow: "時間がかかっています。再読み込みしてください。"
+    err_poll: "結果の取得に失敗しました。再読み込みしてください。"
+    rate: "為替：1 USD = ¥{rate}"
+    rate_approx: "（目安レート）"
+    spec_layers: "{n}層"
+    spec_qty: "{n}枚"
+    colors: {Green: "緑", Red: "赤", Blue: "青", Black: "黒", White: "白", Yellow: "黄"}
+    demo_std: "標準"
+    demo_rush: "特急"
+    demo_err: "デモ：この仕様には対応していません"
+    locale: "ja-JP"
+en:
+  tagline: "PCB Price Comparison"
+  skip: "Skip to content"
+  title_default: "Kibanpricing - PCB Price Comparison"
+  desc_default: "Get PCB quotes from several manufacturers at once and compare totals including shipping. Free, no sign-up."
+  nav: {compare: "Compare quotes", vendors: "Manufacturers", method: "How prices work", updates: "Updates", about: "About"}
+  menu: "Menu"
+  currency_label: "Display currency"
+  cur_jpy: "¥ JPY"
+  cur_usd: "$ USD"
+  footer:
+    desc: "A free tool that fetches PCB quotes from several manufacturers at once so you can compare them. No sign-up."
+    site: "Site"
+    method_full: "How prices are calculated"
+    legal: "Legal"
+    disclaimer: "Disclaimer"
+    privacy: "Privacy policy"
+    about_full: "About"
+    note_h: "Notice"
+    note: "Prices are reference values based on each manufacturer's quote. Customs duty, consumption tax and fees may not be included. Always confirm the final price on the manufacturer's site."
+  home:
+    h1: "Compare PCB prices, all at once."
+    sub: "Get quotes from %n manufacturers in one go. Compare totals including shipping, then order straight from the manufacturer."
+    points: ["Free, no sign-up", "Shipping included", "Prices in JPY or USD"]
+    form_h: "Enter your specs"
+    vendors_h: "Manufacturers compared"
+    presets_h: "Popular specs"
+    presets:
+      - {t: "2-layer 100×100mm × 10", d: "Typical prototype", q: "length=100&width=100&unit=mm&layer=2&qty=10&thickness=1.6"}
+      - {t: "2-layer 50×50mm × 5", d: "Small board", q: "length=50&width=50&unit=mm&layer=2&qty=5&thickness=1.6"}
+      - {t: "4-layer 100×100mm × 10", d: "Multilayer", q: "length=100&width=100&unit=mm&layer=4&qty=10&thickness=1.6"}
+      - {t: "2-layer ENIG 100×80mm × 20", d: "Gold finish", q: "length=100&width=80&unit=mm&layer=2&qty=20&thickness=1.6&surface_finish=ENIG"}
+    steps_h: "How it works"
+    steps:
+      - {t: "Enter specs", d: "Fill in size, quantity, layers and so on."}
+      - {t: "Compare prices", d: "See price, shipping and lead time side by side as one total."}
+      - {t: "Order", d: "Go to the manufacturer you like and place the order."}
+    faq_h: "FAQ"
+    faq:
+      - {q: "Why are overseas manufacturers cheaper?", a: "They panelize many designs on production lines and price prototypes around a narrow set of standard specs. Shipping and lead time are extra."}
+      - {q: "Will I pay customs duty or consumption tax?", a: "Consumption tax and other charges may apply on import. They are not included in the displayed prices. See \"How prices work\" for details."}
+      - {q: "How long until it arrives?", a: "Production days plus shipping days is a good guide. The results page shows an estimated arrival date for each shipping method."}
+      - {q: "Can the displayed price differ from the real price?", a: "Yes. Manufacturers change prices and run promotions, so always confirm the final price on their official site before ordering."}
+      - {q: "Does it cost anything?", a: "No. It is free and needs no account."}
+  form:
+    size: "Size (length × width)"
+    size_hint: "Outer dimensions of the board."
+    length: "Length"
+    width: "Width"
+    unit: "Unit"
+    qty: "Quantity (pcs)"
+    layers: "Layers"
+    layer_suffix: "L"
+    thickness: "Thickness (mm)"
+    thickness_hint: "1.6mm is the standard."
+    advanced: "Advanced options (finish, color, copper, trace width)"
+    mask: "Solder mask color"
+    colors: {Green: "Green", Red: "Red", Blue: "Blue", Black: "Black", White: "White", Yellow: "Yellow"}
+    silk: "Silkscreen color"
+    silks: {White: "White", Black: "Black", None: "None"}
+    finish: "Surface finish"
+    finishes: {"HASL Lead Free": "HASL (lead-free)", "HASL with Lead": "HASL (leaded)", ENIG: "ENIG (immersion gold)", OSP: "OSP"}
+    cu: "Outer copper weight"
+    trace: "Min. trace/space"
+    ship: "Ship to: <b>Japan</b> (pick a shipping option per manufacturer)"
+    submit: "Compare prices"
+  compare:
+    title: "Quote comparison"
+    edit: "Change specs"
+    copy: "Copy URL"
+    demo: "Demo mode: these are not real prices"
+    sort_h: "Sort by"
+    sort_total: "Lowest total"
+    sort_days: "Earliest arrival"
+    sort_unit: "Lowest unit price"
+    eta_h: "Arrives within"
+    eta_any: "Any"
+    eta_n: "days"
+    maxdays_label: "Maximum days until arrival"
+    disclaimer: "Prices are reference values. Customs duty and consumption tax are not included. Confirm the final price with each manufacturer."
+  vendors:
+    title: "PCB manufacturers"
+    desc: "The PCB manufacturers we compare: location, Japanese-language site and quote support."
+    lead: "The manufacturers we compare and their quote support."
+    jp_site: "Japanese site"
+    quoting: "Quotes supported"
+    soon: "Quotes coming soon"
+    more: "Details"
+    compare: "Compare"
+    detail_title: "%n: prices and features"
+    overview: "Overview"
+    location: "Location"
+    has: "Yes"
+    none: "No"
+    quote_status: "Quote support"
+    supported: "Supported"
+    planned: "Coming soon"
+    site: "Official site"
+    site_link: "Go to %n"
+    caps_h: "Capabilities and payment"
+    caps_none: "Information coming soon"
+    payments: "Payment methods"
+    pay: {bank_transfer: "Bank transfer", wire_transfer: "Wire transfer", credit_card: "Credit card", credit_account: "Credit account (approval required)"}
+    cap_note: "From the official site (checked %d). Always confirm the latest details on the official site."
+    cta: "Compare prices including %n"
+    caps:
+      layers: "Layers"
+      thickness: "Board thickness"
+      min_trace: "Min. trace/space"
+      outer_cu: "Outer copper"
+      finishes: "Surface finishes"
+      max_size: "Max. size"
+      min_hole: "Min. finished hole"
+      silkscreen: "Silkscreen"
+      pay_note: "Payment notes"
+  js:
+    cheap: "Lowest"
+    fast: "Fastest"
+    value: "Best value"
+    pr: "PR"
+    pcb_opt: "Board option"
+    ship_opt: "Shipping"
+    ship_default: "Shipping"
+    ship_later: "Shipping is calculated at checkout"
+    with_ship: "Shipping included"
+    without_ship: "Shipping extra"
+    unit_price: "Per board"
+    eta: "About {n} days · {date}"
+    eta_unknown: "Lead time: see manufacturer"
+    order: "Order →"
+    jp_site: "Japanese site"
+    failed_sum: "Manufacturers with no quote ({n})"
+    progress: "{done} / {total} received"
+    none_match: "No manufacturer matches. Try changing your specs or filters."
+    no_answer: "No response"
+    no_quote: "Could not get a quote"
+    retry: "Retry"
+    copied: "Copied"
+    copy: "Copy URL"
+    need_input: "Enter your specs and press \"Compare prices\"."
+    err_503: "The quote service is being set up. Please try again later."
+    err_generic: "Could not get quotes."
+    err_noid: "Could not get a request ID."
+    err_slow: "This is taking a while. Please reload."
+    err_poll: "Could not fetch results. Please reload."
+    rate: "FX: 1 USD = ¥{rate}"
+    rate_approx: " (approximate rate)"
+    spec_layers: "{n}-layer"
+    spec_qty: "{n} pcs"
+    colors: {Green: "Green", Red: "Red", Blue: "Blue", Black: "Black", White: "White", Yellow: "Yellow"}
+    demo_std: "Standard"
+    demo_rush: "Rush"
+    demo_err: "Demo: this spec is not supported"
+    locale: "en-US"

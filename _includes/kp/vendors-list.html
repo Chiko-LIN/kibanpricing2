@@ -1,0 +1,22 @@
+{%- assign lang = page.lang | default: 'ja' -%}{%- assign t = site.data.kp_i18n[lang].vendors -%}
+{%- assign pre = '' -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- endif -%}
+<div class="page-head"><div class="wrap"><h1 style="color:#fff;margin:0">{{ t.title }}</h1><p class="spec" style="margin:4px 0 0;color:#bfeede">{{ t.lead }}</p></div></div>
+<div class="wrap section">
+  <div class="vendor-grid">
+    {%- for v in site.data.vendors %}
+    <article class="vcard">
+      <div class="q-vendor"><span class="mono" style="background:{{ v.color }}">{{ v.name | slice: 0 }}</span>
+        <div><h3>{{ v.name }}</h3><span class="muted small">{% if lang == 'en' %}{{ v.country_en }}, {{ v.city_en }}{% else %}{{ v.country }}・{{ v.city }}{% endif %}</span></div></div>
+      <p class="small" style="margin:0">{% if lang == 'en' %}{{ v.summary_en }}{% else %}{{ v.summary }}{% endif %}</p>
+      <div>
+        {%- if v.japanese_site %}<span class="tag">{{ t.jp_site }}</span>{% endif %}
+        {%- if v.quoting %}<span class="tag">{{ t.quoting }}</span>{% else %}<span class="tag tag--gray">{{ t.soon }}</span>{% endif %}
+      </div>
+      <div class="acts">
+        <a class="btn btn--ghost btn--sm" href="{{ pre | append: '/vendors/' | append: v.slug | append: '/' | relative_url }}">{{ t.more }}</a>
+        {%- if v.quoting %}<a class="btn btn--sm" href="{{ pre | append: '/' | relative_url }}">{{ t.compare }}</a>{% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</div>

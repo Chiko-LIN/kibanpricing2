@@ -247,6 +247,9 @@ collections:
   vendors:
     output: true
     permalink: /vendors/:name/
+  vendors_en:
+    output: true
+    permalink: /en/vendors/:name/
 
 defaults:
   - scope:
@@ -254,6 +257,13 @@ defaults:
       type: vendors
     values:
       layout: kp-vendor
+      lang: ja
+  - scope:
+      path: ""
+      type: vendors_en
+    values:
+      layout: kp-vendor
+      lang: en
   - scope:
       path: ""
       type: posts

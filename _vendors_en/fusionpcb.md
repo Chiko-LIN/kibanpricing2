@@ -1,0 +1,4 @@
+---
+vendor: fusionpcb
+lang: en
+---
