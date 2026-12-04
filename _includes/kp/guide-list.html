@@ -1,0 +1,11 @@
+{%- assign lang = page.lang | default: 'ja' -%}{%- assign g = site.data.kp_i18n[lang].guide -%}
+{%- assign coll = site.guides -%}{%- if lang == 'en' -%}{%- assign coll = site.guides_en -%}{%- endif -%}
+{%- assign items = coll | sort: "order" -%}
+<div class="page-head"><div class="wrap"><h1 style="color:#fff;margin:0 0 6px">{{ g.title }}</h1><p style="margin:0;color:#cfe3dc">{{ g.lead }}</p></div></div>
+<div class="wrap">
+  <div class="guide-grid" style="padding-top:24px">
+    {%- for d in items %}
+    <a class="guide-card" href="{{ d.url | relative_url }}"><b>{{ d.title }}</b><span>{{ d.short }}</span></a>
+    {%- endfor %}
+  </div>
+</div>

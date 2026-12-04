@@ -61,6 +61,13 @@
   };
   KP.goUrl = function (slug) { return (KP.base || '') + '/go/?v=' + encodeURIComponent(slug); };
 
+  KP.syncLangLinks = function () {
+    document.querySelectorAll('a[data-keep-query]').forEach(function (a) {
+      if (!a.hasAttribute('data-base')) a.setAttribute('data-base', a.getAttribute('href'));
+      a.href = a.getAttribute('data-base') + location.search;
+    });
+  };
+
   // ---- init ----
   document.addEventListener('DOMContentLoaded', function () {
     var t = document.querySelector('[data-nav-toggle]'), nav = document.getElementById('site-nav');
@@ -73,6 +80,6 @@
     });
     syncSwitch();
     // 言語切り替えリンクに現在の検索条件を引き継ぐ
-    document.querySelectorAll('a[data-keep-query]').forEach(function (a) { a.href = a.getAttribute('href') + location.search; });
+    KP.syncLangLinks();
   });
 })();
