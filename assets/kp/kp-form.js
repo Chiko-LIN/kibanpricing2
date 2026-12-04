@@ -32,6 +32,12 @@
     markChip();
   };
 
+  var sf = document.getElementById('start-fill');
+  if (sf) sf.addEventListener('click', function () {
+    KP.fillForm({ layer: '2', thickness: '1.6', surface_finish: 'HASL Lead Free', color: 'Green' });
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
   form.addEventListener('submit', function () {
     if (window.kpTrack) kpTrack('quote_submit', { layer: form.elements.layer.value, qty: qty.value });
   });

@@ -204,3 +204,9 @@ a.hint:hover{background:var(--brand);color:#fff}
 .tip-box a{color:#9fe0c8;text-decoration:underline;white-space:nowrap}
 .tip:hover .tip-box,.tip:focus-within .tip-box{display:block}
 @media(max-width:860px){.quote-form .field{position:relative}.tip{position:static}.tip-box{left:0;right:0;width:auto;top:calc(100% - 4px)}}
+.start-rec{margin:0 0 10px;padding:10px 12px;background:var(--brand-tint);border-radius:10px;font-weight:700;color:var(--brand-dark);font-size:14px}
+.start-card .btn--ghost{width:100%}
+.start-links{list-style:none;margin:14px 0 0;padding:0}
+.start-links li{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.start-links a{color:var(--brand-dark)}
+.vendor-strip{margin:14px 2px 0}

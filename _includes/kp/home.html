@@ -14,18 +14,18 @@
       <h2>{{ t.home.form_h }}</h2>
       {% include kp/quote-form.html %}
     </div>
-    <aside class="panel">
-      <h2>{{ t.home.vendors_h }}</h2>
-      <ul class="vlist">
-        {%- for v in site.data.vendors %}
-        <li><span class="mono" style="background:{{ v.color }}">{{ v.name | slice: 0 }}</span>
-          <span><a href="{{ pre | append: '/vendors/' | append: v.slug | append: '/' | relative_url }}">{{ v.name }}</a>
-          {%- if v.japanese_site %}<span class="tag">{{ t.vendors.jp_site }}</span>{% endif %}
-          {%- unless v.quoting %}<span class="tag tag--gray">{{ t.vendors.soon }}</span>{% endunless %}</span></li>
-        {%- endfor %}
+    <aside class="panel start-card">
+      <h2>{{ t.home.start_h }}</h2>
+      <p class="small muted" style="margin:0 0 8px">{{ t.home.start_lead }}</p>
+      <p class="start-rec">{{ t.home.start_rec }}</p>
+      <button type="button" class="btn btn--ghost" id="start-fill">{{ t.home.start_btn }}</button>
+      <ul class="start-links">
+        {%- for l in t.home.start_links %}<li><a href="{{ pre | append: l.u | relative_url }}">{{ l.t }}</a></li>{% endfor %}
       </ul>
+      <p class="small muted" style="margin:10px 0 0">{{ t.home.start_note }} <a href="{{ pre | append: '/methodology/' | relative_url }}">{{ t.home.start_note_link }}</a></p>
     </aside>
   </div>
+  <p class="vendor-strip small muted">{{ t.home.vendors_h }}{% if lang == "en" %}: {% else %}：{% endif %}{% for v in site.data.vendors %}{{ v.name }}{% unless forloop.last %} / {% endunless %}{% endfor %}</p>
 
   <section class="results-section" id="results-section" hidden>
     <h2>{{ t.compare.title }}</h2>

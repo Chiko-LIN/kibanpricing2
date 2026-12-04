@@ -25,6 +25,16 @@ ja:
     points: ["無料・登録不要", "送料込みで比較", "日本向け・円表示"]
     form_h: "仕様を入力"
     vendors_h: "比較対象メーカー"
+    start_h: "はじめての方へ"
+    start_lead: "仕様に迷ったら、まずこの設定から始めるのが無難です。"
+    start_rec: "2層・1.6mm・鉛フリーHASL・緑"
+    start_btn: "この設定を入力する"
+    start_links:
+      - {t: "表面処理（HASL・ENIG・OSP）の選び方", u: "/guide/surface-finish/"}
+      - {t: "層数は何層にすればいい？", u: "/guide/#layers"}
+      - {t: "届くまでの日数の目安", u: "/guide/#lead-time"}
+    start_note: "表示は送料込みの合計です。関税・消費税は含まれません。"
+    start_note_link: "価格の見方"
     presets_h: "よく使われる仕様"
     presets:
       - {t: "2層 100×100mm 10枚", d: "標準的な試作", q: "length=100&width=100&unit=mm&layer=2&qty=10&thickness=1.6"}
@@ -197,6 +207,16 @@ en:
     points: ["Free, no sign-up", "Shipping included", "Prices in JPY or USD"]
     form_h: "Enter your specs"
     vendors_h: "Manufacturers compared"
+    start_h: "New to PCB ordering?"
+    start_lead: "If you are unsure, this is a safe place to start."
+    start_rec: "2 layers, 1.6 mm, lead-free HASL, green"
+    start_btn: "Use these settings"
+    start_links:
+      - {t: "Choosing a surface finish (HASL, ENIG, OSP)", u: "/guide/surface-finish/"}
+      - {t: "How many layers do I need?", u: "/guide/#layers"}
+      - {t: "How long will delivery take?", u: "/guide/#lead-time"}
+    start_note: "Totals include shipping. Customs duty and consumption tax are not included."
+    start_note_link: "How prices work"
     presets_h: "Popular specs"
     presets:
       - {t: "2-layer 100×100mm × 10", d: "Typical prototype", q: "length=100&width=100&unit=mm&layer=2&qty=10&thickness=1.6"}
