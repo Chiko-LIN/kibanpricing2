@@ -6,10 +6,16 @@
 const buckets = new Map(); // key -> array of request timestamps (ms)
 const MAX_KEYS = 5000;
 
-function clientIp(headers) {
+// The visitor IP must come from a header the hosting platform itself sets. Anything else can be
+// sent by the client, which would let it dodge per-IP limits by rotating a fake value.
+function clientIp(headers, env) {
+  env = env || process.env;
   const h = {};
   Object.keys(headers || {}).forEach((k) => { h[k.toLowerCase()] = headers[k]; });
-  const raw = h['x-nf-client-connection-ip'] || h['x-vercel-forwarded-for'] || h['x-real-ip'] || h['x-forwarded-for'] || '';
+  let raw = '';
+  if (env.VERCEL) raw = h['x-vercel-forwarded-for'] || h['x-real-ip'] || '';        // set by Vercel, client values overwritten
+  else if (env.NETLIFY) raw = h['x-nf-client-connection-ip'] || '';                  // set by Netlify
+  else raw = h['x-forwarded-for'] || h['x-real-ip'] || '';                           // local / unknown host
   return String(raw).split(',')[0].trim() || 'unknown';
 }
 

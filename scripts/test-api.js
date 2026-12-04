@@ -13,6 +13,12 @@ Module._load = function (req, ...a) {
 };
 const { validateQuoteParams } = require('../netlify/functions/_lib/validate');
 const rl = require('../netlify/functions/_lib/ratelimit');
+
+// IP lookup trusts only the platform-set header
+assert.strictEqual(rl.clientIp({ 'x-nf-client-connection-ip': '6.6.6.6', 'x-vercel-forwarded-for': '1.2.3.4' }, { VERCEL: '1' }), '1.2.3.4');
+assert.strictEqual(rl.clientIp({ 'x-nf-client-connection-ip': '6.6.6.6' }, { VERCEL: '1' }), 'unknown');   // spoof attempt ignored
+assert.strictEqual(rl.clientIp({ 'x-nf-client-connection-ip': '5.5.5.5', 'x-forwarded-for': '9.9.9.9' }, { NETLIFY: 'true' }), '5.5.5.5');
+assert.strictEqual(rl.clientIp({ 'X-Forwarded-For': '8.8.8.8, 10.0.0.1' }, {}), '8.8.8.8');
 const gq = require('../netlify/functions/get-quotes').handler;
 const good = { length: 100, width: 80, qty: 10, layer: 2, thickness: 1.6, outer_cu: '1', color: 'Green', surface_finish: 'HASL Lead Free', line_weight: '6/6mil' };
 const post = (params, ip) => gq({ httpMethod: 'POST', headers: { 'x-forwarded-for': ip || '1.1.1.1' }, body: JSON.stringify({ params }) });
