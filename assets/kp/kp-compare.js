@@ -98,7 +98,9 @@
     return { cheap: cheap, fast: fast, val: val };
   }
 
+  var errored = false;   // a fatal error is on screen: keep it instead of the empty-state message
   function render() {
+    if (errored) return;
     var list = sorted(), b = list.length > 1 ? badges(list) : { cheap: list[0] || null };
     var focus = document.activeElement && document.activeElement.getAttribute('data-k');
     var h = list.map(function (r) {
@@ -174,7 +176,7 @@
     if (window.kpTrack) kpTrack('quote_result_view', { count: Object.keys(rows).length });
   }
   function showError(msg) {
-    finished = true; pending = [];
+    errored = true; finished = true; pending = [];
     $('progress').hidden = true;
     $('results').innerHTML = '<div class="notice err"><p>' + esc(msg) + '</p><button class="btn btn--sm" type="button" id="retry">' + esc(T.retry) + '</button></div>';
     var rt = $('retry'); if (rt) rt.addEventListener('click', function () { run(); });
@@ -187,6 +189,7 @@
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (r.status === 503) throw new Error(T.err_503);
+          if (r.status === 429) throw new Error(T.err_429);
           if (!r.ok) throw new Error(d.error || T.err_generic);
           if (!d.request_id) throw new Error(T.err_noid);
           return d.request_id;
@@ -201,14 +204,14 @@
       if (g !== gen) { clearInterval(pollT); return; }
       if (++n > 60) { clearInterval(pollT); showError(T.err_slow); return; }
       fetch(base + '/api/quotes?request_id=' + encodeURIComponent(id))
-        .then(function (r) { if (!r.ok) throw new Error('poll'); return r.json(); })
+        .then(function (r) { if (r.status === 429) { var e = new Error('rl'); e.rl = true; throw e; } if (!r.ok) throw new Error('poll'); return r.json(); })
         .then(function (d) {
           if (g !== gen) return;
           if (d.status === 'failed') { clearInterval(pollT); showError(T.err_generic); return; }
           if (d.quotes && typeof d.quotes === 'object') Object.keys(d.quotes).forEach(function (k) { if (d.quotes[k] && (!only || KP.vendorFor(k).slug === only)) ingest(k, d.quotes[k]); });
           if (d.status === 'completed') { clearInterval(pollT); finish(); } else render();
         })
-        .catch(function () { if (g !== gen) return; clearInterval(pollT); showError(T.err_poll); });
+        .catch(function (e) { if (g !== gen) return; clearInterval(pollT); showError(e && e.rl ? T.err_429 : T.err_poll); });
     }, 1500);
   }
 
@@ -251,7 +254,7 @@
   function run() {
     gen++;
     timers.forEach(clearTimeout); timers = []; clearInterval(pollT);
-    rows = {}; failed = []; finished = false;
+    rows = {}; failed = []; finished = false; errored = false;
     var sec = $('results-section'); if (sec) sec.hidden = false;
     if ($('spec')) $('spec').textContent = valid() ? specText() : '';
     $('demo-banner').hidden = true;

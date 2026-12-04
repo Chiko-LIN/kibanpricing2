@@ -1,0 +1,53 @@
+---
+layout: kp
+lang: en
+nav: filecheck
+title: "How to Check Gerber Files Before Ordering PCBs: Free Viewers and a Checklist"
+description: "Free online Gerber viewers and DFM check tools, plus a pre-order checklist of the most common PCB file mistakes."
+scripts: [/assets/kp/kp-gerber.js]
+---
+<div class="prose">
+<h1>How to Check Gerber Files Before Ordering</h1>
+<p class="lead">Checking your files before ordering avoids rejections for things like a missing outline or missing drill data, and saves a re-order. Here are free tools and what to look for.</p>
+
+<section class="fc-tool" id="fc-tool">
+<h2>{{ site.data.kp_i18n[page.lang].fc.drop_h }}</h2>
+<p>{{ site.data.kp_i18n[page.lang].fc.drop_lead }}</p>
+<label class="fc-drop" id="fc-drop"><input type="file" id="fc-input" multiple accept=".zip,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gm1,.gml,.g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.drl,.xln,.txt,.gbr,.ger,.cmp,.sol,.nc,.exc" hidden><b>{{ site.data.kp_i18n[page.lang].fc.drop_btn }}</b><span class="small muted">{{ site.data.kp_i18n[page.lang].fc.drop_hint }}</span></label>
+<div id="fc-out" hidden aria-live="polite"></div>
+<script>window.KP = window.KP || {}; window.KP.fc = {{ site.data.kp_i18n[page.lang].fc | jsonify }};</script>
+</section>
+
+<h2>Free checking tools</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://gerber-viewer.ucamco.com/" target="_blank" rel="noopener">Ucamco Reference Gerber Viewer</a></td><td>Free viewer from the custodian of the Gerber format. Accepts a whole job as a ZIP and runs a syntax check. Gerber only; drill (NC) files are not covered</td><td>A neutral check that your files are valid Gerber</td></tr>
+<tr><td><a href="https://jlcpcb.com/RGE" target="_blank" rel="nofollow noopener noreferrer">JLCPCB Gerber Viewer</a></td><td>JLCPCB's free viewer; shows each layer</td><td>A visual check before ordering from JLCPCB</td></tr>
+<tr><td><a href="https://www.nextpcb.com/dfm-tool" target="_blank" rel="nofollow noopener noreferrer">NextPCB HQDFM</a></td><td>Free viewer plus manufacturability (DFM) analysis. Supports Gerber, ODB++, KiCad and drill files</td><td>Checking trace width, hole size and similar before ordering</td></tr>
+</tbody>
+</table>
+<p class="small muted">Features and supported formats change as the services update; check each site for current details. This site is not affiliated with these services.</p>
+
+<h2>Pre-order checklist</h2>
+<ul>
+<li><b>An outline (board edge) layer exists</b>: without it the board size is undefined.</li>
+<li><b>A drill file exists</b>: Gerbers alone often lack the hole data.</li>
+<li><b>Layer count matches</b>: the number of copper layers equals what you select when ordering.</li>
+<li><b>Units and origin match</b>: Gerber and drill files use the same units (mm/inch) and origin.</li>
+<li><b>Trace/space and hole sizes are within limits</b>: too-fine features can add cost or make the order impossible.</li>
+<li><b>Pads and solder mask openings</b>: pads are not covered by mask.</li>
+<li><b>Silkscreen is not on pads</b>: text over pads makes soldering harder.</li>
+<li><b>Board size matches the order</b>: above 500 mm, check each manufacturer's limit.</li>
+<li><b>Zip only the current files</b>: make sure no stale files are included.</li>
+</ul>
+
+<h2>Common pitfalls</h2>
+<h3>A clean viewer result does not guarantee manufacturing</h3>
+<p>A file can display correctly and still hit a manufacturer's minimum trace width or drill size. Manufacturer DFM checks normally run after you submit the files.</p>
+<h3>Exporting from KiCad</h3>
+<p>Following the manufacturer's published plot and drill settings reduces mismatches. Export all required layers (copper, mask, silkscreen, outline) and the drill files.</p>
+
+<p style="margin-top:28px"><a class="btn" href="{{ '/en/' | relative_url }}">Once your spec is set, compare quotes</a></p>
+<p class="small muted">This article is general information. Confirm availability and minimum values with each manufacturer.</p>
+</div>

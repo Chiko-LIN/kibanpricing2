@@ -1,0 +1,53 @@
+---
+layout: kp
+lang: ja
+nav: filecheck
+title: "ガーバーファイルのチェック方法｜無料ビューアと発注前の確認リスト"
+description: "PCB発注前にガーバーファイルの不備を確認する方法。無料のオンラインビューアとDFMチェックツール、よくあるミスの確認リストをまとめました。"
+scripts: [/assets/kp/kp-gerber.js]
+---
+<div class="prose">
+<h1>ガーバーファイルのチェック方法</h1>
+<p class="lead">発注前にファイルを確認しておくと、「外形がない」「穴が抜けている」といった理由での差し戻しや、再発注の手間を減らせます。ここでは無料で使えるチェックツールと、確認すべき項目をまとめました。</p>
+
+<section class="fc-tool" id="fc-tool">
+<h2>{{ site.data.kp_i18n[page.lang].fc.drop_h }}</h2>
+<p>{{ site.data.kp_i18n[page.lang].fc.drop_lead }}</p>
+<label class="fc-drop" id="fc-drop"><input type="file" id="fc-input" multiple accept=".zip,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gm1,.gml,.g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.drl,.xln,.txt,.gbr,.ger,.cmp,.sol,.nc,.exc" hidden><b>{{ site.data.kp_i18n[page.lang].fc.drop_btn }}</b><span class="small muted">{{ site.data.kp_i18n[page.lang].fc.drop_hint }}</span></label>
+<div id="fc-out" hidden aria-live="polite"></div>
+<script>window.KP = window.KP || {}; window.KP.fc = {{ site.data.kp_i18n[page.lang].fc | jsonify }};</script>
+</section>
+
+<h2>無料のチェックツール</h2>
+<table>
+<thead><tr><th>ツール</th><th>できること</th><th>向いている場面</th></tr></thead>
+<tbody>
+<tr><td><a href="https://gerber-viewer.ucamco.com/" target="_blank" rel="noopener">Ucamco Reference Gerber Viewer</a></td><td>Gerber形式の策定元が提供する無料ビューア。ZIPのまま読み込め、構文チェックも行う。ガーバー以外（ドリルデータ等）は対象外</td><td>ファイルがGerber規格として正しいかを中立に確認したいとき</td></tr>
+<tr><td><a href="https://jlcpcb.com/RGE" target="_blank" rel="nofollow noopener noreferrer">JLCPCB Gerber Viewer</a></td><td>JLCPCBの無料ビューア。各層を表示して確認できる</td><td>JLCPCBへ発注する前の見た目の確認</td></tr>
+<tr><td><a href="https://www.nextpcb.com/dfm-tool" target="_blank" rel="nofollow noopener noreferrer">NextPCB HQDFM</a></td><td>無料のビューアに加え、製造性（DFM）の解析ができる。Gerber、ODB++、KiCad、ドリルファイルに対応</td><td>線幅・穴径などの製造性まで事前に見たいとき</td></tr>
+</tbody>
+</table>
+<p class="small muted">機能や対応形式は各サービスの更新で変わることがあります。最新の内容は各サイトでご確認ください。このサイトは上記のサービスと提携していません。</p>
+
+<h2>発注前の確認リスト</h2>
+<ul>
+<li><b>外形（基板の輪郭）層がある</b>：外形がないと、サイズが決まらず製造できません。</li>
+<li><b>ドリルファイルがある</b>：ガーバーだけで穴のデータが含まれていないケースがよくあります。</li>
+<li><b>層の数が合っている</b>：銅層の数が、発注時に選ぶ層数と一致しているか。</li>
+<li><b>単位と原点が一致している</b>：ガーバーとドリルで単位（mm／inch）や原点がずれていないか。</li>
+<li><b>線幅・線間隔・穴径が製造範囲内</b>：細すぎる線や小さすぎる穴は追加料金や不可の原因になります。</li>
+<li><b>部品パッドとレジストの開口</b>：パッドがレジストで覆われていないか。</li>
+<li><b>シルクがパッド上に乗っていない</b>：文字がパッドに重なるとはんだ付けしにくくなります。</li>
+<li><b>基板サイズが発注内容と同じ</b>：特に500mmを超える場合は、メーカーごとの上限を確認。</li>
+<li><b>ファイルをまとめてZIPにする</b>：不要な古いファイルが混ざっていないか確認。</li>
+</ul>
+
+<h2>つまずきやすいポイント</h2>
+<h3>ツールで問題が出なくても、製造で止まることがある</h3>
+<p>ビューアで正しく表示されても、メーカー固有の最小線幅・最小穴径に当たることがあります。メーカー側のDFMチェックは、発注（ファイル提出）後に行われるのが一般的です。</p>
+<h3>KiCadで出力するとき</h3>
+<p>メーカーが公開している出力設定（プロット設定・ドリル設定）に合わせると、ファイルの不一致が起きにくくなります。必要な層（銅層・レジスト・シルク・外形）と、ドリルファイルの両方を出力してください。</p>
+
+<p style="margin-top:28px"><a class="btn" href="{{ '/' | relative_url }}">仕様が決まったら、見積もりを比較する</a></p>
+<p class="small muted">この記事は一般的な情報です。実際の対応可否や最小値は各メーカーの公式情報をご確認ください。</p>
+</div>

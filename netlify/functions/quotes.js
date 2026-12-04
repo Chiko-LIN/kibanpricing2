@@ -2,6 +2,10 @@ const fetch = require('node-fetch');
 const { baseHeaders, json, getApiBaseUrl, authHeaders, NOT_CONFIGURED } = require('./_lib/backend');
 
 // Only simple identifiers: blocks path traversal like "../admin" or "a/b?x=1".
+const { clientIp, check } = require('./_lib/ratelimit');
+
+// One search polls about every 1.5 s, so allow generous bursts but cap sustained use.
+const RULES = [{ windowMs: 60e3, max: 120 }, { windowMs: 3600e3, max: 1500 }];
 const REQUEST_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 exports.handler = async (event) => {
@@ -9,6 +13,9 @@ exports.handler = async (event) => {
 
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'GET') return json(405, headers, { error: 'Method not allowed' });
+
+  const rl = check('quotes', clientIp(event.headers), RULES);
+  if (!rl.ok) return json(429, { ...headers, 'Retry-After': String(rl.retryAfter) }, { error: 'リクエストが多すぎます。しばらくしてからお試しください。', retry_after: rl.retryAfter });
 
   try {
     const requestId = event.queryStringParameters && event.queryStringParameters.request_id;
