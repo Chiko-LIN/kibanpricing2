@@ -1,6 +1,7 @@
 ---
 key: surface-finish
 order: 6
+article: true
 title: "表面処理（HASL・ENIG・OSP）"
 short: "迷ったら鉛フリーHASL。細かい部品や平坦さが必要ならENIGです。"
 related: [solder-mask, trace-space]

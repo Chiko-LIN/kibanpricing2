@@ -1,0 +1,51 @@
+---
+layout: kp
+lang: en
+nav: guide
+title: PCB Surface Finish Guide: HASL vs ENIG vs OSP
+description: How HASL (leaded and lead-free), ENIG and OSP differ, what they cost and how to choose one for prototype and small-batch PCB orders.
+---
+<div class="prose">
+<p class="small muted"><a href="{{ '/en/guide/#surface-finish' | relative_url }}">← Back to the spec guide</a></p>
+<h1>PCB Surface Finish Guide: HASL vs ENIG vs OSP</h1>
+<p class="lead">The surface finish is the last coating that protects solder pads from oxidation. As a rule of thumb: pick <b>lead-free HASL</b> when unsure, and <b>ENIG</b> when you need fine-pitch parts or a flat surface.</p>
+
+<h2>Comparison of the four finishes</h2>
+<table>
+<thead><tr><th>Item</th><th>HASL (leaded)</th><th>HASL (lead-free)</th><th>ENIG</th><th>OSP</th></tr></thead>
+<tbody>
+<tr><td>Surface flatness</td><td>Somewhat uneven</td><td>Somewhat uneven</td><td>Very flat</td><td>Flat</td></tr>
+<tr><td>Fine pitch / BGA</td><td>Poor</td><td>Poor</td><td>Good</td><td>Good</td></tr>
+<tr><td>Typical price</td><td>Low</td><td>Low</td><td>High</td><td>Low</td></tr>
+<tr><td>Shelf life</td><td>Good</td><td>Good</td><td>Very good</td><td>Short</td></tr>
+<tr><td>RoHS</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p class="small muted">Price and shelf life are general tendencies and vary by manufacturer and specification.</p>
+
+<h2>What each finish is like</h2>
+<h3>HASL (hot air solder leveling)</h3>
+<p>The board is dipped in molten solder and excess is blown off with hot air. It is the most common and cheapest finish, but pads can end up slightly domed, which may cause assembly defects with pitches of 0.5 mm or less and with small chip parts. Both leaded and lead-free exist; lead-free is the safe choice for products.</p>
+<h3>ENIG (electroless nickel immersion gold)</h3>
+<p>A thin gold layer over nickel. The surface is very flat, suiting fine-pitch QFN and BGA, and it resists oxidation well. It costs more. A defect known as "black pad", related to the nickel layer, is occasionally reported, so choose a manufacturer with solid quality control for critical uses.</p>
+<h3>OSP (organic solderability preservative)</h3>
+<p>An organic film protects the copper. It is cheap and flat, but the film degrades with soldering heat, so shelf life is short and it is a poor fit for repeated reflow or double-sided assembly. Best when you will assemble soon after delivery.</p>
+
+<h2>Choosing by use case</h2>
+<ul>
+<li><b>Hand soldering, ordinary parts, prototypes</b>: lead-free HASL</li>
+<li><b>Fine-pitch QFN, BGA, 0402 and smaller</b>: ENIG</li>
+<li><b>Gold contacts (touch pads, wire bonding, board terminals)</b>: ENIG (for true gold fingers, check the separate gold-finger specification)</li>
+<li><b>Assemble right away, lowest cost</b>: OSP</li>
+<li><b>Boards stored for a long time</b>: ENIG</li>
+</ul>
+
+<h2>FAQ</h2>
+<details><summary>How much more does ENIG cost than HASL?</summary><p>Typically tens of percent up to nearly double. Use the quote comparison to change only the surface finish and see the difference.</p></details>
+<details><summary>Do I need ENIG if I only hand-solder?</summary><p>No. HASL is usually enough, and some people find solder wets HASL pads more easily.</p></details>
+<details><summary>Can I use leaded HASL?</summary><p>For personal hobby use it is rarely an issue, but if you sell a product, mind RoHS and similar rules and choose lead-free.</p></details>
+<details><summary>How long can OSP boards wait before assembly?</summary><p>It varies by manufacturer, but a few months is a common guideline. Once the bag is opened, use the boards soon.</p></details>
+
+<p style="margin-top:28px"><a class="btn" href="{{ '/en/' | relative_url }}">Compare quotes with a different finish</a></p>
+<p class="small muted">This article is general information. Confirm actual availability and specs with each manufacturer.</p>
+</div>

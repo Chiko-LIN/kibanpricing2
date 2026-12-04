@@ -1,6 +1,7 @@
 ---
 key: surface-finish
 order: 6
+article: true
 title: "Surface finish (HASL, ENIG, OSP)"
 short: "When in doubt, lead-free HASL. Choose ENIG for fine-pitch parts or flat pads."
 related: [solder-mask, trace-space]
