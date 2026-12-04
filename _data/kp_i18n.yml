@@ -94,6 +94,7 @@ ja:
     related: "あわせて読む"
     cta: "この条件で価格を比較する"
     all: "ガイド一覧へ"
+    more: "詳しく見る →"
     read: "読む"
     note: "目安の情報です。対応範囲や価格はメーカーにより異なります。"
   vendors:
@@ -265,6 +266,7 @@ en:
     related: "Related guides"
     cta: "Compare prices with these specs"
     all: "All guides"
+    more: "Read more →"
     read: "Read"
     note: "General guidance only. Capabilities and prices vary by manufacturer."
   vendors:
