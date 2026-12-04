@@ -4,7 +4,7 @@ ja:
   skip: "本文へスキップ"
   title_default: "Kibanpricing - PCB基板の価格比較"
   desc_default: "PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較できる無料ツール。"
-  nav: {compare: "見積もり比較", guide: "規格ガイド", vendors: "メーカー一覧", method: "価格の見方", updates: "更新情報", about: "運営者情報"}
+  nav: {compare: "見積もり比較", guide: "規格ガイド", filecheck: "ファイルチェック", vendors: "メーカー一覧", method: "価格の見方", updates: "更新情報", about: "運営者情報"}
   menu: "メニュー"
   currency_label: "表示通貨"
   cur_jpy: "¥ 円"
@@ -186,7 +186,7 @@ en:
   skip: "Skip to content"
   title_default: "Kibanpricing - PCB Price Comparison"
   desc_default: "Get PCB quotes from several manufacturers at once and compare totals including shipping. Free, no sign-up."
-  nav: {compare: "Compare quotes", guide: "Spec guide", vendors: "Manufacturers", method: "How prices work", updates: "Updates", about: "About"}
+  nav: {compare: "Compare quotes", guide: "Spec guide", filecheck: "File check", vendors: "Manufacturers", method: "How prices work", updates: "Updates", about: "About"}
   menu: "Menu"
   currency_label: "Display currency"
   cur_jpy: "¥ JPY"
