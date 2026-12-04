@@ -43,11 +43,16 @@ exports.handler = async (event) => {
 
     const response = await fetch(`${apiBaseUrl}/get-quotes`, {
       method: 'POST',
-      headers: authHeaders(),
+      // The backend rate-limits per visitor, so tell it who the visitor is (it trusts this only with a valid API key).
+      headers: { ...authHeaders(), 'X-Client-IP': clientIp(event.headers) },
       body: JSON.stringify(params), // backend expects the quote fields at the top level
       timeout: 15000
     });
 
+    if (response.status === 429) {
+      const wait = String(parseInt(response.headers.get('retry-after'), 10) || 60);
+      return json(429, { ...headers, 'Retry-After': wait }, { error: 'リクエストが多すぎます。しばらくしてからお試しください。', retry_after: +wait });
+    }
     if (response.status === 422) {
       // Unsupported option etc. - safe to show: the backend only describes the user's own input
       const detail = await response.json().catch(() => ({}));
