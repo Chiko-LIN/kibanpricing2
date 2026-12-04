@@ -235,7 +235,6 @@
 
   // ---------- init ----------
   document.addEventListener('DOMContentLoaded', function () {
-    document.body.setAttribute('data-needs-rate', '1');
     if (KP.fillForm) KP.fillForm(q);
     $('spec').textContent = valid() ? specText() : '';
     $('edit-btn').addEventListener('click', function () {
@@ -258,6 +257,7 @@
       if (a && window.kpTrack) kpTrack('vendor_click', { vendor: a.getAttribute('data-vendor'), total_usd: a.getAttribute('data-total') });
     });
     document.addEventListener('kp:currency', function () { rateNote(); render(); });
+    KP.getRate(); // 為替レート取得（完了すると kp:currency が発火して再描画される）
 
     if (!valid()) {
       $('edit-panel').hidden = false;
