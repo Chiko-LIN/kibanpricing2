@@ -1,6 +1,8 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var esc = KP.esc, base = KP.base || '';
+  var esc = KP.esc, base = KP.base || '', T = KP.t;
+  var SEP = KP.lang === 'en' ? ' · ' : '・';
+  function tpl(str, o) { return String(str).replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
   var qs = new URLSearchParams(location.search);
   var q = {}; qs.forEach(function (v, k) { q[k] = v; });
   var demo = q.demo === '1';
@@ -21,7 +23,8 @@
     return d;
   }
   function fmtDate(d) {
-    return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '日月火水木金土'[d.getDay()] + ')頃';
+    if (KP.lang === 'en') return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', weekday: 'short' });
+    return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '日月火水木金土'[d.getDay()] + ')';
   }
   function num(x) { var n = parseFloat(x); return isFinite(n) ? n : null; }
   function qtyN() { return Math.max(1, parseInt(q.qty, 10) || 1); }
@@ -43,11 +46,11 @@
   // ---------- spec / form ----------
   function specText() {
     var u = q.unit === 'inch' ? 'inch' : 'mm';
-    var c = { Green: '緑', Red: '赤', Blue: '青', Black: '黒', White: '白', Yellow: '黄' }[q.color || 'Green'] || '';
-    var bits = [(q.layer || 2) + '層', (q.length || '') + '×' + (q.width || '') + u, qtyN() + '枚', (q.thickness || '1.6') + 'mm'];
+    var c = T.colors[q.color || 'Green'] || '';
+    var bits = [tpl(T.spec_layers, { n: q.layer || 2 }), (q.length || '') + '×' + (q.width || '') + u, tpl(T.spec_qty, { n: qtyN() }), (q.thickness || '1.6') + 'mm'];
     if (q.color) bits.push(c);
     if (q.surface_finish) bits.push(q.surface_finish);
-    return bits.join('・');
+    return bits.join(SEP);
   }
   function toParams() {
     var k = q.unit === 'inch' ? 25.4 : 1;
@@ -100,42 +103,42 @@
     var focus = document.activeElement && document.activeElement.getAttribute('data-k');
     var h = list.map(function (r) {
       var v = r.v, c = r.c, tags = '';
-      if (b.cheap === r) tags += '<span class="badge badge--cheap">最安</span>';
-      if (b.fast === r) tags += '<span class="badge badge--fast">最速</span>';
-      if (b.val === r) tags += '<span class="badge badge--value">コスパ</span>';
-      if (v.sponsored) tags += '<span class="badge badge--pr">PR</span>';
+      if (b.cheap === r) tags += '<span class="badge badge--cheap">' + esc(T.cheap) + '</span>';
+      if (b.fast === r) tags += '<span class="badge badge--fast">' + esc(T.fast) + '</span>';
+      if (b.val === r) tags += '<span class="badge badge--value">' + esc(T.value) + '</span>';
+      if (v.sponsored) tags += '<span class="badge badge--pr">' + esc(T.pr) + '</span>';
       var key = esc(v.name);
       var pcbOpts = (r.data.PCB || []).map(function (p, i) {
-        return '<option value="' + i + '"' + (i === r.pi ? ' selected' : '') + '>' + esc(p.type || 'Standard') + '・' + KP.fmtMoney(p.price_usd) + '</option>';
+        return '<option value="' + i + '"' + (i === r.pi ? ' selected' : '') + '>' + esc(p.type || T.demo_std) + SEP + KP.fmtMoney(p.price_usd) + '</option>';
       }).join('');
       var cars = (r.data.logistic && r.data.logistic.carriers) || [];
       var carOpts = cars.map(function (x, i) {
-        return '<option value="' + i + '"' + (i === r.ci ? ' selected' : '') + '>' + esc(x.name || '配送') + '・' + KP.fmtMoney(x.money) + '</option>';
+        return '<option value="' + i + '"' + (i === r.ci ? ' selected' : '') + '>' + esc(x.name || T.ship_default) + SEP + KP.fmtMoney(x.money) + '</option>';
       }).join('');
       var go = v.slug ? KP.goUrl(v.slug) : null;
       return '<article class="q-row' + (b.cheap === r ? ' best' : '') + '">' +
         '<div class="q-vendor"><span class="mono" style="background:' + esc(v.color) + '">' + esc(String(v.name).charAt(0)) + '</span><div><b>' + esc(v.name) + '</b>' +
-        '<span class="s">' + esc([v.country, v.city].filter(Boolean).join('・')) + (v.japanese_site ? '・日本語サイト' : '') + '</span>' +
+        '<span class="s">' + esc((KP.lang === 'en' ? [v.country_en, v.city_en] : [v.country, v.city]).filter(Boolean).join(KP.lang === 'en' ? ', ' : SEP)) + (v.japanese_site ? (KP.lang === 'en' ? ', ' : SEP) + esc(T.jp_site) : '') + '</span>' +
         (tags ? '<div class="badges">' + tags + '</div>' : '') + '</div></div>' +
-        '<div class="q-opts"><div><label>基板オプション</label><select data-k="p:' + key + '">' + pcbOpts + '</select></div>' +
-        (cars.length ? '<div><label>配送方法</label><select data-k="c:' + key + '">' + carOpts + '</select></div>' : '<div class="q-sub">配送料は購入手続き時に計算されます</div>') + '</div>' +
+        '<div class="q-opts"><div><label>' + esc(T.pcb_opt) + '</label><select data-k="p:' + key + '">' + pcbOpts + '</select></div>' +
+        (cars.length ? '<div><label>' + esc(T.ship_opt) + '</label><select data-k="c:' + key + '">' + carOpts + '</select></div>' : '<div class="q-sub">' + esc(T.ship_later) + '</div>') + '</div>' +
         '<div class="q-price"><div class="q-total">' + KP.fmtMoney(c.total) + '</div>' +
-        '<div class="q-sub">' + (c.hasShip ? '送料込み' : '送料別') + '・単価 ' + KP.fmtMoney(c.unit) + '</div>' +
-        '<div class="q-sub">' + (c.days != null ? '約' + c.days + '日・' + fmtDate(addBiz(c.days)) : '納期は各社サイトで確認') + '</div>' +
-        (go ? '<a class="btn btn--sm" href="' + go + '" target="_blank" rel="nofollow noopener noreferrer" data-vendor="' + esc(v.slug) + '" data-total="' + c.total + '">注文する →</a>' : '') +
+        '<div class="q-sub">' + esc(c.hasShip ? T.with_ship : T.without_ship) + ' · ' + esc(T.unit_price) + ' ' + KP.fmtMoney(c.unit) + '</div>' +
+        '<div class="q-sub">' + esc(c.days != null ? tpl(T.eta, { n: c.days, date: fmtDate(addBiz(c.days)) }) : T.eta_unknown) + '</div>' +
+        (go ? '<a class="btn btn--sm" href="' + go + '" target="_blank" rel="nofollow noopener noreferrer" data-vendor="' + esc(v.slug) + '" data-total="' + c.total + '">' + esc(T.order) + '</a>' : '') +
         '</div></article>';
     }).join('');
     var sk = pending.map(function () { return '<div class="skeleton" aria-hidden="true"></div>'; }).join('');
     $('results').innerHTML = h + sk;
-    if (!h && !sk && finished) $('results').innerHTML = '<div class="notice">条件に合うメーカーがありませんでした。条件を変更してお試しください。</div>';
+    if (!h && !sk && finished) $('results').innerHTML = '<div class="notice">' + esc(T.none_match) + '</div>';
 
     $('failed').hidden = failed.length === 0;
-    $('failed-sum').textContent = '取得できなかったメーカー（' + failed.length + '社）';
-    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>：' + esc(f.msg) + '</li>'; }).join('');
+    $('failed-sum').textContent = tpl(T.failed_sum, { n: failed.length });
+    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + '</li>'; }).join('');
     $('filters').hidden = Object.keys(rows).length === 0;
     var done = expected - pending.length;
     $('progress').hidden = finished;
-    $('progress-text').textContent = done + ' / ' + expected + ' 社 取得済み';
+    $('progress-text').textContent = tpl(T.progress, { done: done, total: expected });
     $('progress-bar').style.width = (expected ? done / expected * 100 : 0) + '%';
     if (focus) { var f = document.querySelector('[data-k="' + focus.replace(/"/g, '\\"') + '"]'); if (f) f.focus(); }
   }
@@ -143,7 +146,7 @@
   function rateNote() {
     var el = $('rate-note');
     if (KP.currency !== 'JPY') { el.textContent = ''; return; }
-    el.textContent = ' 為替：1 USD = ¥' + Math.round(KP.rate * 100) / 100 + (KP.rateInfo.fallback ? '（目安レート）' : '');
+    el.textContent = ' ' + tpl(T.rate, { rate: Math.round(KP.rate * 100) / 100 }) + (KP.rateInfo.fallback ? T.rate_approx : '');
   }
 
   // ---------- data intake ----------
@@ -155,7 +158,7 @@
     var hasCars = Array.isArray(cars) && cars.length > 0;
     failed = failed.filter(function (f) { return f.v.name !== v.name; });
     delete rows[v.name];
-    if (!hasPcb) { failed.push({ v: v, msg: data.error || '見積もりを取得できませんでした' }); return; }
+    if (!hasPcb) { failed.push({ v: v, msg: data.error || T.no_quote }); return; }
     var r = { v: v, data: data };
     r.pi = pickCheapest(data.PCB, function (p) { return num(p.price_usd); });
     r.ci = hasCars ? pickCheapest(cars, function (x) { return num(x.money); }) : 0;
@@ -165,7 +168,7 @@
   }
   function finish() {
     finished = true;
-    pending.forEach(function (v) { failed.push({ v: v, msg: '回答がありませんでした' }); });
+    pending.forEach(function (v) { failed.push({ v: v, msg: T.no_answer }); });
     pending = [];
     render();
     if (window.kpTrack) kpTrack('quote_result_view', { count: Object.keys(rows).length });
@@ -173,7 +176,7 @@
   function showError(msg) {
     finished = true; pending = [];
     $('progress').hidden = true;
-    $('results').innerHTML = '<div class="notice err"><p>' + esc(msg) + '</p><button class="btn btn--sm" type="button" id="retry">再試行</button></div>';
+    $('results').innerHTML = '<div class="notice err"><p>' + esc(msg) + '</p><button class="btn btn--sm" type="button" id="retry">' + esc(T.retry) + '</button></div>';
     var rt = $('retry'); if (rt) rt.addEventListener('click', function () { location.reload(); });
   }
 
@@ -182,27 +185,27 @@
     fetch(base + '/api/get-quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ params: toParams() }) })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
-          if (r.status === 503) throw new Error('現在、見積もりサービスを準備中です。しばらくしてからお試しください。');
-          if (!r.ok) throw new Error(d.error || '見積もりの取得に失敗しました。');
-          if (!d.request_id) throw new Error('リクエストIDを取得できませんでした。');
+          if (r.status === 503) throw new Error(T.err_503);
+          if (!r.ok) throw new Error(d.error || T.err_generic);
+          if (!d.request_id) throw new Error(T.err_noid);
           return d.request_id;
         });
       })
       .then(poll)
-      .catch(function (e) { showError(e.message || '見積もりの取得に失敗しました。'); });
+      .catch(function (e) { showError(e.message || T.err_generic); });
   }
   function poll(id) {
     var n = 0;
     pollT = setInterval(function () {
-      if (++n > 60) { clearInterval(pollT); showError('時間がかかっています。再読み込みしてください。'); return; }
+      if (++n > 60) { clearInterval(pollT); showError(T.err_slow); return; }
       fetch(base + '/api/quotes?request_id=' + encodeURIComponent(id))
         .then(function (r) { if (!r.ok) throw new Error('poll'); return r.json(); })
         .then(function (d) {
-          if (d.status === 'failed') { clearInterval(pollT); showError('見積もりの取得に失敗しました。'); return; }
+          if (d.status === 'failed') { clearInterval(pollT); showError(T.err_generic); return; }
           if (d.quotes && typeof d.quotes === 'object') Object.keys(d.quotes).forEach(function (k) { if (d.quotes[k]) ingest(k, d.quotes[k]); });
           if (d.status === 'completed') { clearInterval(pollT); finish(); } else render();
         })
-        .catch(function () { clearInterval(pollT); showError('結果の取得に失敗しました。再読み込みしてください。'); });
+        .catch(function () { clearInterval(pollT); showError(T.err_poll); });
     }, 1500);
   }
 
@@ -213,9 +216,9 @@
     var out = {}, i = 0;
     Object.keys(base).forEach(function (k) {
       var vd = KP.vendorFor(k), p = base[k] * mult;
-      if (k === 'pcbcart') { out[vd.name] = { PCB: [], error: 'デモ：この仕様には対応していません' }; return; }
+      if (k === 'pcbcart') { out[vd.name] = { PCB: [], error: T.demo_err }; return; }
       out[vd.name] = {
-        PCB: [{ type: '標準', price_usd: p.toFixed(2), delivery_days: 3 + (i % 3) }, { type: '特急', price_usd: (p * 1.8).toFixed(2), delivery_days: 2 }],
+        PCB: [{ type: T.demo_std, price_usd: p.toFixed(2), delivery_days: 3 + (i % 3) }, { type: T.demo_rush, price_usd: (p * 1.8).toFixed(2), delivery_days: 2 }],
         logistic: { carriers: [{ name: 'Economy', money: (6 + i).toFixed(2), days: '8-12 business days' }, { name: 'DHL', money: (18 + i * 2).toFixed(2), days: '3-5 business days' }] }
       };
       i++;
@@ -239,7 +242,7 @@
       var p = $('edit-panel'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', String(!p.hidden));
     });
     $('copy-btn').addEventListener('click', function () {
-      var b = this, ok = function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = 'URLをコピー'; }, 1800); };
+      var b = this, ok = function () { b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1800); };
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(ok, ok); else ok();
     });
     document.querySelectorAll('input[name=sort]').forEach(function (r) { r.addEventListener('change', render); });
@@ -258,7 +261,7 @@
 
     if (!valid()) {
       $('edit-panel').hidden = false;
-      $('results').innerHTML = '<div class="notice">条件を入力して「価格を比較する」を押してください。</div>';
+      $('results').innerHTML = '<div class="notice">' + esc(T.need_input) + '</div>';
       return;
     }
     pending = (KP.vendors || []).filter(function (v) { return v.quoting; });

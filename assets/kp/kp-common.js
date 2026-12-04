@@ -33,7 +33,7 @@
   KP.fmtMoney = function (usd) {
     var n = parseFloat(usd);
     if (!isFinite(n)) return '—';
-    if (KP.currency === 'JPY') return '¥' + Math.round(n * KP.rate).toLocaleString('ja-JP');
+    if (KP.currency === 'JPY') return '¥' + Math.round(n * KP.rate).toLocaleString(KP.lang === 'en' ? 'en-US' : 'ja-JP');
     return '$' + n.toFixed(2);
   };
 
@@ -72,6 +72,8 @@
       b.addEventListener('click', function () { KP.setCurrency(b.getAttribute('data-currency')); });
     });
     syncSwitch();
+    // 言語切り替えリンクに現在の検索条件を引き継ぐ
+    document.querySelectorAll('a[data-keep-query]').forEach(function (a) { a.href = a.getAttribute('href') + location.search; });
     if (document.body.hasAttribute('data-needs-rate')) KP.getRate();
   });
 })();

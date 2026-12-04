@@ -1,5 +1,6 @@
 ---
 layout: kp
+lang: ja
 title: 運営者情報
 permalink: /about/
 ---

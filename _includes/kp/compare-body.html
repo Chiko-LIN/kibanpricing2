@@ -1,0 +1,35 @@
+{%- assign lang = page.lang | default: 'ja' -%}{%- assign t = site.data.kp_i18n[lang].compare -%}
+<div class="page-head"><div class="wrap">
+  <div class="summary">
+    <div><h1>{{ t.title }}</h1><div class="spec" id="spec"></div></div>
+    <div class="acts">
+      <button class="btn btn--ghost btn--sm" type="button" id="edit-btn" aria-expanded="false">{{ t.edit }}</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="copy-btn">{{ t.copy }}</button>
+    </div>
+  </div>
+  <div class="panel edit-panel" id="edit-panel" hidden>{% include kp/quote-form.html open=true %}</div>
+</div></div>
+<div class="wrap">
+  <div class="compare-grid">
+    <aside class="panel filters" id="filters" hidden>
+      <fieldset><legend>{{ t.sort_h }}</legend>
+        <label><input type="radio" name="sort" value="total" checked> {{ t.sort_total }}</label>
+        <label><input type="radio" name="sort" value="days"> {{ t.sort_days }}</label>
+        <label><input type="radio" name="sort" value="unit"> {{ t.sort_unit }}</label>
+      </fieldset>
+      <fieldset><legend>{{ t.eta_h }}</legend>
+        <select id="maxdays" aria-label="{{ t.maxdays_label }}">
+          <option value="0">{{ t.eta_any }}</option>{% assign ds = "7,10,14,21" | split: "," %}{% for d in ds %}<option value="{{ d }}">{{ d }} {{ t.eta_n }}</option>{% endfor %}
+        </select>
+      </fieldset>
+    </aside>
+    <section>
+      <div id="demo-banner" class="demo-banner" hidden>{{ t.demo }}</div>
+      <div id="progress" class="progress" hidden><span id="progress-text"></span><div class="bar"><i id="progress-bar"></i></div></div>
+      <div id="results" aria-live="polite"></div>
+      <details class="failed" id="failed" hidden><summary id="failed-sum"></summary><ul id="failed-list"></ul></details>
+      {% include kp/ad-slot.html position="results-bottom" %}
+      <p class="small muted" style="margin-top:16px">{{ t.disclaimer }}<span id="rate-note"></span></p>
+    </section>
+  </div>
+</div>

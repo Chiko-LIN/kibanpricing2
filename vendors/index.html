@@ -1,26 +1,8 @@
 ---
 layout: kp
+lang: ja
 nav: vendors
 title: PCBメーカー一覧
 description: 比較対象のPCBメーカー一覧。所在地・日本語サイトの有無・見積もり対応状況を確認できます。
 ---
-<div class="page-head"><div class="wrap"><h1 style="color:#fff;margin:0">PCBメーカー一覧</h1><p class="spec" style="margin:4px 0 0;color:#bfeede">比較対象のメーカーと、見積もり対応状況です。</p></div></div>
-<div class="wrap section">
-  <div class="vendor-grid">
-    {%- for v in site.data.vendors %}
-    <article class="vcard">
-      <div class="q-vendor"><span class="mono" style="background:{{ v.color }}">{{ v.name | slice: 0 }}</span>
-        <div><h3>{{ v.name }}</h3><span class="muted small">{{ v.country }}・{{ v.city }}</span></div></div>
-      <p class="small" style="margin:0">{{ v.summary }}</p>
-      <div>
-        {%- if v.japanese_site %}<span class="tag">日本語サイト</span>{% endif %}
-        {%- if v.quoting %}<span class="tag">見積もり対応</span>{% else %}<span class="tag tag--gray">見積もり対応予定</span>{% endif %}
-      </div>
-      <div class="acts">
-        <a class="btn btn--ghost btn--sm" href="{{ '/vendors/' | append: v.slug | append: '/' | relative_url }}">詳細を見る</a>
-        {%- if v.quoting %}<a class="btn btn--sm" href="{{ '/compare/?length=100&width=100&unit=mm&layer=2&qty=10&thickness=1.6' | relative_url }}">比較する</a>{% endif %}
-      </div>
-    </article>
-    {%- endfor %}
-  </div>
-</div>
+{% include kp/vendors-list.html %}

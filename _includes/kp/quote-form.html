@@ -1,19 +1,21 @@
-<form id="quote-form" class="quote-form" action="{{ '/compare/' | relative_url }}" method="get">
+{%- assign lang = page.lang | default: 'ja' -%}{%- assign ft = site.data.kp_i18n[lang].form -%}
+{%- assign pre = '' -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- endif -%}
+<form id="quote-form" class="quote-form" action="{{ pre | append: '/compare/' | relative_url }}" method="get">
   <div class="row">
     <div class="field">
-      <span class="lbl">サイズ（長さ × 幅）<span class="hint" title="基板の外形寸法です。">?</span></span>
+      <span class="lbl">{{ ft.size }}<span class="hint" title="{{ ft.size_hint }}">?</span></span>
       <div class="size">
-        <input type="number" name="length" value="100" min="1" step="0.1" required aria-label="長さ">
+        <input type="number" name="length" value="100" min="1" step="0.1" required aria-label="{{ ft.length }}">
         <span>×</span>
-        <input type="number" name="width" value="100" min="1" step="0.1" required aria-label="幅">
+        <input type="number" name="width" value="100" min="1" step="0.1" required aria-label="{{ ft.width }}">
       </div>
-      <div class="seg" style="margin-top:8px" role="radiogroup" aria-label="単位">
+      <div class="seg" style="margin-top:8px" role="radiogroup" aria-label="{{ ft.unit }}">
         <input type="radio" name="unit" id="u-mm" value="mm" checked><label for="u-mm">mm</label>
         <input type="radio" name="unit" id="u-in" value="inch"><label for="u-in">inch</label>
       </div>
     </div>
     <div class="field">
-      <label for="qty">数量（枚）</label>
+      <label for="qty">{{ ft.qty }}</label>
       <input type="number" id="qty" name="qty" value="10" min="1" step="1" required>
       <div class="chips" data-qty-chips>
         {% assign qtys = "5,10,20,50,100" | split: "," %}{% for q in qtys %}<button type="button" data-qty="{{ q }}">{{ q }}</button>{% endfor %}
@@ -22,61 +24,61 @@
   </div>
 
   <div class="field">
-    <span class="lbl">層数</span>
-    <div class="seg" role="radiogroup" aria-label="層数">
+    <span class="lbl">{{ ft.layers }}</span>
+    <div class="seg" role="radiogroup" aria-label="{{ ft.layers }}">
       {% assign layers = "1,2,4,6,8,10" | split: "," %}{% for l in layers %}
-      <input type="radio" name="layer" id="l-{{ l }}" value="{{ l }}"{% if l == "2" %} checked{% endif %}><label for="l-{{ l }}">{{ l }}層</label>
+      <input type="radio" name="layer" id="l-{{ l }}" value="{{ l }}"{% if l == "2" %} checked{% endif %}><label for="l-{{ l }}">{{ l }}{{ ft.layer_suffix }}</label>
       {% endfor %}
     </div>
   </div>
 
   <div class="field">
-    <span class="lbl">板厚 (mm)<span class="hint" title="標準は1.6mmです。">?</span></span>
-    <div class="seg" role="radiogroup" aria-label="板厚">
-      {% assign thicks = "0.4,0.6,0.8,1.0,1.2,1.6,2.0" | split: "," %}{% for t in thicks %}
-      <input type="radio" name="thickness" id="t-{{ t }}" value="{{ t }}"{% if t == "1.6" %} checked{% endif %}><label for="t-{{ t }}">{{ t }}</label>
+    <span class="lbl">{{ ft.thickness }}<span class="hint" title="{{ ft.thickness_hint }}">?</span></span>
+    <div class="seg" role="radiogroup" aria-label="{{ ft.thickness }}">
+      {% assign thicks = "0.4,0.6,0.8,1.0,1.2,1.6,2.0" | split: "," %}{% for x in thicks %}
+      <input type="radio" name="thickness" id="t-{{ x }}" value="{{ x }}"{% if x == "1.6" %} checked{% endif %}><label for="t-{{ x }}">{{ x }}</label>
       {% endfor %}
     </div>
   </div>
 
   <details class="advanced"{% if include.open %} open{% endif %}>
-    <summary>詳細オプション（表面処理・色・銅厚・線幅）</summary>
+    <summary>{{ ft.advanced }}</summary>
     <div class="field">
-      <span class="lbl">ソルダーマスク色</span>
-      <div class="swatches" role="radiogroup" aria-label="ソルダーマスク色">
-        {% assign colors = "Green:緑:#1b8a3a,Red:赤:#d23b2e,Blue:青:#2457c5,Black:黒:#111,White:白:#fff,Yellow:黄:#f2d230" | split: "," %}
+      <span class="lbl">{{ ft.mask }}</span>
+      <div class="swatches" role="radiogroup" aria-label="{{ ft.mask }}">
+        {% assign colors = "Green:#1b8a3a,Red:#d23b2e,Blue:#2457c5,Black:#111,White:#fff,Yellow:#f2d230" | split: "," %}
         {% for c in colors %}{% assign p = c | split: ":" %}
-        <input type="radio" name="color" id="c-{{ p[0] }}" value="{{ p[0] }}"{% if p[0] == "Green" %} checked{% endif %}><label for="c-{{ p[0] }}"><i class="sw" style="background:{{ p[2] }}"></i>{{ p[1] }}</label>
+        <input type="radio" name="color" id="c-{{ p[0] }}" value="{{ p[0] }}"{% if p[0] == "Green" %} checked{% endif %}><label for="c-{{ p[0] }}"><i class="sw" style="background:{{ p[1] }}"></i>{{ ft.colors[p[0]] }}</label>
         {% endfor %}
       </div>
     </div>
     <div class="field">
-      <span class="lbl">シルク色</span>
-      <div class="seg" role="radiogroup" aria-label="シルク色">
-        <input type="radio" name="silkscreen" id="s-White" value="White" checked><label for="s-White">白</label>
-        <input type="radio" name="silkscreen" id="s-Black" value="Black"><label for="s-Black">黒</label>
-        <input type="radio" name="silkscreen" id="s-None" value="None"><label for="s-None">なし</label>
+      <span class="lbl">{{ ft.silk }}</span>
+      <div class="seg" role="radiogroup" aria-label="{{ ft.silk }}">
+        <input type="radio" name="silkscreen" id="s-White" value="White" checked><label for="s-White">{{ ft.silks.White }}</label>
+        <input type="radio" name="silkscreen" id="s-Black" value="Black"><label for="s-Black">{{ ft.silks.Black }}</label>
+        <input type="radio" name="silkscreen" id="s-None" value="None"><label for="s-None">{{ ft.silks.None }}</label>
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label for="surface_finish">表面処理</label>
+        <label for="surface_finish">{{ ft.finish }}</label>
         <select id="surface_finish" name="surface_finish">
-          <option value="HASL Lead Free" selected>HASL（鉛フリー）</option>
-          <option value="HASL with Lead">HASL（有鉛）</option>
-          <option value="ENIG">ENIG（無電解金）</option>
-          <option value="OSP">OSP</option>
+          <option value="HASL Lead Free" selected>{{ ft.finishes["HASL Lead Free"] }}</option>
+          <option value="HASL with Lead">{{ ft.finishes["HASL with Lead"] }}</option>
+          <option value="ENIG">{{ ft.finishes.ENIG }}</option>
+          <option value="OSP">{{ ft.finishes.OSP }}</option>
         </select>
       </div>
       <div class="field">
-        <label for="outer_cu">外層銅厚</label>
+        <label for="outer_cu">{{ ft.cu }}</label>
         <select id="outer_cu" name="outer_cu">
           <option value="0.5">0.5 oz</option><option value="1" selected>1 oz</option>
           <option value="2">2 oz</option><option value="3">3 oz</option>
         </select>
       </div>
       <div class="field">
-        <label for="line_weight">最小線幅/線間</label>
+        <label for="line_weight">{{ ft.trace }}</label>
         <select id="line_weight" name="line_weight">
           <option value="3/3mil">3/3 mil</option><option value="4/4mil">4/4 mil</option>
           <option value="5/5mil">5/5 mil</option><option value="6/6mil" selected>6/6 mil</option>
@@ -86,6 +88,6 @@
     </div>
   </details>
 
-  <div class="ship">配送先：<b>日本</b>（送料は各メーカーの配送オプションから選べます）</div>
-  <button class="btn btn--block" type="submit">価格を比較する</button>
+  <div class="ship">{{ ft.ship }}</div>
+  <button class="btn btn--block" type="submit">{{ ft.submit }}</button>
 </form>
