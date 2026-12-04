@@ -1,0 +1,9 @@
+{%- comment -%}
+  広告枠（収益化用の予約スロット）。site.kp.ads_enabled が false の間は何も出力しない。
+  使い方: {% include kp/ad-slot.html position="results-top" %}
+{%- endcomment -%}
+{%- if site.kp.ads_enabled -%}
+<aside class="ad-slot" data-ad-position="{{ include.position }}" aria-label="広告">
+  <span class="ad-slot__label">広告</span>
+</aside>
+{%- endif -%}
