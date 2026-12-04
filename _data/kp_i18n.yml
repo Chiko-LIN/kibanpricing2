@@ -85,11 +85,10 @@ ja:
     layer_suffix: "層"
     thickness: "板厚 (mm)"
     thickness_hint: "標準は1.6mmです。"
-    advanced: "詳細オプション（表面処理・色・銅厚・線幅）"
+    advanced: "詳細オプション（銅厚・線幅）"
     mask: "ソルダーマスク色"
     colors: {Green: "緑", Red: "赤", Blue: "青", Black: "黒", White: "白", Yellow: "黄"}
-    silk: "シルク色"
-    silks: {White: "白", Black: "黒", None: "なし"}
+    std_note: "上記以外の仕様（金手指・拼板・ハーフホール・ステンシル・認証など）は各メーカーの標準仕様で見積もります。特殊仕様はメーカーのサイトで個別にご確認ください。"
     finish: "表面処理"
     finishes: {"HASL Lead Free": "HASL（鉛フリー）", "HASL with Lead": "HASL（有鉛）", ENIG: "ENIG（無電解金）", OSP: "OSP"}
     cu: "外層銅厚"
@@ -289,11 +288,10 @@ en:
     layer_suffix: "L"
     thickness: "Thickness (mm)"
     thickness_hint: "1.6mm is the standard."
-    advanced: "Advanced options (finish, color, copper, trace width)"
+    advanced: "Advanced options (copper, trace width)"
     mask: "Solder mask color"
     colors: {Green: "Green", Red: "Red", Blue: "Blue", Black: "Black", White: "White", Yellow: "Yellow"}
-    silk: "Silkscreen color"
-    silks: {White: "White", Black: "Black", None: "None"}
+    std_note: "Anything not listed (gold fingers, panelization, castellated holes, stencil, certificates, etc.) is quoted at each manufacturer's standard spec. Check the manufacturer's site for special requirements."
     finish: "Surface finish"
     finishes: {"HASL Lead Free": "HASL (lead-free)", "HASL with Lead": "HASL (leaded)", ENIG: "ENIG (immersion gold)", OSP: "OSP"}
     cu: "Outer copper weight"

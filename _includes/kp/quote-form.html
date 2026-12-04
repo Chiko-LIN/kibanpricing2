@@ -47,6 +47,26 @@
   </div>
 
   <div class="field">
+      <label for="surface_finish">{{ ft.finish }}{% include kp/hint.html k="surface-finish" %}</label>
+      <select id="surface_finish" name="surface_finish">
+        <option value="HASL Lead Free" selected>{{ ft.finishes["HASL Lead Free"] }}</option>
+        <option value="HASL with Lead">{{ ft.finishes["HASL with Lead"] }}</option>
+        <option value="ENIG">{{ ft.finishes.ENIG }}</option>
+        <option value="OSP">{{ ft.finishes.OSP }}</option>
+      </select>
+    </div>
+
+<div class="field">
+    <span class="lbl">{{ ft.mask }}{% include kp/hint.html k="solder-mask" %}</span>
+    <div class="swatches" role="radiogroup" aria-label="{{ ft.mask }}">
+      {% assign colors = "Green:#1b8a3a,Red:#d23b2e,Blue:#2457c5,Black:#111,White:#fff,Yellow:#f2d230" | split: "," %}
+      {% for c in colors %}{% assign p = c | split: ":" %}
+      <input type="radio" name="color" id="c-{{ p[0] }}" value="{{ p[0] }}"{% if p[0] == "Green" %} checked{% endif %}><label for="c-{{ p[0] }}"><i class="sw" style="background:{{ p[1] }}"></i>{{ ft.colors[p[0]] }}</label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="field">
     <label for="max_days">{{ ft.maxdays }}{% include kp/hint.html k="lead-time" %}</label>
     <select id="max_days" name="max_days">
       <option value="0" selected>{{ ft.maxdays_any }}</option>
@@ -56,33 +76,7 @@
 
   <details class="advanced"{% if include.open %} open{% endif %}>
     <summary>{{ ft.advanced }}</summary>
-    <div class="field">
-      <span class="lbl">{{ ft.mask }}{% include kp/hint.html k="solder-mask" %}</span>
-      <div class="swatches" role="radiogroup" aria-label="{{ ft.mask }}">
-        {% assign colors = "Green:#1b8a3a,Red:#d23b2e,Blue:#2457c5,Black:#111,White:#fff,Yellow:#f2d230" | split: "," %}
-        {% for c in colors %}{% assign p = c | split: ":" %}
-        <input type="radio" name="color" id="c-{{ p[0] }}" value="{{ p[0] }}"{% if p[0] == "Green" %} checked{% endif %}><label for="c-{{ p[0] }}"><i class="sw" style="background:{{ p[1] }}"></i>{{ ft.colors[p[0]] }}</label>
-        {% endfor %}
-      </div>
-    </div>
-    <div class="field">
-      <span class="lbl">{{ ft.silk }}{% include kp/hint.html k="silkscreen" %}</span>
-      <div class="seg" role="radiogroup" aria-label="{{ ft.silk }}">
-        <input type="radio" name="silkscreen" id="s-White" value="White" checked><label for="s-White">{{ ft.silks.White }}</label>
-        <input type="radio" name="silkscreen" id="s-Black" value="Black"><label for="s-Black">{{ ft.silks.Black }}</label>
-        <input type="radio" name="silkscreen" id="s-None" value="None"><label for="s-None">{{ ft.silks.None }}</label>
-      </div>
-    </div>
     <div class="row">
-      <div class="field">
-        <label for="surface_finish">{{ ft.finish }}{% include kp/hint.html k="surface-finish" %}</label>
-        <select id="surface_finish" name="surface_finish">
-          <option value="HASL Lead Free" selected>{{ ft.finishes["HASL Lead Free"] }}</option>
-          <option value="HASL with Lead">{{ ft.finishes["HASL with Lead"] }}</option>
-          <option value="ENIG">{{ ft.finishes.ENIG }}</option>
-          <option value="OSP">{{ ft.finishes.OSP }}</option>
-        </select>
-      </div>
       <div class="field">
         <label for="outer_cu">{{ ft.cu }}{% include kp/hint.html k="copper-weight" %}</label>
         <select id="outer_cu" name="outer_cu">
@@ -102,5 +96,6 @@
   </details>
 
   <div class="ship">{{ ft.ship }}</div>
+  <p class="small muted std-note">{{ ft.std_note }}</p>
   <button class="btn btn--block" type="submit">{{ ft.submit }}</button>
 </form>
