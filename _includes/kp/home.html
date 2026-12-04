@@ -27,6 +27,12 @@
     </aside>
   </div>
 
+  <section class="results-section" id="results-section" hidden>
+    <h2>{{ t.compare.title }}</h2>
+    <div class="muted small" id="spec"></div>
+    {% include kp/results.html %}
+  </section>
+
   <section class="section">
     <h2>{{ t.home.presets_h }}</h2>
     <div class="preset-grid">

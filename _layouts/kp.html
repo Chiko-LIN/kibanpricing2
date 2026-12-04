@@ -61,7 +61,7 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="{{ pre | append: '/' | relative_url }}" {% if page.nav == 'compare' %}aria-current="page"{% endif %}>{{ t.nav.compare }}</a>
-        <a href="{{ pre | append: '/vendors/' | relative_url }}" {% if page.nav == 'vendors' %}aria-current="page"{% endif %}>{{ t.nav.vendors }}</a>
+        <a href="{{ pre | append: '/guide/' | relative_url }}" {% if page.nav == 'guide' %}aria-current="page"{% endif %}>{{ t.nav.guide }}</a>
         <a href="{{ pre | append: '/methodology/' | relative_url }}" {% if page.nav == 'methodology' %}aria-current="page"{% endif %}>{{ t.nav.method }}</a>
         <div class="lang-switch" role="group" aria-label="Language">
           <a href="{{ alt_ja | relative_url }}" hreflang="ja" data-keep-query {% if lang == 'ja' %}aria-current="true"{% endif %}>JA</a>
@@ -92,7 +92,7 @@
         <h2 class="footer-h">{{ t.footer.site }}</h2>
         <ul class="footer-links">
           <li><a href="{{ pre | append: '/' | relative_url }}">{{ t.nav.compare }}</a></li>
-          <li><a href="{{ pre | append: '/vendors/' | relative_url }}">{{ t.nav.vendors }}</a></li>
+          <li><a href="{{ pre | append: '/guide/' | relative_url }}">{{ t.nav.guide }}</a></li>
           <li><a href="{{ pre | append: '/methodology/' | relative_url }}">{{ t.footer.method_full }}</a></li>
         </ul>
       </div>

@@ -250,6 +250,12 @@ collections:
   vendors_en:
     output: true
     permalink: /en/vendors/:name/
+  guides:
+    output: true
+    permalink: /guide/:name/
+  guides_en:
+    output: true
+    permalink: /en/guide/:name/
 
 defaults:
   - scope:
@@ -263,6 +269,18 @@ defaults:
       type: vendors_en
     values:
       layout: kp-vendor
+      lang: en
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: kp-guide
+      lang: ja
+  - scope:
+      path: ""
+      type: guides_en
+    values:
+      layout: kp-guide
       lang: en
   - scope:
       path: ""

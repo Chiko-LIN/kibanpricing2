@@ -3,9 +3,9 @@
   var esc = KP.esc, base = KP.base || '', T = KP.t;
   var SEP = KP.lang === 'en' ? ' · ' : '・';
   function tpl(str, o) { return String(str).replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
-  var qs = new URLSearchParams(location.search);
-  var q = {}; qs.forEach(function (v, k) { q[k] = v; });
-  var demo = q.demo === '1';
+  var q = {}, demo = false, gen = 0;
+  function readQuery() { q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); demo = q.demo === '1'; }
+  readQuery();
 
   var rows = {};          // key -> {v, data, pcb, car}
   var failed = [];        // {v, msg}
@@ -134,7 +134,7 @@
 
     $('failed').hidden = failed.length === 0;
     $('failed-sum').textContent = tpl(T.failed_sum, { n: failed.length });
-    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + '</li>'; }).join('');
+    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + (f.v.slug && finished && !demo ? ' <button class="btn btn--sm btn--ghost" type="button" data-retry="' + esc(f.v.slug) + '">' + esc(T.retry) + '</button>' : '') + '</li>'; }).join('');
     $('filters').hidden = Object.keys(rows).length === 0;
     var done = expected - pending.length;
     $('progress').hidden = finished;
@@ -177,11 +177,12 @@
     finished = true; pending = [];
     $('progress').hidden = true;
     $('results').innerHTML = '<div class="notice err"><p>' + esc(msg) + '</p><button class="btn btn--sm" type="button" id="retry">' + esc(T.retry) + '</button></div>';
-    var rt = $('retry'); if (rt) rt.addEventListener('click', function () { location.reload(); });
+    var rt = $('retry'); if (rt) rt.addEventListener('click', function () { run(); });
   }
 
   // ---------- real backend ----------
-  function start() {
+  function start(only) {
+    var g = gen;
     fetch(base + '/api/get-quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ params: toParams() }) })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
@@ -191,21 +192,23 @@
           return d.request_id;
         });
       })
-      .then(poll)
-      .catch(function (e) { showError(e.message || T.err_generic); });
+      .then(function (id) { if (g === gen) poll(id, g, only); })
+      .catch(function (e) { if (g === gen) showError(e.message || T.err_generic); });
   }
-  function poll(id) {
+  function poll(id, g, only) {
     var n = 0;
     pollT = setInterval(function () {
+      if (g !== gen) { clearInterval(pollT); return; }
       if (++n > 60) { clearInterval(pollT); showError(T.err_slow); return; }
       fetch(base + '/api/quotes?request_id=' + encodeURIComponent(id))
         .then(function (r) { if (!r.ok) throw new Error('poll'); return r.json(); })
         .then(function (d) {
+          if (g !== gen) return;
           if (d.status === 'failed') { clearInterval(pollT); showError(T.err_generic); return; }
-          if (d.quotes && typeof d.quotes === 'object') Object.keys(d.quotes).forEach(function (k) { if (d.quotes[k]) ingest(k, d.quotes[k]); });
+          if (d.quotes && typeof d.quotes === 'object') Object.keys(d.quotes).forEach(function (k) { if (d.quotes[k] && (!only || KP.vendorFor(k).slug === only)) ingest(k, d.quotes[k]); });
           if (d.status === 'completed') { clearInterval(pollT); finish(); } else render();
         })
-        .catch(function () { clearInterval(pollT); showError(T.err_poll); });
+        .catch(function () { if (g !== gen) return; clearInterval(pollT); showError(T.err_poll); });
     }, 1500);
   }
 
@@ -233,15 +236,47 @@
     });
   }
 
+  // ---------- retry one vendor ----------
+  function retryVendor(slug) {
+    if (!finished) return;
+    var f = failed.filter(function (x) { return x.v.slug === slug; })[0];
+    if (!f) return;
+    failed = failed.filter(function (x) { return x !== f; });
+    pending = [f.v]; expected = 1; finished = false;
+    render();
+    start(slug);
+  }
+
+  // ---------- run ----------
+  function run() {
+    gen++;
+    timers.forEach(clearTimeout); timers = []; clearInterval(pollT);
+    rows = {}; failed = []; finished = false;
+    var sec = $('results-section'); if (sec) sec.hidden = false;
+    if ($('spec')) $('spec').textContent = valid() ? specText() : '';
+    $('demo-banner').hidden = true;
+    var md = $('maxdays'); if (md) md.value = Array.prototype.some.call(md.options, function (o) { return o.value === q.max_days; }) ? q.max_days : '0';
+    if (!valid()) {
+      if ($('edit-panel')) $('edit-panel').hidden = false;
+      $('filters').hidden = true; $('progress').hidden = true; $('failed').hidden = true;
+      $('results').innerHTML = '<div class="notice">' + esc(T.need_input) + '</div>';
+      return;
+    }
+    pending = (KP.vendors || []).filter(function (v) { return v.quoting; });
+    expected = pending.length;
+    render(); rateNote();
+    if (demo) runDemo(); else start();
+  }
+
   // ---------- init ----------
   document.addEventListener('DOMContentLoaded', function () {
-    document.body.setAttribute('data-needs-rate', '1');
+    var form = $('quote-form');
+    var onCompare = !!$('edit-btn');
     if (KP.fillForm) KP.fillForm(q);
-    $('spec').textContent = valid() ? specText() : '';
-    $('edit-btn').addEventListener('click', function () {
+    if ($('edit-btn')) $('edit-btn').addEventListener('click', function () {
       var p = $('edit-panel'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', String(!p.hidden));
     });
-    $('copy-btn').addEventListener('click', function () {
+    if ($('copy-btn')) $('copy-btn').addEventListener('click', function () {
       var b = this, ok = function () { b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1800); };
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(ok, ok); else ok();
     });
@@ -257,16 +292,50 @@
       var a = e.target.closest && e.target.closest('a[data-vendor]');
       if (a && window.kpTrack) kpTrack('vendor_click', { vendor: a.getAttribute('data-vendor'), total_usd: a.getAttribute('data-total') });
     });
+    $('failed-list').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-retry]');
+      if (b) retryVendor(b.getAttribute('data-retry'));
+    });
     document.addEventListener('kp:currency', function () { rateNote(); render(); });
+    KP.getRate(); // 為替レート取得（完了すると kp:currency が発火して再描画される）
 
-    if (!valid()) {
-      $('edit-panel').hidden = false;
-      $('results').innerHTML = '<div class="notice">' + esc(T.need_input) + '</div>';
-      return;
+    // 異常に大きい寸法の確認（単位の入力ミス対策）
+    var warn = $('size-warn');
+    function hideWarn() { if (warn) warn.hidden = true; }
+    function oversize(f) {
+      if (!warn) return false;
+      var k = (f.elements.namedItem('unit').value === 'inch') ? 25.4 : 1;
+      var l = parseFloat(f.elements.namedItem('length').value) * k, w = parseFloat(f.elements.namedItem('width').value) * k;
+      if (!(Math.max(l, w) > 500)) { hideWarn(); return false; }
+      var size = f.elements.namedItem('length').value + ' × ' + f.elements.namedItem('width').value + ' ' + f.elements.namedItem('unit').value;
+      warn.querySelector('p').textContent = warn.getAttribute('data-tpl').replace('{size}', size);
+      warn.hidden = false; warn.scrollIntoView({ block: 'nearest' });
+      return true;
     }
-    pending = (KP.vendors || []).filter(function (v) { return v.quoting; });
-    expected = pending.length;
-    render(); rateNote();
-    if (demo) runDemo(); else start();
+    if (warn && form) {
+      $('size-yes').addEventListener('click', function () { form.setAttribute('data-ok', '1'); hideWarn(); form.requestSubmit(); });
+      $('size-no').addEventListener('click', function () { hideWarn(); form.elements.namedItem('length').focus(); });
+      ['length', 'width'].forEach(function (n) { form.elements.namedItem(n).addEventListener('input', hideWarn); });
+      form.querySelectorAll('input[name=unit]').forEach(function (r) { r.addEventListener('change', hideWarn); });
+    }
+
+    // フォーム送信：ページ遷移せず、同じページの下に結果を表示（URLは共有できるよう更新）
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (oversize(form) && form.getAttribute('data-ok') !== '1') return;
+      form.removeAttribute('data-ok');
+      var fd = new FormData(form), u = new URLSearchParams();
+      fd.forEach(function (v, k) { u.set(k, v); });
+      if (demo) u.set('demo', '1');
+      history.replaceState(null, '', location.pathname + '?' + u.toString());
+      readQuery();
+      if (KP.syncLangLinks) KP.syncLangLinks();
+      run();
+      if (onCompare && $('edit-panel')) { $('edit-panel').hidden = true; $('edit-btn').setAttribute('aria-expanded', 'false'); }
+      var sec = $('results-section') || $('results');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, true);
+
+    if (onCompare || valid()) run();
   });
 })();

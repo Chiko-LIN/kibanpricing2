@@ -1,0 +1,27 @@
+---
+layout: kp
+nav: guide
+---
+{%- assign lang = page.lang | default: 'ja' -%}{%- assign g = site.data.kp_i18n[lang].guide -%}
+{%- assign pre = '' -%}{%- assign coll = site.guides -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- assign coll = site.guides_en -%}{%- endif -%}
+<div class="page-head"><div class="wrap">
+  <p class="small" style="margin:0 0 6px"><a href="{{ pre | append: '/guide/' | relative_url }}" style="color:#9fe0c8">← {{ g.all }}</a></p>
+  <h1 style="color:#fff;margin:0">{{ page.title }}</h1>
+</div></div>
+<div class="wrap section">
+  <div class="guide-body prose">
+    <div class="quick"><b>{{ g.quick }}</b>{{ page.short }}</div>
+    {{ content }}
+    <p class="small muted">{{ g.note }}</p>
+    {%- if page.related %}
+    <h2>{{ g.related }}</h2>
+    <ul>
+      {%- for k in page.related %}{% assign r = coll | where: "key", k | first %}{% if r %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a> <span class="muted small">— {{ r.short }}</span></li>{% endif %}{% endfor %}
+    </ul>
+    {%- endif %}
+    <p style="margin-top:28px"><a class="btn" href="{{ pre | append: '/' | relative_url }}">{{ g.cta }}</a></p>
+  </div>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.short | jsonify }},"inLanguage":{{ lang | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }}}
+</script>
