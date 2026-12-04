@@ -706,10 +706,52 @@ permalink: /tools/pcb-quote/
       }[c]));
     }
 
-    // 天数：纯数字/范围才追加「日」；已带文字（如 "3-5 business days"）原样显示
+    // 納期・配送日数：数字/範囲は「日」、business/working days は「営業日」に統一
     function fmtDays(value) {
-      const v = String(value == null || value === '' ? 'N/A' : value);
-      return /^[\d.\s\-–~]+$/.test(v) ? v + ' 日' : v;
+      const v = String(value == null || value === '' ? 'N/A' : value).trim();
+      if (/^[\d.\s\-–~]+$/.test(v)) return v + ' 日';
+      const m = v.match(/^([\d.]+(?:\s*[-–~]\s*[\d.]+)?)\s*(business|working)\s*days?$/i);
+      if (m) return m[1].replace(/\s+/g, '') + ' 営業日';
+      return v;
+    }
+
+    // プラン名を日本語に統一（取得元ごとの表記ゆれを吸収）
+    function fmtType(type, days) {
+      let t = String(type == null || type === '' ? '' : type).trim();
+      if (!t) return '標準';
+      const dayText = (d) => { const f = fmtDays(d); return f === 'N/A' ? '' : f.replace(' ', ''); };
+      // Elecrow: "Rush 24h(+$16)" / "3-5 working days"
+      let m = t.match(/^rush\s*(\d+)\s*h/i);
+      if (m) return `特急 ${m[1]}時間`;
+      m = t.match(/^([\d.]+(?:\s*[-–~]\s*[\d.]+)?)\s*(working|business)\s*days?/i);
+      if (m) return `通常 ${m[1].replace(/\s+/g, '')}営業日`;
+      // Pcbway / Jlc: "24 hours" / "express 12 hours" / "2 days"
+      m = t.match(/^(express\s+)?(\d+)\s*hours?$/i);
+      if (m) return `${m[1] ? '特急 ' : ''}${m[2]}時間`;
+      m = t.match(/^(\d+)\s*days?$/i);
+      if (m) return `${m[1]}日`;
+      // PCBCart: "Standard (8 days)" など
+      m = t.match(/^(standard|expedite|economy)\b/i);
+      if (m) {
+        const name = { standard: '標準', expedite: '特急', economy: 'エコノミー' }[m[1].toLowerCase()];
+        const d = dayText(days);
+        return d ? `${name}（${d}）` : name;
+      }
+      // Pcbgogo: 标准 / 加急（同名が並ぶので納期を付ける）
+      if (/^标准|^標準/.test(t)) return '標準';
+      if (/^加急|^特急/.test(t)) {
+        const d = dayText(days);
+        return d ? `特急（${d}）` : '特急';
+      }
+      return t;
+    }
+
+    // 納期が取れない場合はプラン名から補う（例: Elecrow "3-5 working days"）
+    function leadDays(item) {
+      const d = item.delivery_days;
+      if (d != null && d !== '' && String(d).toUpperCase() !== 'N/A') return d;
+      const m = String(item.type || '').match(/^([\d.]+(?:\s*[-–~]\s*[\d.]+)?)\s*(working|business)\s*days?/i);
+      return m ? m[0] : d;
     }
 
     // Create result card for a supplier
@@ -754,9 +796,9 @@ permalink: /tools/pcb-quote/
         supplierData.PCB.forEach(item => {
           html += `
             <tr>
-              <td>${esc(item.type || 'Standard')}</td>
+              <td>${esc(fmtType(item.type, item.delivery_days))}</td>
               <td class="price-highlight">${formatPrice(item.price_usd || '0')}</td>
-              <td>${esc(fmtDays(item.delivery_days))}</td>
+              <td>${esc(fmtDays(leadDays(item)))}</td>
             </tr>
           `;
         });
