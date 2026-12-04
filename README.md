@@ -93,22 +93,22 @@ TeXt use [Tomorrow](https://github.com/chriskempson/tomorrow-theme) as the highl
 - モバイル端末最適化
 
 ### デプロイ設定
-1. Netlify Dashboardで環境変数を設定（`.env.example`を参照）
-2. Python バックエンド API をデプロイ
-3. `EXTERNAL_API_BASE_URL` 環境変数を更新
+1. Vercel の Project Settings > Environment Variables で `EXTERNAL_API_BASE_URL`（バックエンドのルートURL）と `EXTERNAL_API_KEY`（バックエンドの `API_KEY` と同じ値）を設定（`.env.example`を参照）
+2. Python バックエンド API（別リポジトリ、Railway）をデプロイ
+3. ビルドは `scripts/vercel-build.sh`（Jekyll）、`/api/*` は `api/*.js` が `netlify/functions/*` のハンドラを呼び出す
 
 ### ローカル開発
 ```bash
 # 依存関係をインストール
 npm install
 
-# Netlify Dev を起動（Functions を含む）
-netlify dev
+# サイト＋API を起動（Functions を含む）
+vercel dev
 ```
 
 ### アクセスURL
-- 本番環境: https://melodious-gingersnap-eedd0f.netlify.app/tools/pcb-quote/
-- ローカル開発: http://localhost:8888/tools/pcb-quote/
+- 本番環境: https://kibanpricing2.vercel.app/
+- ローカル開発: http://localhost:3000/（`vercel dev`）
 
 ## License
 
