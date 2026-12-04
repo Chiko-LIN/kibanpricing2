@@ -241,7 +241,7 @@ exclude:
   - /node_modules
   - /screenshots
   - /test
-  - /vendor
+  - /vendor/
 
 collections:
   vendors:

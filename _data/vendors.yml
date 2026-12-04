@@ -86,7 +86,7 @@
   sponsored: false
   quoting: true
   color: "#5aa02c"
-  japanese_site: true
-  summary: Seeed Studio が運営するPCB製造サービス。日本語サイトあり。
+  japanese_site: false
+  summary: Seeed Studio が運営するPCB製造サービス。
   capabilities: {}
   payments: []
