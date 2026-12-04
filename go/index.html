@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /go/
+---
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>移動中 | Kibanpricing</title>
+<style>body{font-family:system-ui,"Hiragino Sans",sans-serif;text-align:center;padding:64px 20px;color:#24323d}a{color:#0a6e4f}</style></head>
+<body><p id="msg">メーカーのサイトへ移動しています…</p><p><a id="link" href="{{ '/vendors/' | relative_url }}">移動しない場合はこちら</a></p>
+<script>
+(function(){
+  var vendors={{ site.data.vendors | jsonify }}, base={{ site.baseurl | default: '' | jsonify }};
+  var slug=new URLSearchParams(location.search).get('v');
+  var v=vendors.filter(function(x){return x.slug===slug;})[0];
+  var dest=v?(v.affiliate_url||v.url):base+'/vendors/';
+  if(v){document.getElementById('msg').textContent=v.name+' のサイトへ移動しています…';}
+  document.getElementById('link').href=dest;
+  location.replace(dest);
+})();
+</script></body></html>

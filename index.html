@@ -1,5 +1,69 @@
 ---
-layout: home
-# articles:
-#   excerpt_type: html
+layout: kp
+nav: compare
+description: PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較。無料・登録不要。
+scripts: [/assets/kp/kp-form.js]
 ---
+{%- assign qv = site.data.vendors | where: "quoting", true -%}
+<section class="hero">
+  <div class="wrap">
+    <h1>PCB基板の価格を、まとめて比較。</h1>
+    <p>{{ qv.size }}社の見積もりを一度に取得。送料込みの合計で比べて、そのままメーカーで注文できます。</p>
+    <ul class="points"><li>無料・登録不要</li><li>送料込みで比較</li><li>日本向け・円表示</li></ul>
+  </div>
+</section>
+<div class="wrap">
+  <div class="hero-grid">
+    <div class="panel">
+      <h2>仕様を入力</h2>
+      {% include kp/quote-form.html %}
+    </div>
+    <aside class="panel">
+      <h2>比較対象メーカー</h2>
+      <ul class="vlist">
+        {%- for v in site.data.vendors %}
+        <li><span class="mono" style="background:{{ v.color }}">{{ v.name | slice: 0 }}</span>
+          <span><a href="{{ '/vendors/' | append: v.slug | append: '/' | relative_url }}">{{ v.name }}</a>
+          {%- if v.japanese_site %}<span class="tag">日本語サイト</span>{% endif %}
+          {%- unless v.quoting %}<span class="tag tag--gray">対応予定</span>{% endunless %}</span></li>
+        {%- endfor %}
+      </ul>
+    </aside>
+  </div>
+
+  <section class="section">
+    <h2>よく使われる仕様</h2>
+    <div class="preset-grid">
+      <a class="preset" href="{{ '/compare/?length=100&width=100&unit=mm&layer=2&qty=10&thickness=1.6' | relative_url }}"><b>2層 100×100mm 10枚</b><span class="muted small">標準的な試作</span></a>
+      <a class="preset" href="{{ '/compare/?length=50&width=50&unit=mm&layer=2&qty=5&thickness=1.6' | relative_url }}"><b>2層 50×50mm 5枚</b><span class="muted small">小型基板</span></a>
+      <a class="preset" href="{{ '/compare/?length=100&width=100&unit=mm&layer=4&qty=10&thickness=1.6' | relative_url }}"><b>4層 100×100mm 10枚</b><span class="muted small">多層基板</span></a>
+      <a class="preset" href="{{ '/compare/?length=100&width=80&unit=mm&layer=2&qty=20&thickness=1.6&surface_finish=ENIG' | relative_url }}"><b>2層 ENIG 100×80mm 20枚</b><span class="muted small">金メッキ仕上げ</span></a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <h2>使い方</h2>
+    <div class="steps">
+      <div class="step"><h3>仕様を入力</h3><p>サイズ・数量・層数などを入力します。</p></div>
+      <div class="step"><h3>価格を比較</h3><p>各メーカーの価格・送料・納期を合計で並べて表示します。</p></div>
+      <div class="step"><h3>メーカーで注文</h3><p>気に入ったメーカーのサイトへ移動して注文します。</p></div>
+    </div>
+  </section>
+
+  {% include kp/ad-slot.html position="home-bottom" %}
+
+  <section class="section faq" style="padding-top:0">
+    <h2>よくある質問</h2>
+    <details><summary>海外メーカーはなぜ安いのですか？</summary><p>量産ラインでの多面取りと、試作向けに標準仕様へ絞った料金設定によるものです。ただし送料や納期は別途かかります。</p></details>
+    <details><summary>関税・消費税はかかりますか？</summary><p>個人・事業者を問わず、輸入時に消費税等が課される場合があります。表示価格には含まれていません。詳しくは<a href="{{ '/methodology/' | relative_url }}">価格の見方</a>をご覧ください。</p></details>
+    <details><summary>届くまでの日数はどれくらいですか？</summary><p>製造日数と配送日数の合計が目安です。結果ページでは配送方法ごとの到着予定日を表示します。</p></details>
+    <details><summary>表示価格と実際の価格が違うことはありますか？</summary><p>あります。各メーカーの価格改定やキャンペーンにより変わるため、注文前に必ず公式サイトで最終価格をご確認ください。</p></details>
+    <details><summary>利用料金はかかりますか？</summary><p>無料です。会員登録も不要です。</p></details>
+  </section>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"海外メーカーはなぜ安いのですか？","acceptedAnswer":{"@type":"Answer","text":"量産ラインでの多面取りと、試作向けに標準仕様へ絞った料金設定によるものです。ただし送料や納期は別途かかります。"}},
+{"@type":"Question","name":"関税・消費税はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"輸入時に消費税等が課される場合があります。表示価格には含まれていません。"}},
+{"@type":"Question","name":"利用料金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"無料です。会員登録も不要です。"}}]}
+</script>

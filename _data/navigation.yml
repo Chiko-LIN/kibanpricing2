@@ -1,21 +1,21 @@
 header:
   - titles:
-      en: Home
-      ja: ホーム
+      en: Compare
+      ja: 見積もり比較
     url: /
   - titles:
-      en: Pricing
-      ja: 料金
-    url: /pricing/
+      en: Vendors
+      ja: メーカー一覧
+    url: /vendors/
+  - titles:
+      en: Methodology
+      ja: 価格の見方
+    url: /methodology/
   - titles:
       en: Updates
       ja: 更新情報
-    url: /blog/
+    url: /archive.html
   - titles:
-      en: Contact Us
-      ja: お問い合わせ
-    url: /contact/
-  - titles:
-      en: About Me
-      ja: 私について
+      en: About
+      ja: 運営者情報
     url: /about/

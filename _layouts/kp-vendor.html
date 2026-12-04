@@ -1,0 +1,29 @@
+---
+layout: kp
+nav: vendors
+---
+{%- assign v = site.data.vendors | where: "slug", page.vendor | first -%}
+<div class="page-head"><div class="wrap">
+  <div class="q-vendor"><span class="mono" style="background:{{ v.color }}">{{ v.name | slice: 0 }}</span>
+  <h1 style="color:#fff;margin:0">{{ v.name }} の価格・特徴</h1></div>
+</div></div>
+<div class="wrap section">
+  <p>{{ v.summary }}</p>
+  <h2>概要</h2>
+  <table class="spec-table">
+    <tr><th>所在地</th><td>{{ v.country }}・{{ v.city }}</td></tr>
+    <tr><th>日本語サイト</th><td>{% if v.japanese_site %}あり{% else %}なし{% endif %}</td></tr>
+    <tr><th>見積もり対応</th><td>{% if v.quoting %}対応{% else %}対応予定{% endif %}</td></tr>
+    <tr><th>公式サイト</th><td><a href="{{ '/go/?v=' | append: v.slug | relative_url }}" target="_blank" rel="noopener">{{ v.name }} 公式サイトへ</a></td></tr>
+  </table>
+  <h2>製造能力・支払い</h2>
+  <table class="spec-table">
+    {%- if v.capabilities and v.capabilities.size > 0 %}
+    {%- for c in v.capabilities %}<tr><th>{{ c[0] }}</th><td>{{ c[1] }}</td></tr>{% endfor %}
+    {%- else %}<tr><th>製造能力</th><td class="muted">情報準備中</td></tr>{% endif %}
+    <tr><th>支払い方法</th><td>{% if v.payments and v.payments.size > 0 %}{{ v.payments | join: "、" }}{% else %}<span class="muted">情報準備中</span>{% endif %}</td></tr>
+  </table>
+  <div class="prose" style="padding:0 0 24px;margin:0">{{ content }}</div>
+  {% if v.quoting %}<a class="btn" href="{{ '/' | relative_url }}">{{ v.name }} を含めて価格を比較する</a>{% endif %}
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ v.name | jsonify }},"url":{{ v.url | jsonify }}}</script>

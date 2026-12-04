@@ -1,0 +1,42 @@
+---
+layout: kp
+nav: compare
+title: 見積もり比較結果
+noindex: true
+body_class: page-compare
+scripts: [/assets/kp/kp-form.js, /assets/kp/kp-compare.js]
+---
+<div class="page-head"><div class="wrap">
+  <div class="summary">
+    <div><h1>見積もり比較結果</h1><div class="spec" id="spec"></div></div>
+    <div class="acts">
+      <button class="btn btn--ghost btn--sm" type="button" id="edit-btn" aria-expanded="false">条件を変更</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="copy-btn">URLをコピー</button>
+    </div>
+  </div>
+  <div class="panel edit-panel" id="edit-panel" hidden>{% include kp/quote-form.html open=true %}</div>
+</div></div>
+<div class="wrap">
+  <div class="compare-grid">
+    <aside class="panel filters" id="filters" hidden>
+      <fieldset><legend>並び替え</legend>
+        <label><input type="radio" name="sort" value="total" checked> 合計が安い順</label>
+        <label><input type="radio" name="sort" value="days"> 到着が早い順</label>
+        <label><input type="radio" name="sort" value="unit"> 単価が安い順</label>
+      </fieldset>
+      <fieldset><legend>到着まで</legend>
+        <select id="maxdays" aria-label="到着までの最大日数">
+          <option value="0">指定なし</option><option value="7">7日以内</option><option value="10">10日以内</option><option value="14">14日以内</option><option value="21">21日以内</option>
+        </select>
+      </fieldset>
+    </aside>
+    <section>
+      <div id="demo-banner" class="demo-banner" hidden>デモ表示：実際の価格ではありません</div>
+      <div id="progress" class="progress" hidden><span id="progress-text"></span><div class="bar"><i id="progress-bar"></i></div></div>
+      <div id="results" aria-live="polite"></div>
+      <details class="failed" id="failed" hidden><summary id="failed-sum">取得できなかったメーカー</summary><ul id="failed-list"></ul></details>
+      {% include kp/ad-slot.html position="results-bottom" %}
+      <p class="small muted" style="margin-top:16px">表示価格は参考値です。関税・消費税は含まれません。最終価格は各メーカーでご確認ください。<span id="rate-note"></span></p>
+    </section>
+  </div>
+</div>
