@@ -190,3 +190,17 @@ a.hint:hover{background:var(--brand);color:#fff}
 .guide-body table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
 .guide-body th,.guide-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 .guide-body th{background:#f0f4f2}
+.guide-toc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:12px}
+.guide-toc ul{margin:0;padding-left:1.2em;columns:2;column-gap:32px}
+.guide-sec{scroll-margin-top:84px;padding-top:28px;border-top:1px solid var(--line);margin-top:28px}
+.guide-sec h2{margin-top:0}
+.guide-sec:target h2{color:var(--brand-dark)}
+@media(max-width:860px){.guide-toc ul{columns:1}}
+.tip{position:relative;display:inline-block}
+.tip .hint{border:0;padding:0;font-family:inherit}
+.tip .hint:hover,.tip .hint:focus-visible{background:var(--brand);color:#fff}
+.tip-box{display:none;position:absolute;z-index:30;left:-8px;top:24px;width:min(280px,calc(100vw - 48px));background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:400;line-height:1.6;text-align:left;box-shadow:0 8px 24px rgba(13,34,51,.25);white-space:normal}
+.tip-box b{display:block;margin-bottom:2px;color:#9fe0c8;font-size:12px}
+.tip-box a{color:#9fe0c8;text-decoration:underline;white-space:nowrap}
+.tip:hover .tip-box,.tip:focus-within .tip-box{display:block}
+@media(max-width:860px){.quote-form .field{position:relative}.tip{position:static}.tip-box{left:0;right:0;width:auto;top:calc(100% - 4px)}}

@@ -1,0 +1,3 @@
+{%- assign hk_lang = page.lang | default: 'ja' -%}{%- assign hk_c = site.guides -%}{%- assign hk_pre = '' -%}{%- if hk_lang == 'en' -%}{%- assign hk_c = site.guides_en -%}{%- assign hk_pre = '/en' -%}{%- endif -%}
+{%- assign hk_r = hk_c | where: "key", include.k | first -%}
+{%- if hk_r -%}<span class="tip"><button type="button" class="hint" aria-label="{{ hk_r.title | escape }}">?</button><span class="tip-box" role="tooltip"><b>{{ hk_r.title }}</b>{{ hk_r.short }} <a href="{{ hk_pre | append: '/guide/' | relative_url }}#{{ include.k }}" target="_blank" rel="noopener">{{ site.data.kp_i18n[hk_lang].guide.more }}</a></span></span>{%- endif -%}

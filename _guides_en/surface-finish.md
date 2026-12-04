@@ -5,10 +5,10 @@ title: "Surface finish (HASL, ENIG, OSP)"
 short: "When in doubt, lead-free HASL. Choose ENIG for fine-pitch parts or flat pads."
 related: [solder-mask, trace-space]
 ---
-## What it is
+### What it is
 A coating on the copper pads that prevents oxidation and keeps them solderable.
 
-## Types
+### Types
 
 | Type | Characteristics |
 |---|---|
@@ -17,10 +17,10 @@ A coating on the copper pads that prevents oxidation and keeps them solderable.
 | ENIG (electroless nickel/gold) | Flat, good for fine-pitch and BGA, long shelf life; costs more |
 | OSP | Organic coating; cheap and flat, but short shelf life and weak against multiple reflows |
 
-## How to choose
+### How to choose
 - Hand soldering, ordinary parts: lead-free HASL
 - Fine-pitch QFN/BGA, gold wire bonding or touch pads: ENIG
 - Boards that will be assembled quickly: OSP can work
 
-## Things to watch
+### Things to watch
 If you sell the product, choose lead-free to stay within RoHS and similar regulations.

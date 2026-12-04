@@ -251,11 +251,9 @@ collections:
     output: true
     permalink: /en/vendors/:name/
   guides:
-    output: true
-    permalink: /guide/:name/
+    output: false
   guides_en:
-    output: true
-    permalink: /en/guide/:name/
+    output: false
 
 defaults:
   - scope:

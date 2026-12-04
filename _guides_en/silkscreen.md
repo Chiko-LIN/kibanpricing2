@@ -5,15 +5,15 @@ title: "Silkscreen (labels and text)"
 short: "White (or black) is standard. Choose none if you do not need printed text."
 related: [solder-mask, surface-finish]
 ---
-## What it is
+### What it is
 Text and symbols printed on the board surface: reference designators, polarity marks, logos.
 
-## How to choose
+### How to choose
 - **White**: common on green, red, blue and black masks.
 - **Black**: for light masks such as white or yellow.
 - **None**: no printing.
 
-## Things to watch
+### Things to watch
 - Text that is too thin blurs. About 0.15 mm line width is one rule of thumb, but check each manufacturer's minimum.
 - Silkscreen over pads is normally removed automatically.
 - The current comparison does not send the silkscreen color as a quote condition, so it does not affect displayed prices. Specify it in the manufacturer's order form.
