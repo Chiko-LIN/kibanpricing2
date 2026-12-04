@@ -14,7 +14,7 @@ nav: vendors
     <tr><th>所在地</th><td>{{ v.country }}・{{ v.city }}</td></tr>
     <tr><th>日本語サイト</th><td>{% if v.japanese_site %}あり{% else %}なし{% endif %}</td></tr>
     <tr><th>見積もり対応</th><td>{% if v.quoting %}対応{% else %}対応予定{% endif %}</td></tr>
-    <tr><th>公式サイト</th><td><a href="{{ '/go/?v=' | append: v.slug | relative_url }}" target="_blank" rel="noopener">{{ v.name }} 公式サイトへ</a></td></tr>
+    <tr><th>公式サイト</th><td><a href="{{ '/go/?v=' | append: v.slug | relative_url }}" target="_blank" rel="nofollow noopener noreferrer">{{ v.name }} 公式サイトへ</a></td></tr>
   </table>
   <h2>製造能力・支払い</h2>
   <table class="spec-table">

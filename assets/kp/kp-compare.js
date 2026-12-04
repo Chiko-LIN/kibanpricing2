@@ -122,7 +122,7 @@
         '<div class="q-price"><div class="q-total">' + KP.fmtMoney(c.total) + '</div>' +
         '<div class="q-sub">' + (c.hasShip ? '送料込み' : '送料別') + '・単価 ' + KP.fmtMoney(c.unit) + '</div>' +
         '<div class="q-sub">' + (c.days != null ? '約' + c.days + '日・' + fmtDate(addBiz(c.days)) : '納期は各社サイトで確認') + '</div>' +
-        (go ? '<a class="btn btn--sm" href="' + go + '" target="_blank" rel="noopener" data-vendor="' + esc(v.slug) + '" data-total="' + c.total + '">注文する →</a>' : '') +
+        (go ? '<a class="btn btn--sm" href="' + go + '" target="_blank" rel="nofollow noopener noreferrer" data-vendor="' + esc(v.slug) + '" data-total="' + c.total + '">注文する →</a>' : '') +
         '</div></article>';
     }).join('');
     var sk = pending.map(function () { return '<div class="skeleton" aria-hidden="true"></div>'; }).join('');

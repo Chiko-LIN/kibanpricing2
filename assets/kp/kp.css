@@ -1,5 +1,6 @@
 :root{--ink:#0d2233;--text:#24323d;--muted:#5d6b73;--brand:#0f8a63;--brand-dark:#0a6e4f;--brand-tint:#e7f6f0;--gold:#f5b83d;--blue:#2f6fd6;--danger:#c0392b;--bg:#f5f7f6;--card:#fff;--line:#e2e8e5;--r:12px;--shadow:0 1px 2px rgba(13,34,51,.06),0 4px 16px rgba(13,34,51,.06)}
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 img,svg{max-width:100%}
