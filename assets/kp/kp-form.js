@@ -23,7 +23,7 @@
   // URL の値をフォームへ反映（結果ページ用）
   KP.fillForm = function (q) {
     Object.keys(q).forEach(function (k) {
-      var els = form.elements[k]; if (!els) return;
+      var els = form.elements.namedItem(k); if (!els) return;
       if (els.length && els[0] && els[0].type === 'radio') {
         Array.prototype.forEach.call(els, function (r) { r.checked = (r.value === q[k]); });
       } else if (els.type !== 'radio') { els.value = q[k]; }

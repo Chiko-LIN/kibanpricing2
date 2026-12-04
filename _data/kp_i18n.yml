@@ -5,6 +5,27 @@ ja:
   title_default: "Kibanpricing - PCB基板の価格比較"
   desc_default: "PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較できる無料ツール。"
   nav: {compare: "見積もり比較", guide: "規格ガイド", filecheck: "ファイルチェック", vendors: "メーカー一覧", method: "価格の見方", updates: "更新情報", about: "運営者情報"}
+  fc:
+    drop_h: "ファイルから仕様を読み取る"
+    drop_lead: "ガーバーのZIP（またはファイル一式）をここにドロップすると、サイズ・層数・穴の数を読み取ります。ファイルはアップロードされず、ブラウザの中だけで処理されます。"
+    drop_btn: "ファイルを選択"
+    drop_hint: "ZIP、またはガーバー／ドリルファイルを複数選択"
+    reading: "読み取り中…"
+    empty: "ガーバー／ドリルのファイルが見つかりませんでした。ZIPの中身を確認してください。"
+    result_h: "読み取り結果"
+    size: "基板サイズ"
+    layers: "銅層の数"
+    layer_unit: "層"
+    holes: "ドリル穴の数"
+    min_drill: "最小径"
+    estimate: "概算"
+    go: "この内容で見積もりを比較する"
+    go_note: "数量10枚・板厚1.6mmで入力します。比較画面で変更できます。"
+    no_fill: "層数が読み取れなかったため、自動入力は行いません。手動で入力してください。"
+    files_h: "認識したファイル"
+    role: {copper: "銅層", outline: "外形", drill: "ドリル", mask: "ソルダーレジスト", silk: "シルク", paste: "ペースト", other: "その他"}
+    warn: {no_outline: "外形（基板の輪郭）層が見つかりません。サイズは銅層から概算しています。外形がないと製造できないことがあります。", no_drill: "ドリルファイルが見つかりません。穴のデータが含まれているか確認してください。", no_copper: "銅層が見つかりませんでした。ファイル名や形式を確認してください。", oversize: "サイズが500mmを超えています。メーカーごとの上限を確認してください。", tiny: "サイズが5mm未満です。単位が合っているか確認してください。", odd_layers: "読み取った層数は標準の選択肢にないため、近い層数で入力します。", too_many_layers: "層数が10を超えています。このサイトの比較対象外です。"}
+    err: {generic: "ファイルを読み取れませんでした。ZIPが壊れていないか確認してください。", badzip: "ZIPファイルを開けませんでした。", toomany: "ファイルの数が多すぎます。", toobig: "ファイルの合計サイズが大きすぎます。", nostream: "お使いのブラウザは対応していません。最新のブラウザでお試しください。"}
   menu: "メニュー"
   currency_label: "表示通貨"
   cur_jpy: "¥ 円"
@@ -187,6 +208,27 @@ en:
   title_default: "Kibanpricing - PCB Price Comparison"
   desc_default: "Get PCB quotes from several manufacturers at once and compare totals including shipping. Free, no sign-up."
   nav: {compare: "Compare quotes", guide: "Spec guide", filecheck: "File check", vendors: "Manufacturers", method: "How prices work", updates: "Updates", about: "About"}
+  fc:
+    drop_h: "Read specs from your files"
+    drop_lead: "Drop your Gerber ZIP (or the files) here to read board size, layer count and hole count. Nothing is uploaded; everything is processed inside your browser."
+    drop_btn: "Choose files"
+    drop_hint: "A ZIP, or several Gerber/drill files"
+    reading: "Reading…"
+    empty: "No Gerber or drill files were found. Check the contents of the ZIP."
+    result_h: "What we read"
+    size: "Board size"
+    layers: "Copper layers"
+    layer_unit: "layers"
+    holes: "Drill holes"
+    min_drill: "min"
+    estimate: "estimate"
+    go: "Compare quotes with these specs"
+    go_note: "Filled in with quantity 10 and thickness 1.6 mm. You can change them on the next screen."
+    no_fill: "The layer count could not be read, so nothing is filled in automatically. Please enter it manually."
+    files_h: "Files recognized"
+    role: {copper: "Copper", outline: "Outline", drill: "Drill", mask: "Solder mask", silk: "Silkscreen", paste: "Paste", other: "Other"}
+    warn: {no_outline: "No outline (board edge) layer found. The size is estimated from copper. Some manufacturers cannot produce a board without an outline.", no_drill: "No drill file found. Check that hole data is included.", no_copper: "No copper layers found. Check file names and format.", oversize: "The size exceeds 500 mm. Check each manufacturer's limit.", tiny: "The size is under 5 mm. Check that the units are right.", odd_layers: "The detected layer count is not a standard option, so the nearest option is used.", too_many_layers: "More than 10 layers is outside what this site compares."}
+    err: {generic: "Could not read the files. Check that the ZIP is not corrupted.", badzip: "Could not open the ZIP file.", toomany: "Too many files.", toobig: "The files are too large in total.", nostream: "Your browser is not supported. Please try a recent browser."}
   menu: "Menu"
   currency_label: "Display currency"
   cur_jpy: "¥ JPY"

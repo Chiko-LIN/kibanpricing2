@@ -4,10 +4,19 @@ lang: en
 nav: filecheck
 title: "How to Check Gerber Files Before Ordering PCBs: Free Viewers and a Checklist"
 description: "Free online Gerber viewers and DFM check tools, plus a pre-order checklist of the most common PCB file mistakes."
+scripts: [/assets/kp/kp-gerber.js]
 ---
 <div class="prose">
 <h1>How to Check Gerber Files Before Ordering</h1>
 <p class="lead">Checking your files before ordering avoids rejections for things like a missing outline or missing drill data, and saves a re-order. Here are free tools and what to look for.</p>
+
+<section class="fc-tool" id="fc-tool">
+<h2>{{ site.data.kp_i18n[page.lang].fc.drop_h }}</h2>
+<p>{{ site.data.kp_i18n[page.lang].fc.drop_lead }}</p>
+<label class="fc-drop" id="fc-drop"><input type="file" id="fc-input" multiple accept=".zip,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gm1,.gml,.g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.drl,.xln,.txt,.gbr,.ger,.cmp,.sol,.nc,.exc" hidden><b>{{ site.data.kp_i18n[page.lang].fc.drop_btn }}</b><span class="small muted">{{ site.data.kp_i18n[page.lang].fc.drop_hint }}</span></label>
+<div id="fc-out" hidden aria-live="polite"></div>
+<script>window.KP = window.KP || {}; window.KP.fc = {{ site.data.kp_i18n[page.lang].fc | jsonify }};</script>
+</section>
 
 <h2>Free checking tools</h2>
 <table>

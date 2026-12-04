@@ -4,10 +4,19 @@ lang: ja
 nav: filecheck
 title: "ガーバーファイルのチェック方法｜無料ビューアと発注前の確認リスト"
 description: "PCB発注前にガーバーファイルの不備を確認する方法。無料のオンラインビューアとDFMチェックツール、よくあるミスの確認リストをまとめました。"
+scripts: [/assets/kp/kp-gerber.js]
 ---
 <div class="prose">
 <h1>ガーバーファイルのチェック方法</h1>
 <p class="lead">発注前にファイルを確認しておくと、「外形がない」「穴が抜けている」といった理由での差し戻しや、再発注の手間を減らせます。ここでは無料で使えるチェックツールと、確認すべき項目をまとめました。</p>
+
+<section class="fc-tool" id="fc-tool">
+<h2>{{ site.data.kp_i18n[page.lang].fc.drop_h }}</h2>
+<p>{{ site.data.kp_i18n[page.lang].fc.drop_lead }}</p>
+<label class="fc-drop" id="fc-drop"><input type="file" id="fc-input" multiple accept=".zip,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gm1,.gml,.g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.drl,.xln,.txt,.gbr,.ger,.cmp,.sol,.nc,.exc" hidden><b>{{ site.data.kp_i18n[page.lang].fc.drop_btn }}</b><span class="small muted">{{ site.data.kp_i18n[page.lang].fc.drop_hint }}</span></label>
+<div id="fc-out" hidden aria-live="polite"></div>
+<script>window.KP = window.KP || {}; window.KP.fc = {{ site.data.kp_i18n[page.lang].fc | jsonify }};</script>
+</section>
 
 <h2>無料のチェックツール</h2>
 <table>
