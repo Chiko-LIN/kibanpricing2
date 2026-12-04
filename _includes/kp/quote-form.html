@@ -4,7 +4,7 @@
 <form id="quote-form" class="quote-form" action="{{ pre | append: '/compare/' | relative_url }}" method="get">
   <div class="row">
     <div class="field">
-      <span class="lbl">{{ ft.size }}<a class="hint" href="{{ gl | append: 'size-quantity/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
+      <span class="lbl">{{ ft.size }}<a class="hint" href="{{ gl | relative_url }}#size-quantity" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
       <div class="size">
         <input type="number" name="length" value="100" min="1" step="0.1" required aria-label="{{ ft.length }}">
         <span>×</span>
@@ -20,7 +20,7 @@
       </div>
     </div>
     <div class="field">
-      <label for="qty">{{ ft.qty }}<a class="hint" href="{{ gl | append: 'size-quantity/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
+      <label for="qty">{{ ft.qty }}<a class="hint" href="{{ gl | relative_url }}#size-quantity" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
       <input type="number" id="qty" name="qty" value="10" min="1" step="1" required>
       <div class="chips" data-qty-chips>
         {% assign qtys = "5,10,20,50,100" | split: "," %}{% for q in qtys %}<button type="button" data-qty="{{ q }}">{{ q }}</button>{% endfor %}
@@ -29,7 +29,7 @@
   </div>
 
   <div class="field">
-    <span class="lbl">{{ ft.layers }}<a class="hint" href="{{ gl | append: 'layers/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
+    <span class="lbl">{{ ft.layers }}<a class="hint" href="{{ gl | relative_url }}#layers" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
     <div class="seg" role="radiogroup" aria-label="{{ ft.layers }}">
       {% assign layers = "1,2,4,6,8,10" | split: "," %}{% for l in layers %}
       <input type="radio" name="layer" id="l-{{ l }}" value="{{ l }}"{% if l == "2" %} checked{% endif %}><label for="l-{{ l }}">{{ l }}{{ ft.layer_suffix }}</label>
@@ -38,7 +38,7 @@
   </div>
 
   <div class="field">
-    <span class="lbl">{{ ft.thickness }}<a class="hint" href="{{ gl | append: 'thickness/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
+    <span class="lbl">{{ ft.thickness }}<a class="hint" href="{{ gl | relative_url }}#thickness" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
     <div class="seg" role="radiogroup" aria-label="{{ ft.thickness }}">
       {% assign thicks = "0.4,0.6,0.8,1.0,1.2,1.6,2.0" | split: "," %}{% for x in thicks %}
       <input type="radio" name="thickness" id="t-{{ x }}" value="{{ x }}"{% if x == "1.6" %} checked{% endif %}><label for="t-{{ x }}">{{ x }}</label>
@@ -47,7 +47,7 @@
   </div>
 
   <div class="field">
-    <label for="max_days">{{ ft.maxdays }}<a class="hint" href="{{ gl | append: 'lead-time/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
+    <label for="max_days">{{ ft.maxdays }}<a class="hint" href="{{ gl | relative_url }}#lead-time" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
     <select id="max_days" name="max_days">
       <option value="0" selected>{{ ft.maxdays_any }}</option>
       {% assign mds = "7,10,14,21" | split: "," %}{% for d in mds %}<option value="{{ d }}">{{ d }}{{ ft.maxdays_n }}</option>{% endfor %}
@@ -57,7 +57,7 @@
   <details class="advanced"{% if include.open %} open{% endif %}>
     <summary>{{ ft.advanced }}</summary>
     <div class="field">
-      <span class="lbl">{{ ft.mask }}<a class="hint" href="{{ gl | append: 'solder-mask/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
+      <span class="lbl">{{ ft.mask }}<a class="hint" href="{{ gl | relative_url }}#solder-mask" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
       <div class="swatches" role="radiogroup" aria-label="{{ ft.mask }}">
         {% assign colors = "Green:#1b8a3a,Red:#d23b2e,Blue:#2457c5,Black:#111,White:#fff,Yellow:#f2d230" | split: "," %}
         {% for c in colors %}{% assign p = c | split: ":" %}
@@ -66,7 +66,7 @@
       </div>
     </div>
     <div class="field">
-      <span class="lbl">{{ ft.silk }}<a class="hint" href="{{ gl | append: 'silkscreen/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
+      <span class="lbl">{{ ft.silk }}<a class="hint" href="{{ gl | relative_url }}#silkscreen" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></span>
       <div class="seg" role="radiogroup" aria-label="{{ ft.silk }}">
         <input type="radio" name="silkscreen" id="s-White" value="White" checked><label for="s-White">{{ ft.silks.White }}</label>
         <input type="radio" name="silkscreen" id="s-Black" value="Black"><label for="s-Black">{{ ft.silks.Black }}</label>
@@ -75,7 +75,7 @@
     </div>
     <div class="row">
       <div class="field">
-        <label for="surface_finish">{{ ft.finish }}<a class="hint" href="{{ gl | append: 'surface-finish/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
+        <label for="surface_finish">{{ ft.finish }}<a class="hint" href="{{ gl | relative_url }}#surface-finish" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
         <select id="surface_finish" name="surface_finish">
           <option value="HASL Lead Free" selected>{{ ft.finishes["HASL Lead Free"] }}</option>
           <option value="HASL with Lead">{{ ft.finishes["HASL with Lead"] }}</option>
@@ -84,14 +84,14 @@
         </select>
       </div>
       <div class="field">
-        <label for="outer_cu">{{ ft.cu }}<a class="hint" href="{{ gl | append: 'copper-weight/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
+        <label for="outer_cu">{{ ft.cu }}<a class="hint" href="{{ gl | relative_url }}#copper-weight" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
         <select id="outer_cu" name="outer_cu">
           <option value="0.5">0.5 oz</option><option value="1" selected>1 oz</option>
           <option value="2">2 oz</option><option value="3">3 oz</option>
         </select>
       </div>
       <div class="field">
-        <label for="line_weight">{{ ft.trace }}<a class="hint" href="{{ gl | append: 'trace-space/' | relative_url }}" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
+        <label for="line_weight">{{ ft.trace }}<a class="hint" href="{{ gl | relative_url }}#trace-space" target="_blank" rel="noopener" title="{{ ft.guide_link }}" aria-label="{{ ft.guide_link }}">?</a></label>
         <select id="line_weight" name="line_weight">
           <option value="3/3mil">3/3 mil</option><option value="4/4mil">4/4 mil</option>
           <option value="5/5mil">5/5 mil</option><option value="6/6mil" selected>6/6 mil</option>

@@ -190,3 +190,9 @@ a.hint:hover{background:var(--brand);color:#fff}
 .guide-body table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
 .guide-body th,.guide-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 .guide-body th{background:#f0f4f2}
+.guide-toc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:12px}
+.guide-toc ul{margin:0;padding-left:1.2em;columns:2;column-gap:32px}
+.guide-sec{scroll-margin-top:84px;padding-top:28px;border-top:1px solid var(--line);margin-top:28px}
+.guide-sec h2{margin-top:0}
+.guide-sec:target h2{color:var(--brand-dark)}
+@media(max-width:860px){.guide-toc ul{columns:1}}
