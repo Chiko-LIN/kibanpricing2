@@ -1,0 +1,92 @@
+# 比較対象メーカーの唯一のデータソース。
+# - slug: URL (/vendors/{slug}/) と /go/?v={slug} に使う
+# - aliases: 見積もりバックエンドが返すメーカー名（大文字小文字・記号は無視して照合）
+# - url: 公式サイト。affiliate_url を入れると「注文する」リンクがそちらに切り替わる（収益化用・現在は空）
+# - sponsored: true にすると結果に「PR」表示が付く（景品表示法対応）。現在は全て false
+# - quoting: false のメーカーは一覧には出るが比較結果には出ない（「見積もり対応予定」）
+# - color: ロゴ未設定時のモノグラム色
+# 能力値・支払い方法などは公開前に各社公式サイトで確認すること（空欄は「情報準備中」と表示）
+- slug: jlcpcb
+  name: JLCPCB
+  aliases: [jlcpcb, jlc]
+  country: 中国
+  city: 深圳
+  url: https://jlcpcb.com/
+  affiliate_url: ""
+  sponsored: false
+  quoting: true
+  color: "#1f6fd1"
+  japanese_site: false
+  summary: 試作向けの低価格PCBで知られる大手メーカー。
+  capabilities: {}
+  payments: []
+- slug: pcbway
+  name: PCBWay
+  aliases: [pcbway]
+  country: 中国
+  city: 深圳
+  url: https://www.pcbway.jp/
+  affiliate_url: ""
+  sponsored: false
+  quoting: true
+  color: "#2e9b48"
+  japanese_site: true
+  summary: 日本語サイトを運営する試作・小ロット向けPCBメーカー。
+  capabilities: {}
+  payments: []
+- slug: pcbgogo
+  name: PCBGOGO
+  aliases: [pcbgogo]
+  country: 中国
+  city: 深圳
+  url: https://www.pcbgogo.jp/
+  affiliate_url: ""
+  sponsored: false
+  quoting: true
+  color: "#d6402e"
+  japanese_site: true
+  summary: 日本語サイトを運営するPCB製造・実装メーカー。
+  capabilities: {}
+  payments: []
+- slug: elecrow
+  name: Elecrow
+  aliases: [elecrow]
+  country: 中国
+  city: 深圳
+  url: https://www.elecrow.com/
+  affiliate_url: ""
+  sponsored: false
+  quoting: true
+  color: "#e58a1f"
+  japanese_site: false
+  summary: PCB製造のほか電子部品・モジュールも扱うメーカー。
+  capabilities: {}
+  payments: []
+- slug: pcbcart
+  name: PCBCart
+  aliases: [pcbcart]
+  country: 中国
+  city: 杭州
+  url: https://www.pcbcart.com/
+  affiliate_url: ""
+  sponsored: false
+  quoting: true
+  color: "#3a4bb8"
+  japanese_site: false
+  summary: 試作から量産まで対応するPCBメーカー。
+  capabilities: {}
+  payments: []
+- slug: fusionpcb
+  name: Seeed Fusion
+  aliases: [fusionpcb, fusion, seeed, seeedfusion, seeedstudio]
+  country: 中国
+  city: 深圳
+  url: https://www.fusionpcb.jp/
+  affiliate_url: ""
+  sponsored: false
+  quoting: true
+  color: "#5aa02c"
+  japanese_site: false
+  summary: Seeed Studio が運営するPCB製造サービス。
+  capabilities: {}
+  payments: []

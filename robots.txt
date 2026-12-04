@@ -1,0 +1,6 @@
+---
+---
+User-agent: *
+Disallow: /go/
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

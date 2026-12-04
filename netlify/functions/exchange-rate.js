@@ -1,133 +1,65 @@
 const fetch = require('node-fetch');
 const { allowedOrigin } = require('./_lib/backend');
 
-exports.handler = async (event, context) => {
-  // CORS headers with caching
+const FALLBACK_RATE = 150; // USD→JPY の最終フォールバック
+const TIMEOUT_MS = 6000;
+
+// 1) キー付き API（EXCHANGE_RATE_API_KEY があるときだけ）
+async function fromKeyedApi(from, to, apiKey) {
+  const res = await fetch(`https://v6.exchangerate-api.com/v6/${apiKey}/pair/${from}/${to}`, { timeout: TIMEOUT_MS });
+  if (!res.ok) throw new Error(`keyed api ${res.status}`);
+  const data = await res.json();
+  if (data.result !== 'success' || !(data.conversion_rate > 0)) throw new Error('keyed api bad result');
+  return { rate: data.conversion_rate, time_last_update: data.time_last_update_utc, source: 'exchangerate-api' };
+}
+
+// 2) キー不要の無料 API（open.er-api.com / ExchangeRate-API の公開エンドポイント）
+async function fromOpenApi(from, to) {
+  const res = await fetch(`https://open.er-api.com/v6/latest/${from}`, { timeout: TIMEOUT_MS });
+  if (!res.ok) throw new Error(`open api ${res.status}`);
+  const data = await res.json();
+  const rate = data && data.rates && data.rates[to];
+  if (data.result !== 'success' || !(rate > 0)) throw new Error('open api bad result');
+  return { rate, time_last_update: data.time_last_update_utc, source: 'open.er-api.com' };
+}
+
+exports.handler = async (event) => {
   const headers = {
     'Access-Control-Allow-Origin': allowedOrigin(),
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Content-Type': 'application/json',
-    'Cache-Control': 'public, max-age=86400' // Cache for 24 hours
+    'Content-Type': 'application/json'
   };
+  const reply = (statusCode, payload, cache) => ({
+    statusCode,
+    headers: cache ? { ...headers, 'Cache-Control': cache } : headers,
+    body: JSON.stringify(payload)
+  });
 
-  // Handle preflight request
-  if (event.httpMethod === 'OPTIONS') {
-    return {
-      statusCode: 200,
-      headers,
-      body: ''
-    };
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
+  if (event.httpMethod !== 'GET') return reply(405, { error: 'Method not allowed' });
+
+  const q = event.queryStringParameters || {};
+  const from = String(q.from || 'USD').toUpperCase();
+  const to = String(q.to || 'JPY').toUpperCase();
+
+  // ISO 4217 形式のみ：上流 URL へのパス注入を防ぐ
+  if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) return reply(400, { error: 'Invalid currency code' });
+
+  const attempts = [];
+  if (process.env.EXCHANGE_RATE_API_KEY) attempts.push(() => fromKeyedApi(from, to, process.env.EXCHANGE_RATE_API_KEY));
+  attempts.push(() => fromOpenApi(from, to));
+
+  for (const attempt of attempts) {
+    try {
+      const r = await attempt();
+      // 実レートは 1 時間キャッシュ（無料 API の負荷軽減）
+      return reply(200, { from, to, rate: r.rate, fallback: false, source: r.source, time_last_update: r.time_last_update }, 'public, max-age=3600');
+    } catch (e) {
+      console.error('Exchange rate source failed:', e.message);
+    }
   }
 
-  // Only allow GET
-  if (event.httpMethod !== 'GET') {
-    return {
-      statusCode: 405,
-      headers,
-      body: JSON.stringify({ error: 'Method not allowed' })
-    };
-  }
-
-  try {
-    // Get currency parameters (default: USD to JPY)
-    const q = event.queryStringParameters || {};
-    const from = String(q.from || 'USD').toUpperCase();
-    const to = String(q.to || 'JPY').toUpperCase();
-
-    // Only ISO 4217-style codes: prevents injecting path segments into the upstream URL
-    if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) {
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({ error: 'Invalid currency code' })
-      };
-    }
-
-    // Get API key from environment
-    const apiKey = process.env.EXCHANGE_RATE_API_KEY;
-
-    if (!apiKey) {
-      console.warn('EXCHANGE_RATE_API_KEY not configured, using fallback rate');
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({ 
-          from,
-          to,
-          rate: 150,
-          fallback: true,
-          message: 'Using fallback exchange rate - API key not configured'
-        })
-      };
-    }
-
-    // Call exchange rate API
-    const apiUrl = `https://v6.exchangerate-api.com/v6/${apiKey}/pair/${from}/${to}`;
-    
-    console.log('Fetching exchange rate:', from, 'to', to);
-
-    const response = await fetch(apiUrl);
-
-    if (!response.ok) {
-      console.error('Exchange rate API error:', response.status);
-      // Return fallback rate
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({ 
-          from,
-          to,
-          rate: 150, // Fallback USD to JPY rate
-          fallback: true,
-          message: 'Using fallback exchange rate'
-        })
-      };
-    }
-
-    const data = await response.json();
-
-    if (data.result !== 'success') {
-      console.error('Exchange rate API returned error:', data);
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({ 
-          from,
-          to,
-          rate: 150,
-          fallback: true,
-          message: 'Using fallback exchange rate'
-        })
-      };
-    }
-
-    // Return the exchange rate
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        from,
-        to,
-        rate: data.conversion_rate,
-        fallback: false,
-        time_last_update: data.time_last_update_utc
-      })
-    };
-
-  } catch (error) {
-    console.error('Error in exchange-rate function:', error);
-    // Return fallback rate even on error
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({ 
-        from: 'USD',
-        to: 'JPY',
-        rate: 150,
-        fallback: true,
-        message: 'Using fallback exchange rate due to error'
-      })
-    };
-  }
+  // すべて失敗：固定レートを返す。フォールバックはキャッシュさせない
+  return reply(200, { from, to, rate: FALLBACK_RATE, fallback: true, message: 'Using fallback exchange rate' }, 'no-store');
 };

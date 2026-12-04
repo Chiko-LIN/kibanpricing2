@@ -231,6 +231,7 @@ exclude:
   - Dockerfile.dev
   - /docker
   - IMPLEMENTATION_SUMMARY.md
+  - PLAN-frontend.md
   - /test
   - /netlify
   - /scripts
@@ -240,9 +241,19 @@ exclude:
   - /node_modules
   - /screenshots
   - /test
-  - /vendor
+  - /vendor/
+
+collections:
+  vendors:
+    output: true
+    permalink: /vendors/:name/
 
 defaults:
+  - scope:
+      path: ""
+      type: vendors
+    values:
+      layout: kp-vendor
   - scope:
       path: ""
       type: posts
@@ -255,6 +266,15 @@ defaults:
       show_edit_on_github: true
       show_subscribe: true
       pageview: true
+
+
+## => Kibanpricing 比較サイト設定
+##############################
+kp:
+  ga_id: ""            # GA4 測定ID（例: G-XXXXXXX）。空なら計測しない
+  ads_enabled: false   # true で広告枠（_includes/kp/ad-slot.html）を表示
+  default_currency: JPY
+  fallback_rate: 150   # 為替APIが使えない時の USD→JPY
 
 
 ## => Plugins
