@@ -1,5 +1,8 @@
 const fetch = require('node-fetch');
 const { allowedOrigin } = require('./_lib/backend');
+const { clientIp, check } = require('./_lib/ratelimit');
+
+const RULES = [{ windowMs: 60e3, max: 30 }];
 
 const FALLBACK_RATE = 150; // USD→JPY の最終フォールバック
 const TIMEOUT_MS = 6000;
@@ -38,6 +41,9 @@ exports.handler = async (event) => {
 
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'GET') return reply(405, { error: 'Method not allowed' });
+
+  const rl = check('exchange-rate', clientIp(event.headers), RULES);
+  if (!rl.ok) return { statusCode: 429, headers: { ...headers, 'Retry-After': String(rl.retryAfter) }, body: JSON.stringify({ error: 'Too many requests', retry_after: rl.retryAfter }) };
 
   const q = event.queryStringParameters || {};
   const from = String(q.from || 'USD').toUpperCase();

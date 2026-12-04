@@ -1,13 +1,21 @@
 const fetch = require('node-fetch');
 const { baseHeaders, json, getApiBaseUrl, authHeaders, NOT_CONFIGURED } = require('./_lib/backend');
 
+const { clientIp, check } = require('./_lib/ratelimit');
+const { validateQuoteParams } = require('./_lib/validate');
+
 const MAX_BODY_BYTES = 4096;
+// Each call makes the backend query every manufacturer, so this is the expensive one.
+const RULES = [{ windowMs: 60e3, max: 10 }, { windowMs: 3600e3, max: 80 }];
 
 exports.handler = async (event) => {
   const headers = baseHeaders('POST, OPTIONS');
 
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'POST') return json(405, headers, { error: 'Method not allowed' });
+
+  const rl = check('get-quotes', clientIp(event.headers), RULES);
+  if (!rl.ok) return json(429, { ...headers, 'Retry-After': String(rl.retryAfter) }, { error: 'リクエストが多すぎます。しばらくしてからお試しください。', retry_after: rl.retryAfter });
 
   try {
     if ((event.body || '').length > MAX_BODY_BYTES) {
@@ -23,6 +31,9 @@ exports.handler = async (event) => {
     if (!params || typeof params !== 'object' || Array.isArray(params)) {
       return json(400, headers, { error: 'Missing params in request body' });
     }
+    const v = validateQuoteParams(params);
+    if (v.error) return json(422, headers, { error: v.error });
+    params = v.params;
 
     const apiBaseUrl = getApiBaseUrl();
     if (!apiBaseUrl) {
