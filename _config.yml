@@ -262,12 +262,16 @@ defaults:
     values:
       layout: kp-vendor
       lang: ja
+      noindex: true
+      sitemap: false
   - scope:
       path: ""
       type: vendors_en
     values:
       layout: kp-vendor
       lang: en
+      noindex: true
+      sitemap: false
   - scope:
       path: ""
       type: guides
