@@ -12,6 +12,7 @@
       <h2>{{ d.title }}</h2>
       <div class="quick"><b>{{ g.quick }}</b>{{ d.short }}</div>
       {{ d.content | markdownify }}
+      {%- if d.article %}<p><a href="{{ pre | append: '/guide/' | append: d.key | append: '/' | relative_url }}"><b>{{ g.more }}</b></a></p>{%- endif %}
       {%- if d.related %}
       <p class="small muted">{{ g.related }}：{% for k in d.related %}{% assign r = coll | where: "key", k | first %}{% if r %}<a href="#{{ k }}">{{ r.title }}</a>{% unless forloop.last %} / {% endunless %}{% endif %}{% endfor %}</p>
       {%- endif %}
