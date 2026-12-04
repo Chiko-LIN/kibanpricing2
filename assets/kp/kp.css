@@ -220,3 +220,11 @@ a.hint:hover{background:var(--brand);color:#fff}
 .fc-table th{width:42%;color:var(--muted);font-weight:600}
 .fc-warns{margin:8px 0 14px;padding-left:20px;color:#8a5a00}
 .fc-files code{font-size:12px;word-break:break-all}
+
+.fc-inline{margin:0 0 18px}
+.fc-drop--sm{padding:16px 14px;border-radius:10px}
+.fc-drop--sm b{font-size:15px}
+.fc-out--inline{margin-top:10px}
+.fc-out--inline .notice{text-align:left;padding:12px 14px}
+.fc-out--inline .notice p{margin:0 0 6px}
+.fc-out--inline .notice.ok{border-color:#9fd3bd;background:var(--brand-tint)}
