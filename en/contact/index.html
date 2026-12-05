@@ -1,0 +1,48 @@
+---
+layout: kp
+lang: en
+title: "Contact us"
+description: "Contact KibanNavi (PCB price comparison): report an error, a bug, get in touch as a manufacturer, or make a personal-data request."
+permalink: /en/contact/
+---
+<div class="prose">
+<h1>Contact us</h1>
+<p>Send us questions, reports of incorrect information or bugs, or a note as a manufacturer.</p>
+{%- if site.kp.contact_email != "" %}
+<form id="contact-form" class="contact-form" data-mail="{{ site.kp.contact_email | escape }}" data-subject-prefix="[KibanNavi] ">
+  <div class="field">
+    <label for="ct-type">Type</label>
+    <select id="ct-type">
+      <option>Question</option>
+      <option>Incorrect information or price</option>
+      <option>Bug report</option>
+      <option>Message from a manufacturer</option>
+      <option>Personal data request (access, correction, deletion)</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="ct-msg">Message</label>
+    <textarea id="ct-msg" rows="8" required placeholder="Please be as specific as you can (for a bug, include the specs you entered and any message shown)"></textarea>
+  </div>
+  <p class="small muted">Pressing "Send by email" opens your email app. Please do not include passwords or payment details.</p>
+  <button class="btn" type="submit">Send by email</button>
+</form>
+<p class="small muted">If your email app does not open, write to <a href="mailto:{{ site.kp.contact_email | escape }}">{{ site.kp.contact_email | escape }}</a> directly.</p>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.currentTarget, type = document.getElementById('ct-type').value, msg = document.getElementById('ct-msg').value;
+  location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subjectPrefix + type) + '&body=' + encodeURIComponent(msg);
+});
+</script>
+{%- else %}
+<div class="notice warn"><p>The contact channel is being set up.</p></div>
+{%- endif %}
+<h2>Before you write</h2>
+<ul>
+<li>If a quote differs from a manufacturer's own site, see <a href="{{ '/en/methodology/' | relative_url }}">How prices work</a> and the <a href="{{ '/en/disclaimer/' | relative_url }}">Disclaimer</a>.</li>
+<li>Replies may take time, and we cannot promise to answer every message.</li>
+<li>For how we handle personal data, see the <a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a>.</li>
+</ul>
+</div>

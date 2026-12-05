@@ -42,6 +42,7 @@ ja:
     disclaimer: "免責事項"
     privacy: "プライバシーポリシー"
     about_full: "運営者情報"
+    contact: "お問い合わせ"
     note_h: "免責"
     note: "表示価格は各メーカーの見積もりをもとにした参考値です。関税・消費税・手数料は含まれない場合があります。最終価格は必ず各メーカーのサイトでご確認ください。"
   home:
@@ -249,6 +250,7 @@ en:
     disclaimer: "Disclaimer"
     privacy: "Privacy policy"
     about_full: "About"
+    contact: "Contact us"
     note_h: "Notice"
     note: "Prices are reference values based on each manufacturer's quote. Customs duty, consumption tax and fees may not be included. Always confirm the final price on the manufacturer's site."
   home:

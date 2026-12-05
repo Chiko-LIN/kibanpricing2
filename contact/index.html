@@ -1,0 +1,48 @@
+---
+layout: kp
+lang: ja
+title: お問い合わせ
+description: KibanNavi（PCB基板 価格比較）へのお問い合わせ。掲載情報の誤り、不具合、メーカー様からのご連絡、個人情報の開示等のご請求を受け付けています。
+permalink: /contact/
+---
+<div class="prose">
+<h1>お問い合わせ</h1>
+<p>ご質問、掲載内容の誤り、不具合のご報告、メーカー様からのご連絡などは、こちらからお送りください。</p>
+{%- if site.kp.contact_email != "" %}
+<form id="contact-form" class="contact-form" data-mail="{{ site.kp.contact_email | escape }}" data-subject-prefix="[KibanNavi] ">
+  <div class="field">
+    <label for="ct-type">種別</label>
+    <select id="ct-type">
+      <option>ご質問</option>
+      <option>掲載情報・価格の誤り</option>
+      <option>不具合のご報告</option>
+      <option>メーカー様からのご連絡</option>
+      <option>個人情報の開示・訂正・削除のご請求</option>
+      <option>その他</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="ct-msg">内容</label>
+    <textarea id="ct-msg" rows="8" required placeholder="できるだけ具体的にお書きください（不具合の場合は、入力した仕様や表示されたメッセージなど）"></textarea>
+  </div>
+  <p class="small muted">「メールで送る」を押すと、お使いのメールアプリが開きます。パスワードや決済情報などは書かないでください。</p>
+  <button class="btn" type="submit">メールで送る</button>
+</form>
+<p class="small muted">メールアプリが開かない場合は、<a href="mailto:{{ site.kp.contact_email | escape }}">{{ site.kp.contact_email | escape }}</a> へ直接お送りください。</p>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.currentTarget, type = document.getElementById('ct-type').value, msg = document.getElementById('ct-msg').value;
+  location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subjectPrefix + type) + '&body=' + encodeURIComponent(msg);
+});
+</script>
+{%- else %}
+<div class="notice warn"><p>お問い合わせ窓口は現在準備中です。</p></div>
+{%- endif %}
+<h2>ご連絡の前に</h2>
+<ul>
+<li>見積もり価格が各メーカーのサイトと違う場合は、<a href="{{ '/methodology/' | relative_url }}">価格の見方</a>と<a href="{{ '/disclaimer/' | relative_url }}">免責事項</a>もご確認ください。</li>
+<li>返信までお時間をいただくことがあります。すべてのご連絡に返信をお約束するものではありません。</li>
+<li>個人情報の取り扱いは<a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>をご覧ください。</li>
+</ul>
+</div>

@@ -228,3 +228,10 @@ a.hint:hover{background:var(--brand);color:#fff}
 .fc-out--inline .notice{text-align:left;padding:12px 14px}
 .fc-out--inline .notice p{margin:0 0 6px}
 .fc-out--inline .notice.ok{border-color:#9fd3bd;background:var(--brand-tint)}
+
+/* contact form */
+.contact-form{max-width:640px;margin:18px 0}
+.contact-form select,.contact-form textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.contact-form textarea{resize:vertical;min-height:140px}
+.contact-form .field{margin-bottom:14px}
+.contact-form label{display:block;font-weight:700;margin-bottom:6px}
