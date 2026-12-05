@@ -28,7 +28,7 @@
 - Hero（首页）：深蓝背景 + 淡绿色 SVG 电路走线纹理（CSS background 内联 SVG，透明度约 .12），白色大标题；表单卡片白底、上移叠压在 hero 下沿（负 margin）。
 - 表单控件：分段按钮（层数、丝印、板厚可用）、色块按钮（阻焊色，带真实颜色小方块）、数量输入+快捷 chip（5/10/20/50/100）、尺寸两个输入+mm/inch 分段切换。选中态 = 绿底白字。每个字段标签旁 `?` 提示（`title` 或小 tooltip）。高级选项放 `<details class="advanced">`。
 - 按钮：主按钮绿底白字 48px 高、圆角 10px；次按钮白底绿框。
-- 结果行（卡片式表格）：左侧厂商 monogram 圆（用 vendors.yml 的 color + 首字母）+ 名称 + 「中国・深圳」+ 日本語サイト tag；中间两个 select（PCB 选项、配送方式）；右侧大号合计价、单价、到货预估、「注文する →」按钮。徽章：最安(金)、最速(蓝)、コスパ(绿)、PR(灰描边)。手机端改为纵向堆叠。
+- 结果行（卡片式表格）：左侧厂商 monogram 圆（用 vendors.yml 的 color + 首字母）+ 名称 + 「中国・深圳」+ 日本語サイト tag；中间两个 select（PCB 选项、配送方式）；右侧大号合计价、单价、到货预估、「メーカーサイトで確認 →」按钮。徽章：最安(金)、最速(蓝)、コスパ(绿)、PR(灰描边)。手机端改为纵向堆叠。
 - 骨架屏：灰色 shimmer 条；进度文字「3 / 6 社 取得済み」。
 - 可访问性：焦点环 `outline:3px solid #8fd9bd`；色块按钮要有文字标签；对比度 ≥4.5。
 
@@ -58,10 +58,10 @@
 
 ### 3.4 首页 `index.html`（替换现有 `layout: home`）
 front matter：`layout: kp`, `nav: compare`, `title` 留空, `scripts: [/assets/kp/kp-home.js]`。区块依次为：
-1. Hero：h1「PCB基板の価格を、まとめて比較。」+ 副标题「{{ quoting 厂商数 }}社の見積もりを一度に取得。送料込みの合計で比べて、そのままメーカーで注文できます。」+ 3 个小卖点（無料・登録不要／送料込みで比較／日本向け表示）。
+1. Hero：h1「PCB基板の価格を、まとめて比較。」+ 副标题「{{ quoting 厂商数 }}社の見積もりを一度に取得。送料込みの合計で比べて、仕様や納期に合う製造メーカーを見つけられます。」+ 3 个小卖点（無料・登録不要／送料込みで比較／日本向け表示）。
 2. 表单卡片（include quote-form），右侧（桌面）「比較対象メーカー」列表：循环 `site.data.vendors`，monogram + 名称 + 日本語サイト tag。
 3. 「よく使われる仕様」快捷卡片：每张是 `/compare/?...` 链接，例如 2層 100×100mm 10枚 / 2層 50×50mm 5枚 / 4層 100×100mm 10枚 / 2層 ENIG 100×80mm 20枚。
-4. 「使い方」3 步：仕様を入力 → 価格を比較 → メーカーで注文。
+4. 「使い方」3 步：仕様を入力 → 価格を比較 → メーカーを選ぶ。
 5. FAQ（`<details>`）5 条：海外メーカーはなぜ安い？ / 関税・消費税は？（个人进口一般需缴消费税，写「目安」并链接到 methodology）/ 届くまでの日数は？ / 表示価格と実際の価格が違う？ / 料金はかかる？。同时输出 FAQPage JSON-LD。
 6. `{% include kp/ad-slot.html position="home-bottom" %}`。
 - `kp-home.js`：只做表单交互增强（unit 切换时把数值 mm↔inch 换算、chips 填数量、提交时 `kpTrack('quote_submit', params)`）。可以和结果页共用一份 `kp-form.js`。
@@ -85,7 +85,7 @@ JS 逻辑：
 5. 每家生成一行：默认选最便宜的 PCB 选项 + 最便宜的配送；两个 select 可切换，切换后重算。合计 = PCB 价格 + 运费；单价 = 合计 / qty；到货 = 今天 + (制造天数 + 运输天数) 个工作日，显示「12/18(水)頃」。无 carriers 时运费显示「購入時に計算」，合计标注「送料別」。
 6. 徽章：在可比较行（有合计）中，合计最小 =「最安」，到货最早 =「最速」，(合计 × 天数) 最小且不是前两者 =「コスパ」；`sponsored:true` 显示「PR」。
 7. 无 PCB 且无 carriers 的厂商 → 放入「取得できなかったメーカー」并显示 error。
-8. 「注文する」按钮：`href = KP.goUrl(slug)`，`target=_blank rel="noopener"`，点击 `kpTrack('vendor_click', {vendor, total_usd})`。结果全部返回后 `kpTrack('quote_result_view', {count})`。
+8. 「メーカーサイトで確認」按钮：`href = KP.goUrl(slug)`，`target=_blank rel="noopener"`，点击 `kpTrack('vendor_click', {vendor, total_usd})`。结果全部返回后 `kpTrack('quote_result_view', {count})`。
 9. 监听 `kp:currency` 重新渲染价格。
 10. 错误：503 → 「現在見積もりサービスを準備中です」；422 → 显示后端 error 文本（转义）；超时 → 「時間がかかっています。再読み込みしてください」+ 重试按钮。
 11. **`?demo=1`**：不请求后端，用脚本内置的明显虚构的演示数据（6 家，逐个延迟 300–1500ms 返回，其中 1 家返回 error），用于设计预览和开发。演示数据必须只在 demo 模式出现，并显示 demo-banner。

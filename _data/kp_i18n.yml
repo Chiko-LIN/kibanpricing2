@@ -21,7 +21,7 @@ ja:
     note: "表示価格は各メーカーの見積もりをもとにした参考値です。関税・消費税・手数料は含まれない場合があります。最終価格は必ず各メーカーのサイトでご確認ください。"
   home:
     h1: "PCB基板の価格を、まとめて比較。"
-    sub: "%n社の見積もりを一度に取得。送料込みの合計で比べて、そのままメーカーで注文できます。"
+    sub: "%n社の見積もりを一度に取得。送料込みの合計で比べて、仕様や納期に合う製造メーカーを見つけられます。"
     points: ["無料・登録不要", "送料込みで比較", "日本向け・円表示"]
     form_h: "仕様を入力"
     vendors_h: "比較対象メーカー"
@@ -35,7 +35,7 @@ ja:
     steps:
       - {t: "仕様を入力", d: "サイズ・数量・層数などを入力します。"}
       - {t: "価格を比較", d: "各メーカーの価格・送料・納期を合計で並べて表示します。"}
-      - {t: "メーカーで注文", d: "気に入ったメーカーのサイトへ移動して注文します。"}
+      - {t: "メーカーを選ぶ", d: "条件に合うメーカーを絞り込み、詳細や最終価格は各メーカーの公式サイトで確認します。"}
     faq_h: "よくある質問"
     faq:
       - {q: "海外メーカーはなぜ安いのですか？", a: "量産ラインでの多面取りと、試作向けに標準仕様へ絞った料金設定によるものです。ただし送料や納期は別途かかります。"}
@@ -146,7 +146,7 @@ ja:
     unit_price: "単価"
     eta: "約{n}日・{date}頃"
     eta_unknown: "納期は各社サイトで確認"
-    order: "注文する →"
+    order: "メーカーサイトで確認 →"
     jp_site: "日本語サイト"
     failed_sum: "取得できなかったメーカー（{n}社）"
     progress: "{done} / {total} 社 取得済み"
@@ -193,7 +193,7 @@ en:
     note: "Prices are reference values based on each manufacturer's quote. Customs duty, consumption tax and fees may not be included. Always confirm the final price on the manufacturer's site."
   home:
     h1: "Compare PCB prices, all at once."
-    sub: "Get quotes from %n manufacturers in one go. Compare totals including shipping, then order straight from the manufacturer."
+    sub: "Get quotes from %n manufacturers in one go. Compare totals including shipping and find the manufacturer that best fits your specs and schedule."
     points: ["Free, no sign-up", "Shipping included", "Prices in JPY or USD"]
     form_h: "Enter your specs"
     vendors_h: "Manufacturers compared"
@@ -207,7 +207,7 @@ en:
     steps:
       - {t: "Enter specs", d: "Fill in size, quantity, layers and so on."}
       - {t: "Compare prices", d: "See price, shipping and lead time side by side as one total."}
-      - {t: "Order", d: "Go to the manufacturer you like and place the order."}
+      - {t: "Pick a manufacturer", d: "Narrow down the best fit, then check details and the final price on its official site."}
     faq_h: "FAQ"
     faq:
       - {q: "Why are overseas manufacturers cheaper?", a: "They panelize many designs on production lines and price prototypes around a narrow set of standard specs. Shipping and lead time are extra."}
@@ -318,7 +318,7 @@ en:
     unit_price: "Per board"
     eta: "About {n} days · {date}"
     eta_unknown: "Lead time: see manufacturer"
-    order: "Order →"
+    order: "Check on manufacturer site →"
     jp_site: "Japanese site"
     failed_sum: "Manufacturers with no quote ({n})"
     progress: "{done} / {total} received"
