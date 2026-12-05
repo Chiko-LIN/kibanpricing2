@@ -13,7 +13,7 @@ permalink: /about/
 <tbody>
 <tr><th>サイト名</th><td>KibanNavi（PCB基板 価格比較）</td></tr>
 <tr><th>運営者</th><td>個人運営</td></tr>
-<tr><th>経歴</th><td>過去にPCB製造サービス「Fusion PCB」の運営に携わった経験があります。基板の発注で、仕様の選び方や価格の比べ方が分かりにくいと感じたことが、このサイトを作ったきっかけです。</td></tr>
+<tr><th>経歴</th><td>過去にPCB製造サービス「Fusion PCB」の運営に携わった経験がありますが、現在は同社とは無関係で、このサイトは独立して運営しています。基板の発注で、仕様の選び方や価格の比べ方が分かりにくいと感じたことが、このサイトを作ったきっかけです。</td></tr>
 <tr><th>お問い合わせ</th><td><a href="{{ '/contact/' | relative_url }}">お問い合わせページ</a></td></tr>
 </tbody>
 </table>
