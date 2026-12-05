@@ -2,7 +2,7 @@
 ja:
   tagline: "PCB基板 価格比較"
   skip: "本文へスキップ"
-  title_default: "Kibanpricing - PCB基板の価格比較"
+  title_default: "KibanNavi - PCB基板の価格比較"
   desc_default: "PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較できる無料ツール。"
   nav: {compare: "見積もり比較", guide: "規格ガイド", filecheck: "ファイルチェック", vendors: "メーカー一覧", method: "価格の見方", updates: "更新情報", about: "運営者情報"}
   fc:
@@ -209,7 +209,7 @@ ja:
 en:
   tagline: "PCB Price Comparison"
   skip: "Skip to content"
-  title_default: "Kibanpricing - PCB Price Comparison"
+  title_default: "KibanNavi - PCB Price Comparison"
   desc_default: "Get PCB quotes from several manufacturers at once and compare totals including shipping. Free, no sign-up."
   nav: {compare: "Compare quotes", guide: "Spec guide", filecheck: "File check", vendors: "Manufacturers", method: "How prices work", updates: "Updates", about: "About"}
   fc:
