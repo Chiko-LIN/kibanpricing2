@@ -1,0 +1,67 @@
+---
+layout: kp
+lang: en
+nav: guide
+title: "PCB Copper Weight: 0.5 oz vs 1 oz vs 2 oz and Current Capacity"
+description: "How PCB copper weight (0.5, 1, 2 and 3 oz) differs, how much current a trace can carry, the effect on minimum trace width and price, and how to choose."
+---
+<div class="prose">
+<p class="small muted"><a href="{{ '/en/guide/#copper-weight' | relative_url }}">← Back to the spec guide</a></p>
+<h1>PCB Copper Weight: 0.5 oz vs 1 oz vs 2 oz and Current Capacity</h1>
+<p class="lead">Copper weight is the thickness of the copper foil used for traces. <b>Most boards are fine with 1 oz</b>. Consider <b>2 oz or more</b> only for high-current boards such as power supplies and motor drivers.</p>
+
+<h2>What "oz" means</h2>
+<p>It expresses foil thickness as the weight of copper per square foot. 1 oz is about 35 µm, 0.5 oz about 17.5 µm, 2 oz about 70 µm and 3 oz about 105 µm. The quote form on this site specifies the outer-layer copper weight.</p>
+
+<h2>How the weights differ</h2>
+<table>
+<thead><tr><th>Item</th><th>0.5 oz</th><th>1 oz</th><th>2 oz</th><th>3 oz</th></tr></thead>
+<tbody>
+<tr><td>Thickness (approx.)</td><td>17.5 µm</td><td>35 µm</td><td>70 µm</td><td>105 µm</td></tr>
+<tr><td>Current capacity</td><td>Small</td><td>Standard</td><td>Large</td><td>Larger</td></tr>
+<tr><td>Fine traces</td><td>Easier to make</td><td>Standard</td><td>Larger minimum trace/space</td><td>Larger still</td></tr>
+<tr><td>Price</td><td>Standard</td><td>Standard (baseline)</td><td>Higher</td><td>Higher still</td></tr>
+</tbody>
+</table>
+<p class="small muted">Price and the minimum achievable trace width vary with manufacturer and spec; this is only the general trend.</p>
+
+<h2>Current rule of thumb</h2>
+<p>Current capacity depends on trace width and copper weight. By the IPC-2221 formula at a 10 °C temperature rise:</p>
+<table>
+<thead><tr><th>Trace width</th><th>0.5 oz outer</th><th>1 oz outer</th><th>2 oz outer</th><th>1 oz inner</th></tr></thead>
+<tbody>
+<tr><td>0.25 mm</td><td>~0.5 A</td><td>~0.9 A</td><td>~1.4 A</td><td>~0.4 A</td></tr>
+<tr><td>0.5 mm</td><td>~0.9 A</td><td>~1.4 A</td><td>~2.4 A</td><td>~0.7 A</td></tr>
+<tr><td>1 mm</td><td>~1.4 A</td><td>~2.4 A</td><td>~4.0 A</td><td>~1.2 A</td></tr>
+<tr><td>2 mm</td><td>~2.4 A</td><td>~4.0 A</td><td>~6.5 A</td><td>~2.0 A</td></tr>
+<tr><td>3 mm</td><td>~3.2 A</td><td>~5.3 A</td><td>~8.8 A</td><td>~2.7 A</td></tr>
+</tbody>
+</table>
+<p class="small muted">Values are calculated from the IPC-2221 formula. Inner layers shed heat poorly, so count on about half of the outer-layer figure. Real results depend on trace length, ambient temperature and board thickness, so leave margin and verify critical designs with a calculator or the manufacturer's data.</p>
+
+<h2>How to choose</h2>
+<ul>
+<li><b>Microcontrollers, sensors, LEDs, low-power supplies</b>: 1 oz</li>
+<li><b>Boards with many fine patterns or fine-pitch parts</b>: 1 oz, or 0.5 oz when you need a smaller minimum trace/space</li>
+<li><b>Power lines of a few amps up to about 10 A, motor drivers</b>: 2 oz, or stay at 1 oz and widen the traces</li>
+<li><b>Higher currents</b>: consider 3 oz or more and copper pours. A dedicated heavy-copper board may be needed</li>
+</ul>
+
+<h2>Things to watch</h2>
+<ul>
+<li><b>Thicker copper makes fine traces harder</b>, so the minimum trace/space gets larger. A fine-pitch board at 2 oz may not be manufacturable.</li>
+<li><b>Heavy copper costs more.</b> Check whether widening only the current-carrying traces on 1 oz is enough.</li>
+<li><b>Inner-layer copper</b> on multilayer boards is normally the standard weight (often around 0.5 oz). Heavy inner copper may be a separate spec.</li>
+<li><b>Finished vs specified copper:</b> manufacturers differ on whether the stated weight is the foil or the finished thickness after plating. Check this for strict current design.</li>
+<li>Heat and current can also be handled with <b>trace width, pours and via count</b>. Don't rely on copper weight alone.</li>
+</ul>
+
+<h2>FAQ</h2>
+<details><summary>How much more does 2 oz cost than 1 oz?</summary><p>2 oz and above generally cost more, and some manufacturers also take longer. You can change only the copper weight in the comparison to see the difference.</p></details>
+<details><summary>Does 2 oz carry twice the current?</summary><p>For the same trace width, capacity rises by somewhat less than double (in the table, from about 2.4 A to about 4.0 A at 1 mm). Widening the trace is often more effective.</p></details>
+<details><summary>Why would I choose 0.5 oz?</summary><p>For fine traces and tight spacing (fine-pitch parts) it can be easier to manufacture, but current capacity is lower.</p></details>
+<details><summary>Is a 10 °C rise a good basis?</summary><p>It is one common rule of thumb. If the board or its surroundings are demanding, design for a smaller temperature rise.</p></details>
+
+<p style="margin-top:28px"><a class="btn" href="{{ '/en/' | relative_url }}">Compare prices with a different copper weight</a></p>
+<p class="small muted">This article is general information. Check each manufacturer's official information for what is actually supported.</p>
+</div>

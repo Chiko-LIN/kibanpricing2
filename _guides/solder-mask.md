@@ -3,6 +3,7 @@ key: solder-mask
 order: 4
 title: "ソルダーマスク色"
 short: "色は電気特性に関係しません。緑が最も安く、実績も豊富です。"
+article: true
 related: [silkscreen, surface-finish]
 ---
 ### ソルダーマスクとは

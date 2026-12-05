@@ -1,0 +1,60 @@
+---
+layout: kp
+lang: en
+nav: guide
+title: "PCB Solder Mask Color: Green, Black, White, Red and Blue Compared"
+description: "How PCB solder mask colors differ in price, lead time, visibility and assembly, and how to choose one for prototype and small-batch orders."
+---
+<div class="prose">
+<p class="small muted"><a href="{{ '/en/guide/#solder-mask' | relative_url }}">← Back to the spec guide</a></p>
+<h1>PCB Solder Mask Color: Green, Black, White, Red and Blue Compared</h1>
+<p class="lead">Solder mask color <b>has no effect on electrical performance</b>. Choose it for looks, ease of working, price and lead time. When in doubt, <b>green</b> is the safest choice.</p>
+
+<h2>What solder mask does</h2>
+<p>It is the colored protective coating over the board surface. Its main jobs are:</p>
+<ul>
+<li>Keeping solder off areas where it is not wanted and preventing bridges between neighboring pads</li>
+<li>Protecting the copper traces from oxidation, dirt, dust and moisture</li>
+<li>Helping to insulate traces from each other</li>
+</ul>
+<p>The mask is opened (exposed) only where soldering happens, such as pads.</p>
+
+<h2>Colors compared</h2>
+<table>
+<thead><tr><th>Color</th><th>Price / lead time</th><th>Trace visibility</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td>Standard (cheapest, fastest)</td><td>Easy to see</td><td>Prototypes, general use, debugging</td></tr>
+<tr><td>Black</td><td>Standard to slightly higher</td><td>Hard to see</td><td>Looks, finished products, gadgets</td></tr>
+<tr><td>White</td><td>Standard to slightly higher</td><td>Traces hard to see</td><td>LED boards, lighting (uses reflection)</td></tr>
+<tr><td>Red / Blue / Yellow</td><td>Some manufacturers charge extra or take longer</td><td>Depends on color</td><td>Design, identification, events</td></tr>
+</tbody>
+</table>
+<p class="small muted">Price and lead time vary with manufacturer and season; this is only the general trend. Use the comparison to see actual price differences by color.</p>
+
+<h2>What each color is like</h2>
+<h3>Green</h3>
+<p>The most common standard color, with the longest track record at manufacturers and usually the shortest lead time. It contrasts well with copper traces, so visual inspection and debugging are easier. A good choice for a first prototype.</p>
+<h3>Black</h3>
+<p>Looks sleek, so it is popular for finished products and gadgets. The downside is that traces are hard to see, which makes checking for shorts or breaks and finding probe points harder. A common approach is green for prototypes and black for production.</p>
+<h3>White</h3>
+<p>Reflects light, so it is used on LED boards to gain brightness. It shows dirt and scorching easily and can yellow from reflow heat.</p>
+<h3>Red / Blue / Yellow</h3>
+<p>Colors for design or product identification. Some manufacturers charge extra or take longer, and some may be unavailable at certain times.</p>
+
+<h2>Things to watch</h2>
+<ul>
+<li><b>Color does not change electrical properties.</b> Insulation and withstand voltage depend on material and thickness, not color.</li>
+<li><b>Contrast with the silkscreen.</b> White silkscreen reads well on green, black, red and blue masks, but poorly on white or yellow.</li>
+<li><b>Solder mask dams</b> are the thin walls of mask between fine-pitch pads that stop solder bridges. Some manufacturers have a larger minimum dam width depending on color and process, so check it for fine-pitch parts.</li>
+<li>The exact look varies with <b>manufacturer, batch and lighting</b>. If the shade matters, ask the manufacturer for photos or color samples.</li>
+</ul>
+
+<h2>FAQ</h2>
+<details><summary>How much does changing the color change the price?</summary><p>Standard colors (especially green) often carry no extra charge, while other colors can cost more or take longer at some manufacturers. You can change only the color in the comparison to see the difference.</p></details>
+<details><summary>Does black affect heat dissipation or performance?</summary><p>It does not affect electrical performance. The effect on heat is negligible for most general uses.</p></details>
+<details><summary>What color should a first prototype be?</summary><p>Green. Traces are easy to see, which makes troubleshooting easier.</p></details>
+<details><summary>Can I order a board with no solder mask?</summary><p>This comparison only covers the color options. For special requirements such as no mask, check each manufacturer's official information.</p></details>
+
+<p style="margin-top:28px"><a class="btn" href="{{ '/en/' | relative_url }}">Compare prices with a different mask color</a></p>
+<p class="small muted">This article is general information. Check each manufacturer's official information for what is actually supported.</p>
+</div>
