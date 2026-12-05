@@ -3,6 +3,7 @@ key: layers
 order: 1
 title: "Number of layers (1, 2, 4...)"
 short: "When in doubt, choose 2 layers. Go to 4 or more when routing is dense or noise matters."
+article: true
 related: [thickness, trace-space, copper-weight]
 ---
 ### What it is
