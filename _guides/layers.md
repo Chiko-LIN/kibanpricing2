@@ -3,6 +3,7 @@ key: layers
 order: 1
 title: "層数（1層・2層・4層…）"
 short: "迷ったら2層。配線が混み合う、ノイズ対策が必要、という場合に4層以上を選びます。"
+article: true
 related: [thickness, trace-space, copper-weight]
 ---
 ### 層数とは

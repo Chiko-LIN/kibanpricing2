@@ -1,0 +1,64 @@
+---
+layout: kp
+lang: en
+nav: guide
+title: "How Many PCB Layers? 1, 2, 4 and 6+ Layers Compared"
+description: "How 1, 2, 4 and 6+ layer PCBs differ, what each is used for, how layer count affects price and lead time, and how to tell whether 2 layers is enough."
+---
+<div class="prose">
+<p class="small muted"><a href="{{ '/en/guide/#layers' | relative_url }}">← Back to the spec guide</a></p>
+<h1>How Many PCB Layers? 1, 2, 4 and 6+ Layers Compared</h1>
+<p class="lead">Layer count affects the price of a board more than any other spec. As a rule of thumb, first check whether the design can be routed on <b>2 layers</b>, and move to <b>4 or more</b> only for high-speed signals, noise control or dense routing.</p>
+
+<h2>How the layer counts differ</h2>
+<table>
+<thead><tr><th>Item</th><th>1 layer</th><th>2 layers</th><th>4 layers</th><th>6+ layers</th></tr></thead>
+<tbody>
+<tr><td>Routing surfaces</td><td>One side</td><td>Top and bottom</td><td>Top, bottom + 2 inner</td><td>4 or more inner</td></tr>
+<tr><td>Power / ground planes</td><td>None</td><td>None (use traces/pours)</td><td>On inner layers</td><td>Several</td></tr>
+<tr><td>Routing density</td><td>Low</td><td>Medium</td><td>High</td><td>Very high</td></tr>
+<tr><td>Noise control</td><td>Hard</td><td>Needs care</td><td>Easier</td><td>Easier</td></tr>
+<tr><td>Typical price</td><td>Lowest</td><td>Low</td><td>Several times 2 layers</td><td>Higher still</td></tr>
+</tbody>
+</table>
+<p class="small muted">Price gaps vary a lot with quantity, size and manufacturer; this is only the general trend. Use the comparison to see the actual difference.</p>
+
+<h2>What each option is like</h2>
+<h3>1 layer (single-sided)</h3>
+<p>Routing is on one side only. It suits very simple circuits, but traces cannot cross, so anything more complex needs jumper wires. For prototypes the price gap to 2 layers is often small, so there are few reasons to pick it.</p>
+<h3>2 layers (double-sided)</h3>
+<p>Routing on top and bottom, joined by plated through-holes. This is the standard for prototypes, hobby projects, sensor and microcontroller boards. With a solid ground pour on the bottom and routing on top, low- and medium-speed circuits usually fit on 2 layers.</p>
+<h3>4 layers</h3>
+<p>A common stack-up is signal / ground / power / signal. Inner ground and power planes shorten signal return paths and make noise and emissions easier to control. It is chosen for boards with high-speed USB, wireless, DDR memory or fine-pitch BGAs.</p>
+<h3>6+ layers</h3>
+<p>Used when routing is even denser, when several high-speed interfaces are involved, or when a high-pin-count BGA needs escape routing. Both price and lead time grow quickly with each added layer.</p>
+
+<h2>How to tell if 2 layers is enough</h2>
+<ul>
+<li><b>2 layers is fine</b>: microcontrollers, sensors, power circuits, LEDs and slow buses (UART, I2C, SPI)</li>
+<li><b>Consider 4 layers</b>: USB 2.0 High Speed or faster, Wi-Fi and Bluetooth, DDR memory, Ethernet</li>
+<li><b>4 to 6+ layers</b>: fine-pitch BGAs where there is no room to escape-route the pins</li>
+<li><b>Need a smaller board</b>: if 2 layers makes the board much larger, 4 layers at a smaller size can end up cheaper</li>
+<li><b>Controlled impedance needed</b>: it depends on the stack-up and thickness, so 4 or more layers is the practical choice</li>
+</ul>
+
+<h2>Effect on price and lead time</h2>
+<p>More layers add lamination, inner-layer processing and inspection steps, so both price and production time increase a lot. Going from 2 to 4 layers can multiply the price several times for the same quantity. First revisit part placement and routing to see whether 2 layers can work, and move to 4 layers only if it cannot.</p>
+
+<h2>Things to watch</h2>
+<ul>
+<li>The layer options on this site are 1, 2, 4, 6, 8 and 10. Odd counts (3, 5, ...) are not offered as standard.</li>
+<li>Some manufacturers limit available thickness or minimum trace width and spacing depending on layer count.</li>
+<li>For 4 or more layers, inner copper weight and stack-up (prepreg and core thickness) may be specified. Quotes use a standard stack-up.</li>
+<li>If you need controlled impedance, check the manufacturer's published stack-up table.</li>
+</ul>
+
+<h2>FAQ</h2>
+<details><summary>Is the price gap between 1 and 2 layers large?</summary><p>For small prototype runs it is often small, and 2 layers is easier to design for. You can change only the layer count in the comparison to see it.</p></details>
+<details><summary>Does 4 layers always reduce noise?</summary><p>No. It depends on the design: keeping the ground plane unbroken and routing with return paths in mind. Adding layers alone may not help.</p></details>
+<details><summary>Can I choose 3 or 5 layers?</summary><p>Not in this comparison. Boards are normally built with an even number of layers, odd counts are harder to handle (for example warpage), and many manufacturers do not list them as standard.</p></details>
+<details><summary>Does the thickness change with 4 layers?</summary><p>1.6 mm is the common standard, but some manufacturers change the available thicknesses depending on layer count and stack-up. Check the quote and the order page.</p></details>
+
+<p style="margin-top:28px"><a class="btn" href="{{ '/en/' | relative_url }}">Compare prices with a different layer count</a></p>
+<p class="small muted">This article is general information. Check each manufacturer's official information for what is actually supported.</p>
+</div>
