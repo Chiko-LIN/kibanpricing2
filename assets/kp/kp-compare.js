@@ -234,7 +234,7 @@
         .then(function (r) { if (r.status === 429) { var e = new Error('rl'); e.rl = true; throw e; } if (!r.ok) throw new Error('poll'); return r.json(); })
         .then(function (d) {
           if (g !== gen) return;
-          if (d.status === 'failed') { showError(T.err_generic); return; }
+          if (d.status === 'failed' || d.status === 'error') { showError(T.err_generic); return; }
           if (d.quotes && typeof d.quotes === 'object') Object.keys(d.quotes).forEach(function (k) { if (d.quotes[k] && (!only || KP.vendorFor(k).slug === only)) ingest(k, d.quotes[k]); });
           if (d.status === 'completed') finish(); else { render(); next(); }
         })
