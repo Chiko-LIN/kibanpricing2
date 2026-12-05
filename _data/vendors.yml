@@ -120,23 +120,3 @@
   payments: [PayPal, wire_transfer, credit_account]
   pay_note: "現行の支払いページに載っているのは PayPal・電信送金・掛け払い（半年以上の取引実績が必要で審査あり）。2025年4月の利用規約にはクレジットカードの記載があり、小額注文は PayPal 経由でカード払いできる場合があります。注文画面で確認してください。"
   pay_note_en: "The current payment page lists PayPal, wire transfer and a credit account (needs six months of order history and approval). The April 2025 terms mention credit cards, and small orders can often be paid by card through PayPal. Check at checkout."
-- slug: fusionpcb
-  name: Seeed Fusion
-  aliases: [fusionpcb, fusion, seeed, seeedfusion, seeedstudio]
-  country: 中国
-  country_en: China
-  city: 深圳
-  city_en: Shenzhen
-  url: https://www.fusionpcb.jp/
-  affiliate_url: ""
-  sponsored: false
-  quoting: true
-  color: "#5aa02c"
-  japanese_site: false
-  summary: Seeed Studio が運営するPCB製造サービス。
-  summary_en: A PCB fabrication service run by Seeed Studio.
-  capabilities: {}
-  verified: "2026-12"
-  payments: [PayPal, credit_card, wire_transfer]
-  pay_note: "銀行送金は USD・JPY・EUR に対応。代金引換は不可。方法ごとに利用できる注文金額の条件があります。"
-  pay_note_en: "Wire transfer supports USD, JPY and EUR. Cash on delivery is not accepted. Some methods depend on the order amount."
