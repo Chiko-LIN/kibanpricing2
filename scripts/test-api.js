@@ -3,12 +3,12 @@ const assert = require('assert');
 const Module = require('module');
 process.env.EXTERNAL_API_BASE_URL = 'https://backend.test';
 const calls = [];
-let nextStatus = 200;
+let nextStatus = 200, status = 'pending';
 const origLoad = Module._load;
 Module._load = function (req, ...a) {
   if (req === 'node-fetch') return async (url, opts) => { calls.push({ url, body: opts && opts.body, headers: opts && opts.headers });
     if (nextStatus === 429) return { ok: false, status: 429, headers: { get: (h) => (h === 'retry-after' ? '42' : null) }, json: async () => ({}), text: async () => '' };
-    return { ok: true, status: 200, json: async () => ({ request_id: 'abc', status: 'pending', quotes: {} }), text: async () => '' }; };
+    return { ok: true, status: 200, json: async () => ({ request_id: 'abc', status, quotes: {} }), text: async () => '' }; };
   return origLoad.call(this, req, ...a);
 };
 const { validateQuoteParams } = require('../netlify/functions/_lib/validate');
@@ -56,5 +56,10 @@ const post = (params, ip) => gq({ httpMethod: 'POST', headers: { 'x-forwarded-fo
   assert.ok(rl.check('x', 'ip', rules, t0).ok); assert.ok(rl.check('x', 'ip', rules, t0 + 1).ok);
   assert.ok(!rl.check('x', 'ip', rules, t0 + 2).ok);
   assert.ok(rl.check('x', 'ip', rules, t0 + 61e3).ok);                 // window slides
+  // quotes: only completed results may be cached by the CDN
+  const qh = require('../netlify/functions/quotes').handler;
+  const getQ = () => qh({ httpMethod: 'GET', headers: { 'x-forwarded-for': '2.2.2.2' }, queryStringParameters: { request_id: 'abc' } });
+  status = 'processing'; r = await getQ(); assert.strictEqual(r.headers['Cache-Control'], 'no-store');
+  status = 'completed'; r = await getQ(); assert.ok(/s-maxage=21600/.test(r.headers['Cache-Control']));
   console.log('all api tests passed');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -153,7 +153,7 @@
 
     $('failed').hidden = failed.length === 0;
     $('failed-sum').textContent = tpl(T.failed_sum, { n: failed.length });
-    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + (f.v.slug && finished && !demo ? ' <button class="btn btn--sm btn--ghost" type="button" data-retry="' + esc(f.v.slug) + '">' + esc(T.retry) + '</button>' : '') + '</li>'; }).join('');
+    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + (f.v.slug && finished && !demo && retries < MAX_RETRIES ? ' <button class="btn btn--sm btn--ghost" type="button" data-retry="' + esc(f.v.slug) + '">' + esc(T.retry) + '</button>' : '') + '</li>'; }).join('');
     $('filters').hidden = Object.keys(rows).length === 0;
     var done = expected - pending.length;
     $('progress').hidden = finished;
@@ -186,8 +186,13 @@
     Object.defineProperty(r, 'car', { get: function () { return hasCars ? cars[r.ci] : null; } });
     rows[v.name] = r;
   }
+  // Disable the submit button while a search runs, so double clicks can't start two backend searches.
+  function setBusy(on) {
+    var f = $('quote-form'), b = f && f.querySelector('button[type=submit]');
+    if (b) b.disabled = !!on;
+  }
   function finish() {
-    finished = true;
+    finished = true; setBusy(false);
     pending.forEach(function (v) { failed.push({ v: v, msg: T.no_answer }); });
     pending = [];
     cachePut();
@@ -195,7 +200,7 @@
     if (window.kpTrack) kpTrack('quote_result_view', { count: Object.keys(rows).length });
   }
   function showError(msg) {
-    errored = true; finished = true; pending = [];
+    errored = true; finished = true; pending = []; setBusy(false);
     $('progress').hidden = true;
     $('results').innerHTML = '<div class="notice err"><p>' + esc(msg) + '</p><button class="btn btn--sm" type="button" id="retry">' + esc(T.retry) + '</button></div>';
     var rt = $('retry'); if (rt) rt.addEventListener('click', function () { run(); });
@@ -263,12 +268,14 @@
   }
 
   // ---------- retry one vendor ----------
+  var retries = 0, MAX_RETRIES = 2; // each retry still makes the backend run a search, so cap them per search
   function retryVendor(slug) {
-    if (!finished) return;
+    if (!finished || retries >= MAX_RETRIES) return;
+    retries++;
     var f = failed.filter(function (x) { return x.v.slug === slug; })[0];
     if (!f) return;
     failed = failed.filter(function (x) { return x !== f; });
-    pending = [f.v]; expected = 1; finished = false;
+    pending = [f.v]; expected = 1; finished = false; setBusy(true);
     render();
     start(slug);
   }
@@ -276,7 +283,7 @@
   // ---------- run ----------
   function run() {
     gen++;
-    timers.forEach(clearTimeout); timers = []; clearTimeout(pollT);
+    timers.forEach(clearTimeout); timers = []; clearTimeout(pollT); setBusy(false);
     rows = {}; raw = {}; failed = []; finished = false; errored = false;
     var sec = $('results-section'); if (sec) sec.hidden = false;
     if ($('spec')) $('spec').textContent = valid() ? specText() : '';
@@ -292,8 +299,10 @@
     expected = pending.length;
     render(); rateNote();
     if (demo) { runDemo(); return; }
+    retries = 0;
     var cached = cacheGet();
     if (cached) { Object.keys(cached).forEach(function (k) { ingest(k, cached[k]); }); finish(); return; }
+    setBusy(true);
     start();
   }
 
