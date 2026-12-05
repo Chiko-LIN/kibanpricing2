@@ -301,6 +301,7 @@ defaults:
 ##############################
 kp:
   ga_id: ""            # GA4 測定ID（例: G-XXXXXXX）。空なら計測しない
+  clarity_id: ""       # Microsoft Clarity のプロジェクトID。空なら読み込まない
   ads_enabled: false   # true で広告枠（_includes/kp/ad-slot.html）を表示
   default_currency: JPY
   fallback_rate: 150   # 為替APIが使えない時の USD→JPY

@@ -1,0 +1,48 @@
+---
+layout: kp
+lang: ja
+title: お問い合わせ
+description: KibanNavi（PCB基板 価格比較）へのお問い合わせ。掲載情報の誤り、不具合、メーカー様からのご連絡、個人情報の開示等のご請求を受け付けています。
+scripts: [/assets/kp/kp-contact.js]
+permalink: /contact/
+---
+<div class="prose">
+<h1>お問い合わせ</h1>
+<p>ご質問、掲載内容の誤り、不具合のご報告、メーカー様からのご連絡などは、こちらからお送りください。</p>
+<form id="contact-form" class="contact-form" action="{{ '/api/contact' | relative_url }}" method="post"
+  data-lang="ja" data-ok-msg="送信しました。お問い合わせありがとうございます。内容を確認のうえ、必要な場合はご連絡します。"
+  data-err429="短時間に送信が続きました。しばらくしてからもう一度お試しください。"
+  data-err-down="現在お問い合わせを受け付けられません。しばらくしてからもう一度お試しください。"
+  data-err-email="返信先のメールアドレスの形式をご確認ください。" data-err-input="内容は5文字以上、3000文字以内で入力してください。"
+  data-err-generic="送信できませんでした。時間をおいて、もう一度お試しください。">
+  <div class="field">
+    <label for="ct-type">種別</label>
+    <select id="ct-type">
+      <option value="question">ご質問</option>
+      <option value="error">掲載情報・価格の誤り</option>
+      <option value="bug">不具合のご報告</option>
+      <option value="vendor">メーカー様からのご連絡</option>
+      <option value="privacy">個人情報の開示・訂正・削除のご請求</option>
+      <option value="other">その他</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="ct-msg">内容</label>
+    <textarea id="ct-msg" rows="8" required minlength="5" maxlength="3000" placeholder="できるだけ具体的にお書きください（不具合の場合は、入力した仕様や表示されたメッセージなど）"></textarea>
+  </div>
+  <div class="field">
+    <label for="ct-email">返信先メールアドレス（任意）</label>
+    <input id="ct-email" type="email" maxlength="254" autocomplete="email" placeholder="返信が必要な場合のみ入力してください">
+  </div>
+  <div class="ct-hp" aria-hidden="true"><label>Website <input id="ct-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+  <p class="small muted">パスワードや決済情報などは書かないでください。入力いただいた内容は、お問い合わせへの対応のためにのみ利用します（<a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>）。</p>
+  <button class="btn" type="submit">送信する</button>
+  <div id="ct-status" class="notice" role="status" hidden></div>
+</form>
+<h2>ご連絡の前に</h2>
+<ul>
+<li>見積もり価格が各メーカーのサイトと違う場合は、<a href="{{ '/methodology/' | relative_url }}">価格の見方</a>と<a href="{{ '/disclaimer/' | relative_url }}">免責事項</a>もご確認ください。</li>
+<li>返信までお時間をいただくことがあります。すべてのご連絡に返信をお約束するものではありません。</li>
+<li>個人情報の取り扱いは<a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>をご覧ください。</li>
+</ul>
+</div>
