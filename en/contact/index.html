@@ -3,42 +3,42 @@ layout: kp
 lang: en
 title: "Contact us"
 description: "Contact KibanNavi (PCB price comparison): report an error, a bug, get in touch as a manufacturer, or make a personal-data request."
+scripts: [/assets/kp/kp-contact.js]
 permalink: /en/contact/
 ---
 <div class="prose">
 <h1>Contact us</h1>
 <p>Send us questions, reports of incorrect information or bugs, or a note as a manufacturer.</p>
-{%- if site.kp.contact_email != "" %}
-<form id="contact-form" class="contact-form" data-mail="{{ site.kp.contact_email | escape }}" data-subject-prefix="[KibanNavi] ">
+<form id="contact-form" class="contact-form" action="{{ '/api/contact' | relative_url }}" method="post"
+  data-lang="en" data-ok-msg="Sent. Thank you for contacting us. We will review it and get back to you if needed."
+  data-err429="Too many messages in a short time. Please wait a while and try again."
+  data-err-down="We cannot accept messages right now. Please try again later."
+  data-err-email="Please check the format of the reply email address." data-err-input="The message must be between 5 and 3000 characters."
+  data-err-generic="We could not send your message. Please try again in a while.">
   <div class="field">
     <label for="ct-type">Type</label>
     <select id="ct-type">
-      <option>Question</option>
-      <option>Incorrect information or price</option>
-      <option>Bug report</option>
-      <option>Message from a manufacturer</option>
-      <option>Personal data request (access, correction, deletion)</option>
-      <option>Other</option>
+      <option value="question">Question</option>
+      <option value="error">Incorrect information or price</option>
+      <option value="bug">Bug report</option>
+      <option value="vendor">Message from a manufacturer</option>
+      <option value="privacy">Personal data request (access, correction, deletion)</option>
+      <option value="other">Other</option>
     </select>
   </div>
   <div class="field">
     <label for="ct-msg">Message</label>
-    <textarea id="ct-msg" rows="8" required placeholder="Please be as specific as you can (for a bug, include the specs you entered and any message shown)"></textarea>
+    <textarea id="ct-msg" rows="8" required minlength="5" maxlength="3000" placeholder="Please be as specific as you can (for a bug, include the specs you entered and any message shown)"></textarea>
   </div>
-  <p class="small muted">Pressing "Send by email" opens your email app. Please do not include passwords or payment details.</p>
-  <button class="btn" type="submit">Send by email</button>
+  <div class="field">
+    <label for="ct-email">Reply email address (optional)</label>
+    <input id="ct-email" type="email" maxlength="254" autocomplete="email" placeholder="Only if you want a reply">
+  </div>
+  <div class="ct-hp" aria-hidden="true"><label>Website <input id="ct-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+  <p class="small muted">Please do not include passwords or payment details. What you send is used only to respond to your message (<a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a>).</p>
+  <button class="btn" type="submit">Send</button>
+  <div id="ct-status" class="notice" role="status" hidden></div>
 </form>
-<p class="small muted">If your email app does not open, write to <a href="mailto:{{ site.kp.contact_email | escape }}">{{ site.kp.contact_email | escape }}</a> directly.</p>
-<script>
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.currentTarget, type = document.getElementById('ct-type').value, msg = document.getElementById('ct-msg').value;
-  location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subjectPrefix + type) + '&body=' + encodeURIComponent(msg);
-});
-</script>
-{%- else %}
-<div class="notice warn"><p>The contact channel is being set up.</p></div>
-{%- endif %}
 <h2>Before you write</h2>
 <ul>
 <li>If a quote differs from a manufacturer's own site, see <a href="{{ '/en/methodology/' | relative_url }}">How prices work</a> and the <a href="{{ '/en/disclaimer/' | relative_url }}">Disclaimer</a>.</li>
