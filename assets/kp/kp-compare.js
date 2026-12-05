@@ -11,6 +11,23 @@
   var failed = [];        // {v, msg}
   var pending = [];       // vendors still waiting
   var expected = 0, timers = [], pollT = null, finished = false;
+  var raw = {};           // vendor name -> backend data, kept so a finished search can be cached
+
+  // ---------- result cache (sessionStorage) ----------
+  // Reloading, going back or reopening a shared link with the same spec reuses the last result
+  // instead of making the backend query every manufacturer again.
+  var CACHE_TTL = 30 * 60e3, CACHE_PREFIX = 'kp_q:';
+  function cacheKey() { return CACHE_PREFIX + JSON.stringify(toParams()); }
+  function cacheGet() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem(cacheKey()) || 'null');
+      return c && Date.now() - c.at < CACHE_TTL && c.quotes ? c.quotes : null;
+    } catch (e) { return null; }
+  }
+  function cachePut() {
+    if (demo || !Object.keys(rows).length) return;
+    try { sessionStorage.setItem(cacheKey(), JSON.stringify({ at: Date.now(), quotes: raw })); } catch (e) {}
+  }
 
   // ---------- helpers ----------
   function maxNum(s) {
@@ -136,7 +153,7 @@
 
     $('failed').hidden = failed.length === 0;
     $('failed-sum').textContent = tpl(T.failed_sum, { n: failed.length });
-    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + (f.v.slug && finished && !demo ? ' <button class="btn btn--sm btn--ghost" type="button" data-retry="' + esc(f.v.slug) + '">' + esc(T.retry) + '</button>' : '') + '</li>'; }).join('');
+    $('failed-list').innerHTML = failed.map(function (f) { return '<li><b>' + esc(f.v.name) + '</b>: ' + esc(f.msg) + (f.v.slug && finished && !demo && retries < MAX_RETRIES ? ' <button class="btn btn--sm btn--ghost" type="button" data-retry="' + esc(f.v.slug) + '">' + esc(T.retry) + '</button>' : '') + '</li>'; }).join('');
     $('filters').hidden = Object.keys(rows).length === 0;
     var done = expected - pending.length;
     $('progress').hidden = finished;
@@ -154,6 +171,7 @@
   // ---------- data intake ----------
   function ingest(name, data) {
     var v = KP.vendorFor(name);
+    raw[name] = data;
     pending = pending.filter(function (p) { return p.slug !== v.slug; });
     var hasPcb = Array.isArray(data.PCB) && data.PCB.length > 0;
     var cars = data.logistic && data.logistic.carriers;
@@ -168,15 +186,21 @@
     Object.defineProperty(r, 'car', { get: function () { return hasCars ? cars[r.ci] : null; } });
     rows[v.name] = r;
   }
+  // Disable the submit button while a search runs, so double clicks can't start two backend searches.
+  function setBusy(on) {
+    var f = $('quote-form'), b = f && f.querySelector('button[type=submit]');
+    if (b) b.disabled = !!on;
+  }
   function finish() {
-    finished = true;
+    finished = true; setBusy(false);
     pending.forEach(function (v) { failed.push({ v: v, msg: T.no_answer }); });
     pending = [];
+    cachePut();
     render();
     if (window.kpTrack) kpTrack('quote_result_view', { count: Object.keys(rows).length });
   }
   function showError(msg) {
-    errored = true; finished = true; pending = [];
+    errored = true; finished = true; pending = []; setBusy(false);
     $('progress').hidden = true;
     $('results').innerHTML = '<div class="notice err"><p>' + esc(msg) + '</p><button class="btn btn--sm" type="button" id="retry">' + esc(T.retry) + '</button></div>';
     var rt = $('retry'); if (rt) rt.addEventListener('click', function () { run(); });
@@ -198,21 +222,25 @@
       .then(function (id) { if (g === gen) poll(id, g, only); })
       .catch(function (e) { if (g === gen) showError(e.message || T.err_generic); });
   }
+  // Polls with a growing gap (2.5 s -> 6 s), still giving up after about 90 s.
+  // Most vendors answer within the first seconds, so later polls are spaced out to cut backend reads.
   function poll(id, g, only) {
-    var n = 0;
-    pollT = setInterval(function () {
-      if (g !== gen) { clearInterval(pollT); return; }
-      if (++n > 36) { clearInterval(pollT); showError(T.err_slow); return; }
+    var t0 = Date.now(), delay = 2500;
+    function next() { pollT = setTimeout(tick, delay); delay = Math.min(6000, delay + 500); }
+    function tick() {
+      if (g !== gen) return;
+      if (Date.now() - t0 > 90000) { showError(T.err_slow); return; }
       fetch(base + '/api/quotes?request_id=' + encodeURIComponent(id))
         .then(function (r) { if (r.status === 429) { var e = new Error('rl'); e.rl = true; throw e; } if (!r.ok) throw new Error('poll'); return r.json(); })
         .then(function (d) {
           if (g !== gen) return;
-          if (d.status === 'failed') { clearInterval(pollT); showError(T.err_generic); return; }
+          if (d.status === 'failed' || d.status === 'error') { showError(T.err_generic); return; }
           if (d.quotes && typeof d.quotes === 'object') Object.keys(d.quotes).forEach(function (k) { if (d.quotes[k] && (!only || KP.vendorFor(k).slug === only)) ingest(k, d.quotes[k]); });
-          if (d.status === 'completed') { clearInterval(pollT); finish(); } else render();
+          if (d.status === 'completed') finish(); else { render(); next(); }
         })
-        .catch(function (e) { if (g !== gen) return; clearInterval(pollT); showError(e && e.rl ? T.err_429 : T.err_poll); });
-    }, 2500);
+        .catch(function (e) { if (g !== gen) return; showError(e && e.rl ? T.err_429 : T.err_poll); });
+    }
+    next();
   }
 
   // ---------- demo ----------
@@ -240,12 +268,14 @@
   }
 
   // ---------- retry one vendor ----------
+  var retries = 0, MAX_RETRIES = 2; // each retry still makes the backend run a search, so cap them per search
   function retryVendor(slug) {
-    if (!finished) return;
+    if (!finished || retries >= MAX_RETRIES) return;
+    retries++;
     var f = failed.filter(function (x) { return x.v.slug === slug; })[0];
     if (!f) return;
     failed = failed.filter(function (x) { return x !== f; });
-    pending = [f.v]; expected = 1; finished = false;
+    pending = [f.v]; expected = 1; finished = false; setBusy(true);
     render();
     start(slug);
   }
@@ -253,8 +283,8 @@
   // ---------- run ----------
   function run() {
     gen++;
-    timers.forEach(clearTimeout); timers = []; clearInterval(pollT);
-    rows = {}; failed = []; finished = false; errored = false;
+    timers.forEach(clearTimeout); timers = []; clearTimeout(pollT); setBusy(false);
+    rows = {}; raw = {}; failed = []; finished = false; errored = false;
     var sec = $('results-section'); if (sec) sec.hidden = false;
     if ($('spec')) $('spec').textContent = valid() ? specText() : '';
     $('demo-banner').hidden = true;
@@ -268,7 +298,12 @@
     pending = (KP.vendors || []).filter(function (v) { return v.quoting; });
     expected = pending.length;
     render(); rateNote();
-    if (demo) runDemo(); else start();
+    if (demo) { runDemo(); return; }
+    retries = 0;
+    var cached = cacheGet();
+    if (cached) { Object.keys(cached).forEach(function (k) { ingest(k, cached[k]); }); finish(); return; }
+    setBusy(true);
+    start();
   }
 
   // ---------- init ----------
@@ -339,6 +374,9 @@
       sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, true);
 
-    if (onCompare || valid()) run();
+    // Crawlers that run JS (and headless browsers) would otherwise trigger a full backend search
+    // for every /compare?... URL they visit. They get the form only; a real click still works.
+    var isBot = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent || '');
+    if ((onCompare || valid()) && !(isBot && valid())) run();
   });
 })();

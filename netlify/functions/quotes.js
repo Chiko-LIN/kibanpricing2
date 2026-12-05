@@ -31,7 +31,7 @@ exports.handler = async (event) => {
     const response = await fetch(`${apiBaseUrl}/quotes/${encodeURIComponent(requestId)}`, {
       method: 'GET',
       headers: authHeaders(),
-      timeout: 15000
+      timeout: 8000 // a status read should be instant; don't hold the function open for long
     });
 
     if (!response.ok) {
@@ -39,7 +39,11 @@ exports.handler = async (event) => {
       return json(502, headers, { error: '外部APIからエラーが返されました' });
     }
 
-    return json(200, headers, await response.json());
+    const data = await response.json();
+    // A completed result never changes, so let the CDN serve repeat reads (same request_id)
+    // without invoking this function or the backend. Unfinished results must not be cached.
+    const done = data && data.status === 'completed';
+    return json(200, done ? { ...headers, 'Cache-Control': 'public, s-maxage=21600, max-age=300' } : { ...headers, 'Cache-Control': 'no-store' }, data);
   } catch (error) {
     console.error('Error in quotes function:', error);
     return json(500, headers, { error: 'サーバーエラーが発生しました' });
