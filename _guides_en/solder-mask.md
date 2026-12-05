@@ -3,6 +3,7 @@ key: solder-mask
 order: 4
 title: "Solder mask color"
 short: "Color has no electrical effect. Green is the cheapest and best proven."
+article: true
 related: [silkscreen, surface-finish]
 ---
 ### What it is
