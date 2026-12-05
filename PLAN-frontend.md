@@ -1,4 +1,4 @@
-# Kibanpricing 前端执行计划（PCB 裸板比价，日本向）
+# KibanNavi 前端执行计划（PCB 裸板比价，日本向）
 
 > 给执行者（新会话/新模型）：按本文件从上到下执行即可。背景决策已定，不要再重新讨论。
 > 分支：`claude/clever-feynman-oknrg7`。完成每个阶段后 commit + push。
