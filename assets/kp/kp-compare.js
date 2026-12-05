@@ -202,7 +202,7 @@
     var n = 0;
     pollT = setInterval(function () {
       if (g !== gen) { clearInterval(pollT); return; }
-      if (++n > 60) { clearInterval(pollT); showError(T.err_slow); return; }
+      if (++n > 36) { clearInterval(pollT); showError(T.err_slow); return; }
       fetch(base + '/api/quotes?request_id=' + encodeURIComponent(id))
         .then(function (r) { if (r.status === 429) { var e = new Error('rl'); e.rl = true; throw e; } if (!r.ok) throw new Error('poll'); return r.json(); })
         .then(function (d) {
@@ -212,7 +212,7 @@
           if (d.status === 'completed') { clearInterval(pollT); finish(); } else render();
         })
         .catch(function (e) { if (g !== gen) return; clearInterval(pollT); showError(e && e.rl ? T.err_429 : T.err_poll); });
-    }, 1500);
+    }, 2500);
   }
 
   // ---------- demo ----------
