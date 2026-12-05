@@ -217,7 +217,7 @@
 
   // ---------- demo ----------
   function demoData() {
-    var base = { jlcpcb: 2.0, pcbway: 5.0, pcbgogo: 3.6, elecrow: 4.4, pcbcart: 14.0, fusionpcb: 8.5 };
+    var base = { jlcpcb: 2.0, pcbway: 5.0, pcbgogo: 3.6, elecrow: 4.4, pcbcart: 14.0 };
     var mult = (parseInt(q.layer || '2', 10) > 2 ? 3 : 1) * Math.max(1, qtyN() / 10);
     var out = {}, i = 0;
     Object.keys(base).forEach(function (k) {

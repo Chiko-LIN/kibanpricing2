@@ -59,8 +59,8 @@ exports.handler = async (event) => {
   for (const attempt of attempts) {
     try {
       const r = await attempt();
-      // 実レートは 1 時間キャッシュ（無料 API の負荷軽減）
-      return reply(200, { from, to, rate: r.rate, fallback: false, source: r.source, time_last_update: r.time_last_update }, 'public, max-age=3600');
+      // 実レートはブラウザ 1 時間・CDN 6 時間キャッシュ（関数呼び出しと無料 API の負荷軽減）
+      return reply(200, { from, to, rate: r.rate, fallback: false, source: r.source, time_last_update: r.time_last_update }, 'public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400');
     } catch (e) {
       console.error('Exchange rate source failed:', e.message);
     }

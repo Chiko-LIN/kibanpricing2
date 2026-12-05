@@ -13,7 +13,7 @@
 ## 1. 已完成（已提交）
 | 文件 | 内容 |
 |---|---|
-| `_data/vendors.yml` | 6 家厂商唯一数据源：jlcpcb, pcbway, pcbgogo, elecrow, pcbcart, fusionpcb。字段：slug, name, aliases, country, city, url, affiliate_url(空), sponsored(false), quoting, color, japanese_site, summary, capabilities{}, payments[] |
+| `_data/vendors.yml` | 5 家厂商唯一数据源：jlcpcb, pcbway, pcbgogo, elecrow, pcbcart。字段：slug, name, aliases, country, city, url, affiliate_url(空), sponsored(false), quoting, color, japanese_site, summary, capabilities{}, payments[] |
 | `_vendors/*.md` | 每家一个，front matter 只有 `vendor: <slug>`，正文写介绍 |
 | `_config.yml` | 新增 `collections.vendors`（permalink `/vendors/:name/`，默认 layout `kp-vendor`）与 `kp:` 配置块（ga_id, ads_enabled, default_currency, fallback_rate） |
 | `_layouts/kp.html` | 独立基础布局：header（logo、导航、¥/$ 切换按钮 `[data-currency]`、手机菜单按钮 `[data-nav-toggle]`）、footer（站点链接/免责/隐私/运营者）、注入 `window.KP = {vendors, defaultCurrency, fallbackRate, base}` 与 `window.kpTrack(name, params)`；加载 `/assets/kp/kp.css`、`/assets/kp/kp-common.js`，以及 front matter `scripts:` 列表中的脚本。front matter 支持 title, description, noindex, nav(compare/vendors/methodology), body_class |
