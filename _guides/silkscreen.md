@@ -2,6 +2,8 @@
 key: silkscreen
 order: 5
 title: "シルク（部品番号・文字）"
+seo_title: "PCB基板のシルク印刷の選び方｜色と文字の注意点"
+description: "PCB基板のシルク（部品番号・文字印刷）の色の選び方と注意点を解説。シルクなしにする場合の考え方もまとめました。"
 short: "白（または黒）が標準。基板に文字を入れる必要がなければ「なし」でも構いません。"
 related: [solder-mask, surface-finish]
 ---

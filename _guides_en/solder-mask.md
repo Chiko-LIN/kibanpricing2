@@ -2,6 +2,8 @@
 key: solder-mask
 order: 4
 title: "Solder mask color"
+seo_title: "PCB solder mask colors: which to choose and why green is cheapest"
+description: "Differences between PCB solder mask colors, why green is the cheapest and best proven, and how color can affect price and lead time."
 short: "Color has no electrical effect. Green is the cheapest and best proven."
 related: [silkscreen, surface-finish]
 ---

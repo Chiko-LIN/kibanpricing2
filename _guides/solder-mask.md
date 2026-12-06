@@ -2,6 +2,8 @@
 key: solder-mask
 order: 4
 title: "ソルダーマスク色"
+seo_title: "PCB基板のソルダーマスク色の選び方｜緑が安い理由"
+description: "PCB基板のソルダーマスク（レジスト）色の違いと選び方を解説。緑が標準で安い理由、色による価格・納期の差の考え方をまとめました。"
 short: "色は電気特性に関係しません。緑が最も安く、実績も豊富です。"
 related: [silkscreen, surface-finish]
 ---

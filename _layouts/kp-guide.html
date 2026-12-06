@@ -1,0 +1,48 @@
+---
+layout: kp
+---
+{%- comment -%}
+  規格ガイドの個別ページ。コレクション guides / guides_en の各ドキュメントに適用される。
+  front matter: key, order, title, seo_title, description, short, related
+{%- endcomment -%}
+{%- assign lang = page.lang | default: 'ja' -%}
+{%- assign g = site.data.kp_i18n[lang].guide -%}
+{%- assign pre = '' -%}{%- assign coll = site.guides -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- assign coll = site.guides_en -%}{%- endif -%}
+{%- assign items = coll | sort: "order" -%}
+{%- assign cur = 0 -%}
+{%- for d in items -%}{%- if d.key == page.key -%}{%- assign cur = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign last_i = items.size | minus: 1 -%}
+{%- assign prev_d = nil -%}{%- assign next_d = nil -%}
+{%- if cur > 0 -%}{%- assign pi = cur | minus: 1 -%}{%- assign prev_d = items[pi] -%}{%- endif -%}
+{%- if cur < last_i -%}{%- assign ni = cur | plus: 1 -%}{%- assign next_d = items[ni] -%}{%- endif -%}
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb">
+    <a href="{{ pre | append: '/' | relative_url }}">KibanPricing</a> ›
+    <a href="{{ pre | append: '/guide/' | relative_url }}">{{ g.title }}</a> ›
+    <span>{{ page.title }}</span>
+  </nav>
+  <h1 style="color:#fff;margin:0">{{ page.title }}</h1>
+</div></div>
+<div class="wrap section">
+  <article class="guide-body prose">
+    <div class="quick"><b>{{ g.quick }}</b>{{ page.short }}</div>
+    {{ content }}
+    {%- if page.related %}
+    <p class="small muted">{{ g.related }}：{% for k in page.related %}{% assign r = coll | where: "key", k | first %}{% if r %}<a href="{{ pre | append: '/guide/' | append: k | append: '/' | relative_url }}">{{ r.title }}</a>{% unless forloop.last %} / {% endunless %}{% endif %}{% endfor %}</p>
+    {%- endif %}
+    <p class="small muted">{{ g.note }}</p>
+    <nav class="guide-nav" aria-label="{{ g.title }}">
+      {%- if prev_d %}<a class="guide-nav__prev" href="{{ pre | append: '/guide/' | append: prev_d.key | append: '/' | relative_url }}" rel="prev"><span>←</span> {{ prev_d.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if next_d %}<a class="guide-nav__next" href="{{ pre | append: '/guide/' | append: next_d.key | append: '/' | relative_url }}" rel="next">{{ next_d.title }} <span>→</span></a>{% endif %}
+    </nav>
+    <p style="margin-top:28px"><a class="btn" href="{{ pre | append: '/' | relative_url }}">{{ g.cta }}</a>
+    <a class="btn btn--ghost" href="{{ pre | append: '/guide/' | relative_url }}">{{ g.all }}</a></p>
+  </article>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"KibanPricing","item":{{ pre | append: '/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":2,"name":{{ g.title | jsonify }},"item":{{ pre | append: '/guide/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]},
+{"@type":"Article","headline":{{ page.seo_title | default: page.title | jsonify }},"description":{{ page.description | default: page.short | jsonify }},"inLanguage":{{ lang | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"author":{"@type":"Organization","name":"KibanPricing"},"publisher":{"@type":"Organization","name":"KibanPricing"}}
+]}</script>

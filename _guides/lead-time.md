@@ -2,6 +2,8 @@
 key: lead-time
 order: 9
 title: "納期・到着希望（営業日）"
+seo_title: "PCB基板の納期の見方｜製造日数と配送日数・営業日"
+description: "PCB基板の納期の見方を解説。製造日数と配送日数の合計、営業日での数え方、急ぎにする場合の費用の考え方をまとめました。"
 short: "到着日数は「製造日数＋配送日数」。速く届けるほど配送料が上がります。"
 related: [size-quantity, layers]
 ---

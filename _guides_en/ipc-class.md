@@ -2,6 +2,8 @@
 key: ipc-class
 order: 14
 title: "IPC class (Class 2 vs Class 3)"
+seo_title: "IPC class for PCBs: Class 2 vs Class 3"
+description: "Differences between IPC Class 2 and Class 3 PCBs and how to choose, including why Class 2 is enough for most electronics."
 short: "Class 2 suits most electronics. Consider Class 3 for medical, aerospace or other high-reliability uses."
 related: [layers, trace-space]
 ---

@@ -2,6 +2,8 @@
 key: material-tg
 order: 10
 title: "Base material and TG (FR-4, aluminum, flex)"
+seo_title: "PCB base material and TG value: FR-4, aluminum and flex"
+description: "What PCB base materials (FR-4, aluminum, flex) and TG value mean, and when to consider something other than FR-4."
 short: "FR-4 is enough for most projects. Consider other materials only for heat, bending or RF."
 related: [thickness, layers]
 ---

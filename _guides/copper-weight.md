@@ -2,6 +2,8 @@
 key: copper-weight
 order: 3
 title: "銅厚（1oz・2oz…）"
+seo_title: "PCB基板の銅厚（1oz・2oz）の選び方と電流の目安"
+description: "PCB基板の銅厚（1oz・2ozなど）の意味と選び方を解説。電流の目安、厚くする場面、価格への影響をまとめました。"
 short: "通常は1oz。大電流を流す基板だけ2oz以上を検討します。"
 related: [trace-space, thickness]
 ---

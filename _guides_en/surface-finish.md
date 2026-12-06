@@ -2,6 +2,8 @@
 key: surface-finish
 order: 6
 title: "Surface finish (HASL, ENIG, OSP)"
+seo_title: "PCB surface finish: HASL vs ENIG vs OSP"
+description: "Differences between HASL, ENIG and OSP PCB surface finishes, and how to choose by price, soldering and fine-pitch parts."
 short: "When in doubt, lead-free HASL. Choose ENIG for fine-pitch parts or flat pads."
 related: [solder-mask, trace-space]
 ---

@@ -2,6 +2,8 @@
 key: castellated
 order: 12
 title: "Castellated holes (half-cut holes)"
+seo_title: "PCB castellated holes (half-cut holes) explained"
+description: "What castellated (half-cut) holes are, when to use them to solder one board onto another, and what to watch for."
 short: "Plated holes cut in half along the board edge, so one board can be soldered onto another like a module."
 related: [surface-finish, trace-space]
 ---

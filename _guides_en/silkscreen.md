@@ -2,6 +2,8 @@
 key: silkscreen
 order: 5
 title: "Silkscreen (labels and text)"
+seo_title: "PCB silkscreen guide: colors, text and what to watch for"
+description: "How to choose PCB silkscreen color, what to watch for with small text, and when to skip silkscreen."
 short: "White (or black) is standard. Choose none if you do not need printed text."
 related: [solder-mask, surface-finish]
 ---

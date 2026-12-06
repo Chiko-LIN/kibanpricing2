@@ -2,6 +2,8 @@
 key: via
 order: 13
 title: "Via types (through, blind, plugged)"
+seo_title: "PCB via types: through, blind and plugged vias"
+description: "Differences between through, blind and plugged vias, how to choose and how each affects price."
 short: "Vias are small holes that connect layers. Standard through vias are enough for most boards; special processing is for dense or BGA designs."
 related: [trace-space, solder-mask, drill-size]
 ---

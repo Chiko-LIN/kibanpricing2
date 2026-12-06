@@ -2,6 +2,8 @@
 key: layers
 order: 1
 title: "層数（1層・2層・4層…）"
+seo_title: "PCB基板の層数の選び方｜1層・2層・4層の違いと価格差"
+description: "PCB基板の層数（1層・2層・4層以上）の違いと選び方を解説。迷ったら2層、4層が必要になる条件、価格と納期への影響をまとめました。"
 short: "迷ったら2層。配線が混み合う、ノイズ対策が必要、という場合に4層以上を選びます。"
 related: [thickness, trace-space, copper-weight]
 ---

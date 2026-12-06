@@ -2,6 +2,8 @@
 key: ipc-class
 order: 14
 title: "IPCクラス（クラス2とクラス3）"
+seo_title: "PCB基板のIPCクラス｜クラス2とクラス3の違い"
+description: "PCB基板のIPCクラス（クラス2・クラス3）の違いと、どちらを選ぶべきかを解説。多くの用途でクラス2で足りる理由もまとめました。"
 short: "一般的な電子機器はクラス2です。医療・航空宇宙など高信頼性が求められる場合にクラス3を検討します。"
 related: [layers, trace-space]
 ---

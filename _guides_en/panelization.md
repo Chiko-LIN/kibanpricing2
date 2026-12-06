@@ -2,6 +2,8 @@
 key: panelization
 order: 15
 title: "Panelization"
+seo_title: "PCB panelization explained: V-cut vs tabs"
+description: "What PCB panelization is, how V-cut and tab routing differ, and what to check when ordering panels."
 short: "How to group several boards into one panel for ordering and shipping. Useful for small boards and automated assembly."
 related: [size-quantity, lead-time]
 ---

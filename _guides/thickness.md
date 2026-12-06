@@ -2,6 +2,8 @@
 key: thickness
 order: 2
 title: "板厚（1.6mmが標準）"
+seo_title: "PCB基板の板厚の選び方｜1.6mmが標準の理由"
+description: "PCB基板の板厚の選び方を解説。標準の1.6mmが選ばれる理由と、薄くする・厚くする場面、価格への影響をまとめました。"
 short: "迷ったら1.6mm。薄型にしたい・コネクタに合わせたい場合だけ変えます。"
 related: [layers, copper-weight]
 ---

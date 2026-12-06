@@ -2,6 +2,8 @@
 key: panelization
 order: 15
 title: "面付け（パネライズ）"
+seo_title: "PCB基板の面付け（パネライズ）とは｜V-cutとタブの違い"
+description: "PCB基板の面付け（パネライズ）の意味と、V-cutやタブによる分割方法の違い、発注時の注意点をまとめました。"
 short: "同じ基板を何面かまとめて発注・出荷するときの考え方です。自動実装や小型基板で使います。"
 related: [size-quantity, lead-time]
 ---

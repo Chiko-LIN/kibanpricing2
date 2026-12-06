@@ -2,6 +2,8 @@
 key: lead-time
 order: 9
 title: "Lead time and 'arrive within' (business days)"
+seo_title: "PCB lead time explained: production days plus shipping"
+description: "How to read PCB lead time: production plus shipping days, how business days are counted, and the cost of rushing."
 short: "Arrival time is production days plus shipping days. Faster shipping costs more."
 related: [size-quantity, layers]
 ---

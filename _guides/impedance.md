@@ -2,6 +2,8 @@
 key: impedance
 order: 11
 title: "インピーダンス制御"
+seo_title: "PCB基板のインピーダンス制御とは？必要な場面と注意点"
+description: "PCB基板のインピーダンス制御の意味と、必要になる場面（高速信号・高周波）、発注時の注意点、価格への影響をまとめました。"
 short: "USB高速・無線・DDRなど高速信号を扱うときだけ必要です。通常の基板では指定不要です。"
 related: [layers, thickness, trace-space]
 ---

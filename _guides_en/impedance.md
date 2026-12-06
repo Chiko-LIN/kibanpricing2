@@ -2,6 +2,8 @@
 key: impedance
 order: 11
 title: "Impedance control"
+seo_title: "PCB impedance control: when you need it"
+description: "What PCB impedance control is, when it is needed (high-speed or RF signals), what to check when ordering and the effect on price."
 short: "Only needed for high-speed or RF signals such as fast USB, DDR or antennas. Not needed for ordinary boards."
 related: [layers, thickness, trace-space]
 ---

@@ -2,6 +2,8 @@
 key: via
 order: 13
 title: "ビアの種類（スルー・ブラインド・塞ぎ）"
+seo_title: "PCB基板のビアの種類｜スルー・ブラインド・塞ぎの違い"
+description: "PCB基板のビアの種類（スルー・ブラインド・ベリード・塞ぎ）の違いと選び方、価格への影響を解説します。"
 short: "ビアは層間をつなぐ小さな穴です。標準のスルービアで足りることがほとんどで、特殊処理が必要なのは高密度設計やBGAです。"
 related: [trace-space, solder-mask, drill-size]
 ---

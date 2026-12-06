@@ -2,6 +2,8 @@
 key: castellated
 order: 12
 title: "ハーフホール（キャスタレーション）"
+seo_title: "PCB基板のハーフホール（キャスタレーション）とは"
+description: "ハーフホール（キャスタレーション）の意味と使い方、基板の端面に半円スルーホールを作る場合の注意点をまとめました。"
 short: "基板の縁に半分に切った穴を並べ、モジュールとして別基板にはんだ付けするための加工です。"
 related: [surface-finish, trace-space]
 ---

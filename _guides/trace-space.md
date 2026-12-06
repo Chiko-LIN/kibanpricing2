@@ -2,6 +2,8 @@
 key: trace-space
 order: 7
 title: "最小線幅/線間（6/6 mil など）"
+seo_title: "PCB基板の最小線幅/線間の目安｜6/6 milが標準の理由"
+description: "PCB基板の最小線幅・線間（6/6 milなど）の意味と目安を解説。細くすると価格が上がる理由と選び方をまとめました。"
 short: "6/6 mil（約0.15mm）が標準。細くするほど高精度で高価になります。"
 related: [copper-weight, surface-finish]
 ---

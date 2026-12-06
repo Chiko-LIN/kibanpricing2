@@ -2,6 +2,8 @@
 key: trace-space
 order: 7
 title: "Min. trace/space (such as 6/6 mil)"
+seo_title: "PCB minimum trace width and spacing: why 6/6 mil is standard"
+description: "What minimum trace/space (such as 6/6 mil) means, why finer rules cost more, and how to choose."
 short: "6/6 mil (about 0.15 mm) is standard. Finer rules cost more."
 related: [copper-weight, surface-finish]
 ---

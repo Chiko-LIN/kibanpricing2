@@ -2,6 +2,8 @@
 key: material-tg
 order: 10
 title: "基板材質とTG値（FR-4・アルミ・フレキ）"
+seo_title: "PCB基板の材質とTG値｜FR-4・アルミ・フレキの選び方"
+description: "PCB基板の材質（FR-4・アルミ・フレキなど）とTG値の意味と選び方を解説。通常はFR-4で足りる場面と、他材質を検討する場面をまとめました。"
 short: "通常の電子工作ならFR-4で十分です。放熱・曲げ・高周波が必要なときだけ他の材質を検討します。"
 related: [thickness, layers]
 ---

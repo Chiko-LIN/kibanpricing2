@@ -2,6 +2,8 @@
 key: layers
 order: 1
 title: "Number of layers (1, 2, 4...)"
+seo_title: "How to choose PCB layer count: 1, 2 or 4 layers"
+description: "How to choose the number of PCB layers (1, 2, 4 or more): when 2 layers is enough, when you need 4, and how it affects price and lead time."
 short: "When in doubt, choose 2 layers. Go to 4 or more when routing is dense or noise matters."
 related: [thickness, trace-space, copper-weight]
 ---

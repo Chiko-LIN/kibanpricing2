@@ -2,6 +2,8 @@
 key: size-quantity
 order: 8
 title: "How do size and quantity affect price?"
+seo_title: "How size and quantity affect PCB price"
+description: "How PCB price changes with board size and quantity, why small orders still carry fixed costs, and how to keep costs down."
 short: "Even small, low-quantity orders carry fixed costs. 10 pcs within 10×10 cm is usually the cheapest tier."
 related: [layers, lead-time]
 ---

@@ -2,6 +2,8 @@
 key: surface-finish
 order: 6
 title: "表面処理（HASL・ENIG・OSP）"
+seo_title: "PCB基板の表面処理｜HASL・ENIG・OSPの違いと選び方"
+description: "PCB基板の表面処理（HASL・ENIG・OSP）の違いと選び方を解説。価格・はんだ付け・微細部品への向き不向きをまとめました。"
 short: "迷ったら鉛フリーHASL。細かい部品や平坦さが必要ならENIGです。"
 related: [solder-mask, trace-space]
 ---

@@ -204,3 +204,6 @@ a.hint:hover{background:var(--brand);color:#fff}
 .tip-box a{color:#9fe0c8;text-decoration:underline;white-space:nowrap}
 .tip:hover .tip-box,.tip:focus-within .tip-box{display:block}
 @media(max-width:860px){.quote-form .field{position:relative}.tip{position:static}.tip-box{left:0;right:0;width:auto;top:calc(100% - 4px)}}
+.crumbs{font-size:13px;color:#cfe3dc;margin:0 0 8px}.crumbs a{color:#cfe3dc}.crumbs span{color:#fff}
+.guide-nav{display:flex;justify-content:space-between;gap:16px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.guide-nav a{text-decoration:none}

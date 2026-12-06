@@ -2,6 +2,8 @@
 key: drill-size
 order: 16
 title: "Minimum drill size"
+seo_title: "PCB minimum drill size: how to choose and how it affects cost"
+description: "How to choose PCB minimum drill size, why smaller holes cost more, and how to match holes to component leads."
 short: "Smaller holes cost more. Match hole size to component leads and avoid going smaller than needed."
 related: [via, trace-space]
 ---

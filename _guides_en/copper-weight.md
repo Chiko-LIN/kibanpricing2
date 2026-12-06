@@ -2,6 +2,8 @@
 key: copper-weight
 order: 3
 title: "Copper weight (1 oz, 2 oz...)"
+seo_title: "PCB copper weight: choosing 1 oz or 2 oz"
+description: "What PCB copper weight (1 oz, 2 oz...) means, how to choose it, rough current capacity and the effect on price."
 short: "Usually 1 oz. Consider 2 oz or more only for high-current boards."
 related: [trace-space, thickness]
 ---
