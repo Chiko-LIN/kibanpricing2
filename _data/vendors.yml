@@ -22,7 +22,6 @@
   summary: 試作向けの低価格PCBで知られる大手メーカー。
   summary_en: A large manufacturer known for low-cost prototype PCBs.
   capabilities: {}
-  payments: []
   verified: "2026-12"
   payments: [PayPal, credit_card, bank_transfer, Google Pay, Apple Pay, iDEAL]
   pay_note: "カードは Visa・Mastercard・American Express・UnionPay。銀行送金は注文ごとではなく JLC 残高へのチャージ方式（送金手数料が別途かかる場合あり）。"
@@ -51,7 +50,6 @@
     max_size: "600 × 1200 mm (1–2 layer), 560 × 1150 mm (multilayer)"
     min_hole: "0.15–6.0 mm (finished hole, CNC)"
     silkscreen: "White, Black, Yellow, None"
-  payments: [Payoneer, bank_transfer, Wise, Google Pay, Apple Pay, Visa, Mastercard, JCB, American Express, Diners Club, Discover]
   verified: "2026-12"
   payments: [Payoneer, bank_transfer, Wise, Google Pay, Apple Pay, Visa, Mastercard, JCB, American Express, Diners Club, Discover]
 - slug: pcbgogo
@@ -70,7 +68,6 @@
   summary: 日本語サイトを運営するPCB製造・実装メーカー。
   summary_en: A PCB fabrication and assembly maker with a Japanese-language site.
   capabilities: {}
-  payments: [bank_transfer]
   verified: "2026-12"
   payments: [bank_transfer]
   pay_note: "公式の支払い方法ページで確認できたのは銀行振込（中国招商銀行）のみです。クレジットカード等は公式情報で確認できていないため、注文画面でご確認ください。"
@@ -91,7 +88,6 @@
   summary: PCB製造のほか電子部品・モジュールも扱うメーカー。
   summary_en: Makes PCBs and also sells electronic parts and modules.
   capabilities: {}
-  pay_note: "Visa / Mastercard / Discover. Card payments are limited to $1,666 per transaction."
   verified: "2026-12"
   payments: [PayPal, credit_card, wire_transfer, Klarna, Bancontact]
   pay_note: "カードは Visa・Mastercard・Discover。カード決済は1取引あたり最大 $1,666。"
@@ -115,7 +111,6 @@
     layers: "1–32"
     finishes: "HASL, lead-free HASL, ENIG, ENEPIG, immersion silver, immersion tin, OSP"
     max_size: "400 × 450 mm (max panel size)"
-  payments: []
   verified: "2026-12"
   payments: [PayPal, wire_transfer, credit_account]
   pay_note: "現行の支払いページに載っているのは PayPal・電信送金・掛け払い（半年以上の取引実績が必要で審査あり）。2025年4月の利用規約にはクレジットカードの記載があり、小額注文は PayPal 経由でカード払いできる場合があります。注文画面で確認してください。"
