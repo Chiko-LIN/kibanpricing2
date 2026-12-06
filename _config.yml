@@ -20,9 +20,9 @@ text_skin: ocean # "default" (default), "dark", "forest", "ocean", "chocolate", 
 highlight_theme: default # "default" (default), "tomorrow", "tomorrow-night", "tomorrow-night-eighties", "tomorrow-night-blue", "tomorrow-night-bright"
 url: https://melodious-gingersnap-eedd0f.netlify.app # the base hostname & protocol for your site
 baseurl: # does not include hostname
-title: Kibanpricing
+title: KibanPricing
 description: > # this means to ignore newlines until "Language & timezone"
-  Professional signature design service - Create your unique signature
+  PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較できる無料の情報サイト。
 
 
 ## => Language and Timezone
@@ -41,10 +41,10 @@ default_lang: "ja"
 author:
   type: person # "person" (default), "organization"
   name: Chiko-LIN
-  url: https://kibanpricing2.netlify.app
+  url: # 正式ドメイン確定後に設定
   avatar: # path or url of avatar image (square)
-  bio: Signature designer and community builder
-  email: your@email.com # 改成你的真实邮箱
+  bio: PCB基板の価格・規格比較サイト「KibanPricing」の運営者
+  email: # 公開用の連絡先メールを設定
   facebook: # "user_name" the last part of your profile url, e.g. https://www.facebook.com/user_name
   twitter: # "user_name" the last part of your profile url, e.g. https://twitter.com/user_name
   weibo: # "user_id"   the last part of your profile url, e.g. https://www.weibo.com/user_id/profile?...
@@ -69,24 +69,20 @@ repository_tree: master
 header:
   nav:
     - titles:
-        en: Home
-        ja: ホーム
+        en: Compare
+        ja: 見積もり比較
       url: /
     - titles:
-        en: Pricing
-        ja: 料金
-      url: /pricing/
+        en: Spec guide
+        ja: 規格ガイド
+      url: /guide/
     - titles:
-        en: Updates
-        ja: 更新情報
-      url: /blog/
+        en: Methodology
+        ja: 価格の見方
+      url: /methodology/
     - titles:
-        en: Contact Us
-        ja: お問い合わせ
-      url: /contact/
-    - titles:
-        en: About Me
-        ja: 私について
+        en: About
+        ja: 運営者情報
       url: /about/
 
 
@@ -294,7 +290,7 @@ defaults:
       pageview: true
 
 
-## => Kibanpricing 比較サイト設定
+## => KibanPricing 比較サイト設定
 ##############################
 kp:
   ga_id: ""            # GA4 測定ID（例: G-XXXXXXX）。空なら計測しない
