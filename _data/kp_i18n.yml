@@ -1,16 +1,16 @@
 # 比較サイトの文言（ja / en）。テンプレートは site.data.kp_i18n[lang]、JS は window.KP.t（js: ブロック）を使う。
 ja:
-  tagline: "PCB基板 価格比較"
+  tagline: "PCB基板 価格比較・情報サイト"
   skip: "本文へスキップ"
-  title_default: "KibanPricing - PCB基板の価格比較"
-  desc_default: "PCB基板の見積もりを複数メーカーから一括取得し、送料込みの合計で比較できる無料ツール。"
+  title_default: "KibanPricing - PCB基板の価格比較・メーカー情報サイト"
+  desc_default: "海外PCBメーカーの見積もりを送料込みで一括比較。規格ガイドとメーカー情報で、自分の基板に合う工場が分かる無料の情報サイト。"
   nav: {compare: "見積もり比較", guide: "規格ガイド", vendors: "メーカー一覧", method: "価格の見方", updates: "更新情報", about: "運営者情報"}
   menu: "メニュー"
   currency_label: "表示通貨"
   cur_jpy: "¥ 円"
   cur_usd: "$ USD"
   footer:
-    desc: "PCB基板の見積もりを複数メーカーから一括取得して比較できる、無料・登録不要のツールです。"
+    desc: "海外PCBメーカーの価格を比較し、規格とメーカーの情報で自分に合う工場選びを助ける、無料・登録不要の情報サイトです。"
     site: "サイト"
     method_full: "価格の見方・算出方法"
     legal: "ご利用にあたって"
@@ -22,7 +22,7 @@ ja:
   home:
     h1: "PCB基板の価格を、まとめて比較。"
     sub: "%n社の見積もりを一度に取得。送料込みの合計で比べて、仕様や納期に合う製造メーカーを見つけられます。"
-    points: ["無料・登録不要", "送料込みで比較", "日本向け・円表示"]
+    points: ["無料・登録不要", "送料込みで比較", "規格・メーカー情報つき"]
     form_h: "仕様を入力"
     vendors_h: "比較対象メーカー"
     presets_h: "よく使われる仕様"
@@ -172,17 +172,17 @@ ja:
     demo_err: "デモ：この仕様には対応していません"
     locale: "ja-JP"
 en:
-  tagline: "PCB Price Comparison"
+  tagline: "PCB price comparison and guide"
   skip: "Skip to content"
-  title_default: "KibanPricing - PCB Price Comparison"
-  desc_default: "Get PCB quotes from several manufacturers at once and compare totals including shipping. Free, no sign-up."
+  title_default: "KibanPricing - PCB Price Comparison & Manufacturer Guide"
+  desc_default: "Compare overseas PCB manufacturers' quotes including shipping, with spec guides and manufacturer info to help you find the right fab. Free information site."
   nav: {compare: "Compare quotes", guide: "Spec guide", vendors: "Manufacturers", method: "How prices work", updates: "Updates", about: "About"}
   menu: "Menu"
   currency_label: "Display currency"
   cur_jpy: "¥ JPY"
   cur_usd: "$ USD"
   footer:
-    desc: "A free tool that fetches PCB quotes from several manufacturers at once so you can compare them. No sign-up."
+    desc: "A free, no-sign-up information site that compares overseas PCB manufacturers' prices and explains specs and manufacturers to help you choose the right fab."
     site: "Site"
     method_full: "How prices are calculated"
     legal: "Legal"
@@ -194,7 +194,7 @@ en:
   home:
     h1: "Compare PCB prices, all at once."
     sub: "Get quotes from %n manufacturers in one go. Compare totals including shipping and find the manufacturer that best fits your specs and schedule."
-    points: ["Free, no sign-up", "Shipping included", "Prices in JPY or USD"]
+    points: ["Free, no sign-up", "Shipping included", "Spec & manufacturer guides"]
     form_h: "Enter your specs"
     vendors_h: "Manufacturers compared"
     presets_h: "Popular specs"
