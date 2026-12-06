@@ -1,0 +1,29 @@
+---
+layout: kp
+---
+{%- comment -%}
+  情報記事用レイアウト。front matter: lang, title, seo_title, description, permalink, updated（YYYY-MM-DD）
+{%- endcomment -%}
+{%- assign lang = page.lang | default: 'ja' -%}
+{%- assign t = site.data.kp_i18n[lang] -%}
+{%- assign pre = '' -%}{%- if lang == 'en' -%}{%- assign pre = '/en' -%}{%- endif -%}
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb">
+    <a href="{{ pre | append: '/' | relative_url }}">KibanPricing</a> › <span>{{ page.title }}</span>
+  </nav>
+  <h1 style="color:#fff;margin:0">{{ page.title }}</h1>
+</div></div>
+<div class="wrap section">
+  <article class="guide-body prose">
+    {%- if page.updated %}<p class="small muted">{{ t.article.updated }}：{{ page.updated }}</p>{% endif %}
+    {{ content }}
+    <p style="margin-top:28px"><a class="btn" href="{{ pre | append: '/' | relative_url }}">{{ t.guide.cta }}</a>
+    <a class="btn btn--ghost" href="{{ pre | append: '/guide/' | relative_url }}">{{ t.nav.guide }}</a></p>
+  </article>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"KibanPricing","item":{{ pre | append: '/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]},
+{"@type":"Article","headline":{{ page.seo_title | default: page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":{{ lang | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},{% if page.updated %}"dateModified":{{ page.updated | jsonify }},{% endif %}"author":{"@type":"Organization","name":"KibanPricing"},"publisher":{"@type":"Organization","name":"KibanPricing"}}
+]}</script>

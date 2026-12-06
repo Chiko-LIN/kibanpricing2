@@ -13,12 +13,15 @@ ja:
     desc: "海外PCBメーカーの価格を比較し、規格とメーカーの情報で自分に合う工場選びを助ける、無料・登録不要の情報サイトです。"
     site: "サイト"
     method_full: "価格の見方・算出方法"
+    customs: "関税・消費税の基礎知識"
     legal: "ご利用にあたって"
     disclaimer: "免責事項"
     privacy: "プライバシーポリシー"
     about_full: "運営者情報"
     note_h: "免責"
     note: "表示価格は各メーカーの見積もりをもとにした参考値です。関税・消費税・手数料は含まれない場合があります。最終価格は必ず各メーカーのサイトでご確認ください。"
+  article:
+    updated: "最終更新"
   home:
     h1: "PCB基板の価格を、まとめて比較。"
     sub: "%n社の見積もりを一度に取得。送料込みの合計で比べて、仕様や納期に合う製造メーカーを見つけられます。"
@@ -185,12 +188,15 @@ en:
     desc: "A free, no-sign-up information site that compares overseas PCB manufacturers' prices and explains specs and manufacturers to help you choose the right fab."
     site: "Site"
     method_full: "How prices are calculated"
+    customs: "Customs duty and tax"
     legal: "Legal"
     disclaimer: "Disclaimer"
     privacy: "Privacy policy"
     about_full: "About"
     note_h: "Notice"
     note: "Prices are reference values based on each manufacturer's quote. Customs duty, consumption tax and fees may not be included. Always confirm the final price on the manufacturer's site."
+  article:
+    updated: "Last updated"
   home:
     h1: "Compare PCB prices, all at once."
     sub: "Get quotes from %n manufacturers in one go. Compare totals including shipping and find the manufacturer that best fits your specs and schedule."
