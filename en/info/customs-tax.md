@@ -46,6 +46,8 @@ When you order boards from overseas manufacturers such as JLCPCB, PCBWay or Elec
 - With international mail, you may be asked to pay tax on delivery or pickup.
 - The Japanese-language site of JLCPCB (JLC3DP) states in its commercial-transactions notice that import duty, consumption tax and advance-payment fees at Japanese customs are the customer's responsibility. JLCPCB Help also says duties and taxes on international shipments are the buyer's.
 
+For how delivery times differ by method, see [Shipping methods for overseas PCBs to Japan]({{ '/en/info/shipping-methods/' | relative_url }}).
+
 ## Checklist before ordering
 
 1. Does the total of boards and shipping stay well under 10,000 yen?
