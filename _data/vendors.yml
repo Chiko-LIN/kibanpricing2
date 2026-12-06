@@ -132,7 +132,7 @@
   sponsored: false
   quoting: true
   color: "#5aa02c"
-  japanese_site: false
+  japanese_site: true
   summary: Seeed Studio が運営するPCB製造サービス。
   summary_en: A PCB fabrication service run by Seeed Studio.
   capabilities: {}

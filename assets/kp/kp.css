@@ -207,3 +207,8 @@ a.hint:hover{background:var(--brand);color:#fff}
 .crumbs{font-size:13px;color:#cfe3dc;margin:0 0 8px}.crumbs a{color:#cfe3dc}.crumbs span{color:#fff}
 .guide-nav{display:flex;justify-content:space-between;gap:16px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
 .guide-nav a{text-decoration:none}
+.guide-body--wide{max-width:none}
+.table-scroll{overflow-x:auto;margin:12px 0}
+.table-scroll table{min-width:720px}
+.guide-body td ul{margin:0;padding-left:1.1em}
+.guide-body td li{margin:2px 0}

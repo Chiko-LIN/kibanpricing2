@@ -1,0 +1,79 @@
+---
+layout: kp-article
+lang: ja
+nav: guide
+wide: true
+title: 海外PCBメーカーの比較（JLCPCB・PCBWay・PCBGOGO・Elecrow・PCBCart・Seeed Fusion）
+seo_title: 海外PCBメーカー比較｜JLCPCB・PCBWay・PCBGOGO・Elecrow・PCBCart・Seeed Fusionの違い
+description: JLCPCB・PCBWay・PCBGOGO・Elecrow・PCBCart・Seeed Fusion の6社を、日本語対応・強み・注意点・支払い方法・製造能力で比較。日本から頼むときの選び方をまとめました。
+permalink: /info/vendor-comparison/
+updated: "2026-12-06"
+---
+{%- assign t = site.data.kp_i18n.ja.vendors -%}
+<p>海外のPCBメーカーは数が多く、「どこが自分の基板に合うのか」が分かりにくいものです。このページでは、当サイトが比較している6社を、<b>日本語対応・強み・注意点・支払い方法・製造能力</b>で並べました。価格そのものは時期や仕様で変わるため、<a href="{{ '/' | relative_url }}">見積もり比較</a>で、送料込みの合計を確認してください。</p>
+
+<h2>目的別の選び方</h2>
+<table>
+<tr><th>こんなとき</th><th>候補</th><th>理由（公式情報・評判の出典は各メーカーページ）</th></tr>
+<tr><td>とにかく安く試作したい</td><td><a href="{{ '/vendors/jlcpcb/' | relative_url }}">JLCPCB</a></td><td>試作向けの低価格で知られ、EasyEDA から直接発注できます。2回目以降は他社並みという指摘もあります。</td></tr>
+<tr><td>日本語で注文・問い合わせしたい</td><td><a href="{{ '/vendors/pcbway/' | relative_url }}">PCBWay</a>・<a href="{{ '/vendors/pcbgogo/' | relative_url }}">PCBGOGO</a>・<a href="{{ '/vendors/fusionpcb/' | relative_url }}">Seeed Fusion</a></td><td>3社とも日本語サイトがあります。PCBGOGO は日本語メール対応、Seeed Fusion は公式の日本語ガイドがあります。</td></tr>
+<tr><td>層数・仕様が複雑</td><td><a href="{{ '/vendors/pcbway/' | relative_url }}">PCBWay</a>・<a href="{{ '/vendors/pcbcart/' | relative_url }}">PCBCart</a></td><td>PCBWay は層数1〜14・板厚0.2〜3.2mm、PCBCart は1〜32層と案内されています。</td></tr>
+<tr><td>小ロットで部品実装も頼みたい</td><td><a href="{{ '/vendors/fusionpcb/' | relative_url }}">Seeed Fusion</a>・<a href="{{ '/vendors/jlcpcb/' | relative_url }}">JLCPCB</a></td><td>Seeed Fusion は実装1枚から。JLCPCB は同社の部品ライブラリの部品に絞ると実装が安いという評価があります。</td></tr>
+<tr><td>将来の量産も見据えたい</td><td><a href="{{ '/vendors/pcbcart/' | relative_url }}">PCBCart</a></td><td>試作から量産まで対応すると案内されています。</td></tr>
+<tr><td>少量・小型基板を日本へ早く送りたい</td><td><a href="{{ '/vendors/pcbgogo/' | relative_url }}">PCBGOGO</a></td><td>5枚以下・1kg以内・200×200mm以下なら、OCS の特価便（2〜3営業日）を案内しています。詳しくは<a href="{{ '/info/shipping-methods/' | relative_url }}">配送方法の比較</a>。</td></tr>
+</table>
+
+<h2>6社の比較</h2>
+<div class="table-scroll">
+<table>
+<tr><th>メーカー</th><th>日本語サイト</th><th>強み</th><th>注意点</th><th>支払い方法</th></tr>
+<tr><td><b><a href="{{ '/vendors/jlcpcb/' | relative_url }}">JLCPCB</a></b><br><span class="muted small">中国・深圳</span></td><td>{% if site.data.vendors[0].japanese_site %}あり{% else %}日本語の解説ページあり／サイト本体は英語中心{% endif %}</td>
+<td><ul><li>試作向けの光板が安い</li><li>EasyEDA から直接発注</li><li>実装が安いという評価</li></ul></td>
+<td><ul><li>初回以降は他社並みの指摘</li><li>Trustpilot 約3.5/5（211件）</li><li>サポート・保留への不満</li></ul></td>
+<td>PayPal、クレジットカード、銀行送金など</td></tr>
+<tr><td><b><a href="{{ '/vendors/pcbway/' | relative_url }}">PCBWay</a></b><br><span class="muted small">中国・深圳</span></td><td>あり</td>
+<td><ul><li>対応範囲が広い</li><li>日本語サイト</li><li>Trustpilot 4/5（239件）</li></ul></td>
+<td><ul><li>ソルダーマスクが厚め</li><li>キャンセル時の返金不満</li><li>配送方法で送料・日数が大きく変わる</li></ul></td>
+<td>Payoneer、銀行送金、Wise、Google Pay、Apple Pay、主要カード</td></tr>
+<tr><td><b><a href="{{ '/vendors/pcbgogo/' | relative_url }}">PCBGOGO</a></b><br><span class="muted small">中国・深圳</span></td><td>あり</td>
+<td><ul><li>日本語メール対応</li><li>OCS 特価便（小ロット）</li></ul></td>
+<td><ul><li>日本語の個人レビューが少ない</li></ul></td>
+<td>銀行振込（公式ページで確認できた範囲）</td></tr>
+<tr><td><b><a href="{{ '/vendors/elecrow/' | relative_url }}">Elecrow</a></b><br><span class="muted small">中国・深圳</span></td><td>なし（英語中心）</td>
+<td><ul><li>黄マスク×黒シルクが追加費用なし（2020年のレビュー）</li><li>DHL は3〜5営業日（公式案内）</li></ul></td>
+<td><ul><li>英語でのやり取りが基本</li><li>マスクが剥がれやすかった報告</li><li>税金・業者手数料は購入者負担</li></ul></td>
+<td>PayPal、クレジットカード、銀行送金、Klarna、Bancontact など</td></tr>
+<tr><td><b><a href="{{ '/vendors/pcbcart/' | relative_url }}">PCBCart</a></b><br><span class="muted small">中国・杭州</span></td><td>日本語のFAQ・製品ページあり</td>
+<td><ul><li>試作から量産まで対応</li><li>1〜32層に対応</li></ul></td>
+<td><ul><li>日本語の個人レビューが少ない</li><li>特殊加工は追加費用</li></ul></td>
+<td>PayPal、電信送金、掛け払い（要審査）</td></tr>
+<tr><td><b><a href="{{ '/vendors/fusionpcb/' | relative_url }}">Seeed Fusion</a></b><br><span class="muted small">中国・深圳（Seeed Studio）</span></td><td>あり</td>
+<td><ul><li>公式の日本語ガイド</li><li>実装は1枚から</li></ul></td>
+<td><ul><li>代金引換は不可</li><li>日本語の個人レビューが少ない</li></ul></td>
+<td>PayPal、クレジットカード、銀行送金</td></tr>
+</table>
+</div>
+
+<h2>製造能力（公式サイトで確認できた範囲）</h2>
+<div class="table-scroll">
+<table>
+<tr><th>メーカー</th><th>{{ t.caps.layers }}</th><th>{{ t.caps.thickness }}</th><th>{{ t.caps.min_trace }}</th><th>{{ t.caps.finishes }}</th><th>{{ t.caps.max_size }}</th></tr>
+{%- for v in site.data.vendors %}
+<tr><td><a href="{{ '/vendors/' | append: v.slug | append: '/' | relative_url }}">{{ v.name }}</a></td>
+<td>{{ v.capabilities.layers | default: t.caps_none }}</td><td>{{ v.capabilities.thickness | default: t.caps_none }}</td><td>{{ v.capabilities.min_trace | default: t.caps_none }}</td><td>{{ v.capabilities.finishes | default: t.caps_none }}</td><td>{{ v.capabilities.max_size | default: t.caps_none }}</td></tr>
+{%- endfor %}
+</table>
+</div>
+<p class="small muted">「情報準備中」は、公式サイトで確認できた情報がまだ載っていない項目です。能力がないという意味ではありません。</p>
+
+<h2>選ぶときの手順</h2>
+<ol>
+<li><b>仕様を決める</b>：層数・板厚・表面処理などは<a href="{{ '/guide/' | relative_url }}">規格ガイド</a>を参考にします。</li>
+<li><b>対応範囲を確かめる</b>：複雑な仕様は、上の製造能力と各メーカーの公式ページで確認します。</li>
+<li><b>総額で比べる</b>：基板代と送料を合計し、<a href="{{ '/info/shipping-methods/' | relative_url }}">配送方法</a>で日数も確かめます。</li>
+<li><b>税金を見込む</b>：<a href="{{ '/info/customs-tax/' | relative_url }}">関税・消費税</a>は表示価格に含まれません。</li>
+<li><b>少量で試す</b>：初めてのメーカーは、まず少量・低価格の注文で品質とやり取りを確かめるのが安心です。</li>
+</ol>
+
+<h2>このページについて</h2>
+<p>強み・注意点は、各メーカーの公式情報と、Trustpilot・個人ブログ・海外の比較記事の評価をもとにしています。評判には偏りが含まれる場合があり、価格や条件は変わります。出典は各メーカーのページ末尾に記載しています。注文前に必ず公式サイトで最新の内容をご確認ください。確認日：2026-12。</p>

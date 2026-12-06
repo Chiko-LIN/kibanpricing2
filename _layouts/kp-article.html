@@ -14,7 +14,7 @@ layout: kp
   <h1 style="color:#fff;margin:0">{{ page.title }}</h1>
 </div></div>
 <div class="wrap section">
-  <article class="guide-body prose">
+  <article class="guide-body prose{% if page.wide %} guide-body--wide{% endif %}">
     {%- if page.updated %}<p class="small muted">{{ t.article.updated }}：{{ page.updated }}</p>{% endif %}
     {{ content }}
     <p style="margin-top:28px"><a class="btn" href="{{ pre | append: '/' | relative_url }}">{{ t.guide.cta }}</a>
